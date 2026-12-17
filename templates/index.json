@@ -78,7 +78,7 @@
         "categories-1": {
           "type": "category",
           "settings": {
-            "collection": "bags",
+            "collection": "shop",
             "label": "Bags"
           }
         },
