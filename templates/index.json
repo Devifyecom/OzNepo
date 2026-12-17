@@ -13,7 +13,17 @@
     "hero": {
       "type": "boho-hero",
       "settings": {
-        "image": "shopify://shop_images/WhatsApp_Image_2026-07-13_at_5.23.32_PM.jpg"
+        "color_scheme": "",
+        "image": "shopify://shop_images/resized_merochittra-02867.jpg",
+        "pause_label": "Pause or play video",
+        "eyebrow": "OzNepo",
+        "heading": "Made for the long way home",
+        "text": "Hemp bags, flowing layers and jewelry with a little history to it. Pieces for slow mornings, open roads and the person you are on both.",
+        "button_label": "Shop the collection",
+        "button_link": "",
+        "button2_label": "Our story",
+        "button2_link": "#boho-story",
+        "trust_text": ""
       }
     },
     "usp": {
@@ -58,7 +68,9 @@
         "usp-3",
         "usp-4"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": ""
+      }
     },
     "categories": {
       "type": "boho-categories",
@@ -98,18 +110,36 @@
         "categories-3",
         "categories-4"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "eyebrow": "Shop by category",
+        "heading": "Find your kind of beautiful",
+        "text": "Something to carry, something to wear, something to come home to."
+      }
     },
     "bestsellers": {
       "type": "boho-bestsellers",
       "settings": {
-        "collection": "shop"
+        "color_scheme": "",
+        "collection": "shop",
+        "limit": 8,
+        "eyebrow": "Most loved",
+        "heading": "The pieces people reach for",
+        "text": "Easy to wear, hard to take off. Start here.",
+        "button_label": "See them all",
+        "editor_hint": "Choose a collection with products to show this carousel."
       }
     },
     "story": {
       "type": "boho-brand-story",
       "settings": {
-        "image": "shopify://shop_images/merochittra-02092.jpg"
+        "color_scheme": "",
+        "image": "shopify://shop_images/merochittra-02092.jpg",
+        "eyebrow": "Where it begins",
+        "heading": "It started with hemp, high in Nepal",
+        "text": "<p>OzNepo began with a bag: earthy, sturdy hemp that softens as you use it and picks up the marks of wherever you take it.</p><p>That is still how we choose everything else. We look for texture you want to touch, color that feels found, and pieces you will still love a few summers from now.</p>",
+        "button_label": "Read our story",
+        "button_link": ""
       }
     },
     "spotlight": {
@@ -143,7 +173,14 @@
         "spotlight-3"
       ],
       "settings": {
-        "product": "natural-bag-pack-oznepo"
+        "color_scheme": "",
+        "product": "natural-bag-pack-oznepo",
+        "eyebrow": "The one that started it",
+        "heading": "The OzNepo hemp backpack",
+        "text": "Throw in a book, a scarf, a day's worth of plans. This is the bag for market mornings and last-minute trains, and it only gets more yours with time.",
+        "savings_label": "You save",
+        "link_label": "See every detail",
+        "editor_hint": "Choose a product to feature here."
       }
     },
     "look": {
@@ -180,16 +217,35 @@
         "look-3"
       ],
       "settings": {
-        "image": "shopify://shop_images/Laydown_together_with_other.jpg"
+        "color_scheme": "",
+        "image": "shopify://shop_images/Laydown_together_with_other.jpg",
+        "eyebrow": "Shop the look",
+        "heading": "Packed for wherever",
+        "text": "Tap a piece to make it part of your story.",
+        "editor_hint": "Add an image and at least one hotspot with a product."
       }
     },
     "arrivals": {
       "type": "boho-new-arrivals",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "collection": "",
+        "limit": 4,
+        "eyebrow": "Just landed",
+        "heading": "Fresh finds",
+        "text": "New in, and already planning its next trip with you.",
+        "button_label": "Explore what's new"
+      }
     },
     "social": {
       "type": "boho-social-proof",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "eyebrow": "In the wild",
+        "heading": "Where our pieces have been",
+        "text": "Real people, real roads. Tag us in yours.",
+        "editor_hint": "This section stays hidden on your store until you add a real review, a customer photo or a reviews app block."
+      }
     },
     "values": {
       "type": "boho-values",
@@ -198,6 +254,7 @@
           "type": "value",
           "settings": {
             "icon": "leaf",
+            "stat": "",
             "title": "Natural where it counts",
             "text": "We are drawn to fibers like hemp, and we tell you what each piece is made of."
           }
@@ -206,6 +263,7 @@
           "type": "value",
           "settings": {
             "icon": "hand",
+            "stat": "",
             "title": "Room for the maker",
             "text": "We love pieces with texture, irregularity and the feeling that someone cared."
           }
@@ -214,6 +272,7 @@
           "type": "value",
           "settings": {
             "icon": "return",
+            "stat": "",
             "title": "Made to be kept",
             "text": "Buy the one you will reach for next summer, and the summer after that."
           }
@@ -224,11 +283,23 @@
         "values-2",
         "values-3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "eyebrow": "What we care about",
+        "heading": "Less, but with more soul",
+        "text": ""
+      }
     },
     "newsletter": {
       "type": "boho-newsletter",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "heading": "Come wander with us",
+        "text": "First look at new pieces, the stories behind them and the occasional treat for your inbox.",
+        "button_label": "Count me in",
+        "success_text": "You're in. Watch your inbox for a little something from us.",
+        "note": "No spam. Unsubscribe whenever you like."
+      }
     }
   },
   "order": [
