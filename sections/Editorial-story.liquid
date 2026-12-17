@@ -1,0 +1,191 @@
+{%- comment -%}
+  Section: Editorial story ‚Äî sticky text column + 3-image asymmetric media grid
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = section.id
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+{% style %}
+  #Story-{{ uid }}{
+    --cream: {{ section.settings.bg_color }};
+    --charcoal: {{ section.settings.ink_color }};
+    --gold: {{ section.settings.accent_color }};
+    --track: .28em;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family:'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding: clamp(80px, 9vw, 176px) clamp(24px, 3.4vw, 48px);
+    overflow-x:hidden;
+  }
+  #Story-{{ uid }} .story__grid{
+    max-width:1500px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(12, minmax(0,1fr));
+    gap:clamp(48px, 5.3vw, 80px); align-items:center;
+  }
+
+  #Story-{{ uid }} .story__text{
+    grid-column:span 5; position:sticky; top:128px; align-self:center;
+  }
+  #Story-{{ uid }} .eyebrow{
+    display:block; font-size:10px; letter-spacing:var(--track);
+    text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:32px;
+  }
+  #Story-{{ uid }} .heading{
+    font-family:'Lora', Georgia, 'Times New Roman', serif; font-weight:400;
+    font-size:clamp(34px, 4.3vw, 60px); line-height:1.05; letter-spacing:-.005em; text-wrap:balance;
+  }
+  #Story-{{ uid }} .body{
+    color: {{ section.settings.ink_color }}b3;  /* ~.70 alpha */
+    line-height:2; max-width:52ch; font-size:16px; font-weight:400; text-wrap:pretty;
+  }
+  #Story-{{ uid }} .body--1{ margin-top:40px; }
+  #Story-{{ uid }} .body--2{ margin-top:24px; }
+
+  #Story-{{ uid }} .atelier-link{
+    display:inline-block; margin-top:48px; font-size:11px; letter-spacing:var(--track);
+    text-transform:uppercase; text-decoration:none; color:var(--charcoal);
+    border-bottom:1px solid {{ section.settings.ink_color }}4d; /* ~.30 */
+    padding-bottom:4px; transition:border-color .3s ease;
+  }
+  #Story-{{ uid }} .atelier-link:hover{ border-color:var(--charcoal); }
+
+  #Story-{{ uid }} .story__media{
+    grid-column:span 7; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:24px;
+  }
+  #Story-{{ uid }} .story__media img{ display:block; width:100%; height:auto; object-fit:cover; }
+  #Story-{{ uid }} .m-craft{ aspect-ratio:3/4; grid-row:span 2; }
+  #Story-{{ uid }} .m-tote { aspect-ratio:1/1; margin-top:48px; }
+  #Story-{{ uid }} .m-felt { aspect-ratio:1/1; }
+
+  /* Tablet */
+  @media (max-width:1023px){
+    #Story-{{ uid }} .story__grid{ grid-template-columns:1fr; gap:48px; }
+    #Story-{{ uid }} .story__text{ grid-column:1 / -1; position:static; }
+    #Story-{{ uid }} .story__media{ grid-column:1 / -1; }
+    #Story-{{ uid }} .heading{ font-size:clamp(34px, 8vw, 52px); }
+  }
+
+  /* Mobile */
+  @media (max-width:640px){
+    #Story-{{ uid }}{ padding:40px 20px 56px; }
+    #Story-{{ uid }} .story__grid{ grid-template-columns:1fr; gap:40px; }
+    #Story-{{ uid }} .eyebrow{ font-size:12px; letter-spacing:.25em; margin-bottom:20px; }
+    #Story-{{ uid }} .heading{ font-size:clamp(34px, 9.5vw, 46px); line-height:1.08; }
+    #Story-{{ uid }} .body{ font-size:clamp(17px, 4.2vw, 21px); line-height:1.8; max-width:none; }
+    #Story-{{ uid }} .body--1{ margin-top:28px; }
+    #Story-{{ uid }} .body--2{ margin-top:20px; }
+    #Story-{{ uid }} .atelier-link{
+      margin-top:40px; font-size:13px; letter-spacing:.24em; font-weight:500;
+      border-bottom:2px solid {{ section.settings.ink_color }}80; padding-bottom:8px;
+    }
+    #Story-{{ uid }} .story__media{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
+    #Story-{{ uid }} .m-craft{ aspect-ratio:auto; grid-row:1 / 2; grid-column:1 / 2; align-self:start; }
+    #Story-{{ uid }} .m-tote{ aspect-ratio:1/1; margin-top:0; grid-row:1 / 2; grid-column:2 / 3; align-self:start; }
+    #Story-{{ uid }} .m-felt{ aspect-ratio:1/1; grid-row:2 / 3; grid-column:2 / 3; }
+  }
+{% endstyle %}
+
+{%- comment -%} Image render: uploaded image, else external URL, else placeholder {%- endcomment -%}
+
+<section id="Story-{{ uid }}" class="story">
+  <div class="story__grid">
+
+    <div class="story__text">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.body_1 != blank -%}
+        <p class="body body--1">{{ section.settings.body_1 }}</p>
+      {%- endif -%}
+      {%- if section.settings.body_2 != blank -%}
+        <p class="body body--2">{{ section.settings.body_2 }}</p>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link_url | default: '#' }}" class="atelier-link">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="story__media">
+      {%- liquid
+        assign img1 = section.settings.image_1
+        assign img2 = section.settings.image_2
+        assign img3 = section.settings.image_3
+      -%}
+
+      {%- if img1 != blank -%}
+        {{ img1 | image_url: width: 900 | image_tag: class: 'm-craft', loading: 'lazy', widths: '450,600,900', alt: section.settings.image_1_alt | escape }}
+      {%- elsif section.settings.image_1_external != blank -%}
+        <img class="m-craft" src="{{ section.settings.image_1_external }}" alt="{{ section.settings.image_1_alt | escape }}" loading="lazy">
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'm-craft' }}
+      {%- endif -%}
+
+      {%- if img2 != blank -%}
+        {{ img2 | image_url: width: 900 | image_tag: class: 'm-tote', loading: 'lazy', widths: '450,600,900', alt: section.settings.image_2_alt | escape }}
+      {%- elsif section.settings.image_2_external != blank -%}
+        <img class="m-tote" src="{{ section.settings.image_2_external }}" alt="{{ section.settings.image_2_alt | escape }}" loading="lazy">
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'm-tote' }}
+      {%- endif -%}
+
+      {%- if img3 != blank -%}
+        {{ img3 | image_url: width: 900 | image_tag: class: 'm-felt', loading: 'lazy', widths: '450,600,900', alt: section.settings.image_3_alt | escape }}
+      {%- elsif section.settings.image_3_external != blank -%}
+        <img class="m-felt" src="{{ section.settings.image_3_external }}" alt="{{ section.settings.image_3_alt | escape }}" loading="lazy">
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'm-felt' }}
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Story",
+  "tag": "section",
+  "class": "section-editorial-story",
+  "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "I. The Maison" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "A house built in the quiet between two mountains." },
+    { "type": "richtext", "id": "body_1", "label": "Paragraph 1", "default": "<p>OzNepo was founded on a single conviction ‚Äî that the most considered objects of our age would not come from a factory floor, but from the patient hands of an atelier. From wild Himalayan hemp we draw cloth; from highland wool, felt; from a community of master artisans, the long obedience of craft.</p>" },
+    { "type": "richtext", "id": "body_2", "label": "Paragraph 2", "default": "<p>We design slowly. We dye in small lots. We sign every piece. What leaves our atelier is, by design, intended to outlast the season that produced it.</p>" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Enter the atelier" },
+    { "type": "url", "id": "link_url", "label": "Link URL" },
+
+    { "type": "header", "content": "Image 1 ‚Äî tall (left)" },
+    { "type": "image_picker", "id": "image_1", "label": "Image" },
+    { "type": "text", "id": "image_1_external", "label": "Image URL (fallback)", "default": "https://cdn.shopify.com/s/files/1/0761/8258/5611/files/e_251114_09086.jpg?v=1771492093" },
+    { "type": "text", "id": "image_1_alt", "label": "Alt text", "default": "Artisan hand-stitching hemp" },
+
+    { "type": "header", "content": "Image 2 ‚Äî top right (offset)" },
+    { "type": "image_picker", "id": "image_2", "label": "Image" },
+    { "type": "text", "id": "image_2_external", "label": "Image URL (fallback)", "default": "https://cdn.shopify.com/s/files/1/0761/8258/5611/files/phone_o_23129542-43a3-455e-bed1-5cd3044316b7.png?v=1771492094" },
+    { "type": "text", "id": "image_2_alt", "label": "Alt text", "default": "Hemp tote on travertine" },
+
+    { "type": "header", "content": "Image 3 ‚Äî bottom right" },
+    { "type": "image_picker", "id": "image_3", "label": "Image" },
+    { "type": "text", "id": "image_3_external", "label": "Image URL (fallback)", "default": "https://cdn.shopify.com/s/files/1/0761/8258/5611/files/IMG_6892_3beff719-b7cc-47e5-b380-45fac5e7a048.jpg?v=1771492091" },
+    { "type": "text", "id": "image_3_alt", "label": "Alt text", "default": "Pressed felt folio" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f4efe7" },
+    { "type": "color", "id": "ink_color", "label": "Text", "default": "#26221d" },
+    { "type": "color", "id": "accent_color", "label": "Eyebrow accent", "default": "#ab8d5b" }
+  ],
+  "presets": [
+    { "name": "Editorial Story" }
+  ]
+}
+{% endschema %}
+

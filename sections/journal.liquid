@@ -1,0 +1,171 @@
+{%- comment -%}
+  Section: The Journal ‚Äî head (eyebrow + heading + link) over a 3-up card grid
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = section.id
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+{% style %}
+  #Journal-{{ uid }}{
+    --cream: {{ section.settings.bg_color }};
+    --charcoal: {{ section.settings.ink_color }};
+    --gold: {{ section.settings.accent_color }};
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family:'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:block;
+  }
+  #Journal-{{ uid }} .journal{
+    max-width:2100px; margin:0 auto;
+    padding:clamp(48px,6vw,96px) clamp(28px,4vw,80px);
+  }
+  #Journal-{{ uid }} .journal__head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:40px; margin-bottom:clamp(48px,6vw,88px);
+  }
+  #Journal-{{ uid }} .journal__eyebrow{
+    display:block; font-size:12px; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; margin-bottom:clamp(18px,2vw,26px);
+  }
+  #Journal-{{ uid }} .journal__heading{
+    font-family:'Lora', Georgia, serif; font-weight:400;
+    font-size:clamp(36px,4.4vw,60px); line-height:1.04; letter-spacing:-.01em;
+  }
+  #Journal-{{ uid }} .journal__link{
+    flex:none; align-self:flex-end;
+    font-size:11px; letter-spacing:.22em; text-transform:uppercase; text-decoration:none;
+    color:var(--charcoal); border-bottom:1px solid {{ section.settings.ink_color }}52; padding-bottom:5px;
+    transition:border-color .3s ease; white-space:nowrap;
+  }
+  #Journal-{{ uid }} .journal__link:hover{ border-color:var(--charcoal); }
+
+  #Journal-{{ uid }} .journal__grid{
+    display:grid; grid-template-columns:repeat({{ section.settings.columns }}, minmax(0,1fr));
+    gap:clamp(28px,3vw,42px);
+  }
+  #Journal-{{ uid }} .jcard__media{ display:block; overflow:hidden; aspect-ratio:5/6; }
+  #Journal-{{ uid }} .jcard__media img,
+  #Journal-{{ uid }} .jcard__media svg{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  #Journal-{{ uid }} .jcard:hover .jcard__media img{ transform:scale(1.03); }
+
+  #Journal-{{ uid }} .jcard__meta{
+    margin-top:clamp(20px,2vw,28px);
+    font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color: {{ section.settings.ink_color }}80; font-weight:400;
+  }
+  #Journal-{{ uid }} .jcard__title{
+    margin-top:14px;
+    font-family:'Lora', Georgia, serif; font-weight:400;
+    font-size:clamp(22px,1.7vw,28px); line-height:1.2; letter-spacing:-.005em; max-width:20ch;
+  }
+  #Journal-{{ uid }} .jcard__title a{ color:inherit; text-decoration:none; }
+  #Journal-{{ uid }} .jcard__title a:hover{ color: {{ section.settings.ink_color }}b3; }
+
+  @media (max-width:760px){
+    #Journal-{{ uid }} .journal__head{ flex-direction:column; align-items:flex-start; gap:22px; }
+    #Journal-{{ uid }} .journal__link{ align-self:flex-start; }
+    #Journal-{{ uid }} .journal__grid{ grid-template-columns:1fr; gap:48px; }
+    #Journal-{{ uid }} .jcard__media{ aspect-ratio:4/3; }
+  }
+{% endstyle %}
+
+<section id="Journal-{{ uid }}" class="journal-section">
+  <div class="journal">
+
+    <div class="journal__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="journal__eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="journal__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link_url | default: '#' }}" class="journal__link">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="journal__grid">
+      {%- for block in section.blocks -%}
+        {%- assign url = block.settings.link | default: '#' -%}
+        <article class="jcard" {{ block.shopify_attributes }}>
+          <a href="{{ url }}" class="jcard__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag:
+                  loading: 'lazy', widths: '450,600,900', sizes: '(max-width:760px) 100vw, 33vw',
+                  alt: block.settings.title | escape }}
+            {%- elsif block.settings.image_external != blank -%}
+              <img src="{{ block.settings.image_external }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag }}
+            {%- endif -%}
+          </a>
+          {%- if block.settings.meta != blank -%}
+            <p class="jcard__meta">{{ block.settings.meta }}</p>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="jcard__title"><a href="{{ url }}">{{ block.settings.title }}</a></h3>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "The Journal",
+  "tag": "section",
+  "class": "section-journal",
+  "settings": [
+    { "type": "header", "content": "Head" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "VII. The Journal" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Field notes from the maison." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "All Volumes" },
+    { "type": "url", "id": "link_url", "label": "Link URL" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "columns", "min": 2, "max": 4, "step": 1, "label": "Columns (desktop)", "default": 3 },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f4efe7" },
+    { "type": "color", "id": "ink_color", "label": "Text", "default": "#26221d" },
+    { "type": "color", "id": "accent_color", "label": "Eyebrow accent (gold)", "default": "#ab8d5b" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Journal card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_external", "label": "Image URL (fallback)" },
+        { "type": "text", "id": "meta", "label": "Meta line", "default": "Field Notes ¬∑ Vol. XII ¬∑ 2026" },
+        { "type": "text", "id": "title", "label": "Title", "default": "On the road to Bandipur, with a single tote." },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "The Journal",
+      "blocks": [
+        { "type": "card", "settings": { "meta": "Field Notes ¬∑ Vol. XII ¬∑ 2026", "title": "On the road to Bandipur, with a single tote.", "image_external": "https://oznepo-craft-luxe.lovable.app/assets/journal-Bn82epqE.jpg" } },
+        { "type": "card", "settings": { "meta": "Atelier ¬∑ Vol. XI ¬∑ 2026", "title": "Portrait: Indira, master saddle-stitcher.", "image_external": "https://oznepo-craft-luxe.lovable.app/assets/artisan-VswRTxhW.jpg" } },
+        { "type": "card", "settings": { "meta": "Material Study ¬∑ Vol. X ¬∑ 2026", "title": "What hemp remembers about altitude.", "image_external": "https://oznepo-craft-luxe.lovable.app/assets/craft-6enhHSYL.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

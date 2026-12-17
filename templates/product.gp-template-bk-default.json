@@ -1,0 +1,869 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "breadcrumbs_MW6ytk": {
+          "type": "breadcrumbs",
+          "disabled": true,
+          "settings": {
+            "title_home": "Home",
+            "text_transform": "none",
+            "text_size": 14,
+            "spacing": 0,
+            "padding_top": 0,
+            "padding_top_mb": 0,
+            "padding_bottom": 0,
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "review_mMj4kD": {
+          "type": "review",
+          "settings": {
+            "lrw_text": "4.8 From 136 Reviews",
+            "text_size": 12,
+            "star_style": "star",
+            "star_size": 0.7,
+            "star_rating": 4.5,
+            "lrw_star_color": "#ff9f0d",
+            "lrw_star_color_disable": "#eeeeee",
+            "lrw_color": "#000000",
+            "margin_top": 10,
+            "margin_bottom": 10
+          }
+        },
+        "title_Fnnnm3": {
+          "type": "title",
+          "settings": {
+            "title_size_dt": 26,
+            "title_size_mb": 26,
+            "title_line_height": 1.1,
+            "title_text_transform": "none",
+            "title_letter_spacing": 0,
+            "title_font_weight": 400
+          }
+        },
+        "custom_liquid_k6VxRp": {
+          "type": "custom_liquid",
+          "name": "Benefits grid ",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Benefits Grid — WildHarvest Preview</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap\" rel=\"stylesheet\">\n  <style>\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n\n    :root {\n      --wh-warm-white:  #FAFAF7;\n      --wh-green-pale:  #EAF0E6;\n      --wh-charcoal:    #1A1A18;\n      --wh-body:        #4A4A45;\n      --wh-icon:        #4A6741;\n      --wh-border:      #E2EBE0;\n      --font-heading:   'Plus Jakarta Sans', sans-serif;\n      --font-body:      'DM Sans', sans-serif;\n    }\n\n    body {\n      background: var(--wh-warm-white);\n      font-family: var(--font-body);\n      -webkit-font-smoothing: antialiased;\n    }\n\n    .benefits {\n      background: var(--wh-warm-white);\n      padding: 15px 0px 15px;\n    }\n\n    .benefits__inner {\n      max-width: 1200px;\n      margin: 0 auto;\n    }\n\n    /* 3-col x 2-row grid */\n    .benefits__grid {\n      display: grid;\n      grid-template-columns: repeat(3, 1fr);\n      row-gap: 28px;\n      column-gap: 16px;\n    }\n\n    /* Each benefit item */\n    .benefits__item {\n      display: grid;\n      grid-template-columns: 52px 1fr;\n      column-gap: 14px;\n      align-items: center;\n    }\n\n    /* Icon wrapper */\n    .benefits__icon {\n      width: 48px;\n      height: 48px;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      flex-shrink: 0;\n    }\n\n    .benefits__icon img {\n      width: 42px;\n      height: 42px;\n      object-fit: contain;\n      display: block;\n    }\n\n    /* Text */\n    .benefits__label {\n      font-family: var(--font-heading);\n      font-size: 14px;\n      font-weight: 400;\n      line-height: 1.35;\n      color: var(--wh-charcoal);\n      letter-spacing: 0.01em;\n    }\n\n    /* Divider between rows */\n    .benefits__divider {\n      grid-column: 1 / -1;\n      height: 1px;\n      background: var(--wh-border);\n      margin: 4px 0;\n    }\n\n    /* Tablet: keep 3-col but tighten padding */\n    @media (max-width: 900px) {\n      .benefits { padding: 40px 32px 48px; }\n    }\n\n    /* Mobile: 2-col, no divider, tighter spacing */\n    @media (max-width: 640px) {\n      .benefits { padding: 28px 16px 36px; }\n      .benefits__grid {\n        grid-template-columns: 1fr 1fr;\n        row-gap: 24px;\n        column-gap: 12px;\n      }\n      .benefits__divider { display: none; }\n      .benefits__item {\n        grid-template-columns: 38px 1fr;\n        column-gap: 10px;\n        align-items: flex-start;\n      }\n      .benefits__icon {\n        width: 36px;\n        height: 36px;\n        margin-top: 1px;\n      }\n      .benefits__icon img {\n        width: 32px;\n        height: 32px;\n      }\n      .benefits__label {\n        font-size: 13px;\n        line-height: 1.4;\n      }\n    }\n  </style>\n</head>\n<body>\n\n<section class=\"benefits\">\n  <div class=\"benefits__inner\">\n    <div class=\"benefits__grid\">\n\n      <!-- Row 1 -->\n      <div class=\"benefits__item\">\n        <div class=\"benefits__icon\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/9_0fd7e774-b396-41b8-bd65-86eeed8b676a.png\" alt=\"Eliminates Parasite & Worm\">\n        </div>\n        <span class=\"benefits__label\">Eliminates Parasite &amp; Worm</span>\n      </div>\n\n      <div class=\"benefits__item\">\n        <div class=\"benefits__icon\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/10_f2120cea-3531-4e7f-8a74-b06cf4a673db.png\" alt=\"Restores Gut Health\">\n        </div>\n        <span class=\"benefits__label\">Restores Gut Health</span>\n      </div>\n\n      <div class=\"benefits__item\">\n        <div class=\"benefits__icon\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/11_1839c299-dd3e-49d7-8a42-c85bf69ab518.png\" alt=\"Improves Energy & Vitality\">\n        </div>\n        <span class=\"benefits__label\">Improves Energy &amp; Vitality</span>\n      </div>\n\n      <!-- Divider -->\n      <div class=\"benefits__divider\"></div>\n\n      <!-- Row 2 -->\n      <div class=\"benefits__item\">\n        <div class=\"benefits__icon\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/12_815b35a2-fe41-4fba-9164-a310399f0411.png\" alt=\"Reduces Bloating & Gas\">\n        </div>\n        <span class=\"benefits__label\">Reduces Bloating &amp; Gas</span>\n      </div>\n\n      <div class=\"benefits__item\">\n        <div class=\"benefits__icon\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/13_b20fb84d-90fb-478e-b77d-1898848add22.png\" alt=\"Supports Immunity\">\n        </div>\n        <span class=\"benefits__label\">Supports Immunity</span>\n      </div>\n\n      <div class=\"benefits__item\">\n        <div class=\"benefits__icon\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/14_e9104fcc-5694-4191-af9f-c8adf8f7b21e.png\" alt=\"Clearer Skin & Healthier Hair\">\n        </div>\n        <span class=\"benefits__label\">Clearer Skin &amp; Healthier Hair</span>\n      </div>\n\n    </div>\n  </div>\n</section>\n\n</body>\n</html>"
+          }
+        },
+        "custom_liquid_XwN9a7": {
+          "type": "custom_liquid",
+          "name": "Sold bar",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Sold Bar — Preview</title>\n  <style>\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n    body { background: #f5f5f5; padding: 60px 24px; }\n\n    .custom-red-progress-wrapper {\n      display: flex !important;\n      align-items: center !important;\n      gap: 16px;\n      width: 100%;\n      max-width: 900px;\n      margin: 0 auto;\n      background: #ffffff !important;\n      border: 1px solid #f0e8e8;\n      border-radius: 14px;\n      padding: 20px 24px;\n      box-shadow: 0 2px 16px rgba(200, 40, 40, 0.07);\n    }\n\n    .custom-red-progress-track {\n      flex: 1 1 auto;\n      min-width: 0;\n      height: 14px !important;\n      min-height: 14px !important;\n      max-height: 14px !important;\n      background: #f1f1f1 !important;\n      background-color: #f1f1f1 !important;\n      border-radius: 10px !important;\n      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);\n      overflow: hidden !important;\n      position: relative !important;\n      display: block !important;\n    }\n\n    .custom-red-progress-fill {\n      display: block !important;\n      position: absolute !important;\n      top: 0 !important;\n      left: 0 !important;\n      height: 14px !important;\n      min-height: 14px !important;\n      max-height: 14px !important;\n      width: 93% !important;\n      background: #b94a48 !important;\n      background-color: #b94a48 !important;\n      border-radius: 10px !important;\n      box-shadow: 0 0 12px 1px rgba(185, 74, 72, 0.5) !important;\n      border: none !important;\n      opacity: 1 !important;\n      visibility: visible !important;\n      z-index: 2;\n    }\n\n    .custom-red-progress-text {\n      color: #b94a48 !important;\n      font-weight: 700 !important;\n      font-size: 20px;\n      white-space: nowrap;\n      flex-shrink: 0;\n    }\n\n    @media (max-width: 768px) {\n      .custom-red-progress-wrapper { padding: 16px 18px; gap: 14px; border-radius: 10px; }\n      .custom-red-progress-track,\n      .custom-red-progress-fill { height: 12px !important; min-height: 12px !important; max-height: 12px !important; }\n      .custom-red-progress-text { font-size: 17px; }\n    }\n\n    @media (max-width: 480px) {\n      .custom-red-progress-wrapper { padding: 14px 16px; gap: 12px; }\n      .custom-red-progress-track,\n      .custom-red-progress-fill { height: 10px !important; min-height: 10px !important; max-height: 10px !important; }\n      .custom-red-progress-text { font-size: 15px; }\n    }\n  </style>\n</head>\n<body>\n\n<div class=\"custom-red-progress-wrapper\">\n  <div class=\"custom-red-progress-track\">\n    <div class=\"custom-red-progress-fill\" style=\"display:block;position:absolute;top:0;left:0;width:93%;height:14px;background:#b94a48;border-radius:10px;box-shadow:0 0 12px 1px rgba(185,74,72,0.5);\"></div>\n  </div>\n  <div class=\"custom-red-progress-text\">93% Sold</div>\n</div>\n\n</body>\n</html>"
+          }
+        },
+        "inventory_4fpVhP": {
+          "type": "inventory",
+          "settings": {
+            "text_style": "uppercase",
+            "bar_font_size": 11,
+            "inventory_threshold": 10,
+            "show_inventory_bar": true,
+            "show_inventory_pill": true,
+            "text_soldout": "Unfortunately this item is sold-out!",
+            "text_untracked": "Currently this item has stock!",
+            "text_low_one": "Hurry up! Only 1 item is in stock",
+            "text_low_many": "Hurry up! Only [qty] items are in stock.",
+            "text_normal": "Currently [qty] items are in stock!",
+            "inv_bar_height": 6,
+            "inv_bar_radius": 8,
+            "inv_bar_width_normal": 70,
+            "inv_bar_width_low": 15,
+            "inv_bar_width_untrack": 50,
+            "inv_bar_width_sold": 0,
+            "normal_pill_color": "#000000",
+            "normal_color": "#000000",
+            "normal_color_2": "#000000",
+            "low_pill_color": "#ff7e8d",
+            "low_color": "#ff7e8d",
+            "low_color_2": "#ff7e8d",
+            "untrack_pill_color": "#7a8853",
+            "untrack_background_bar": "#7a8853",
+            "sold_pill_color": "#c8c8c8",
+            "background_bar": "#e9ecef"
+          }
+        },
+        "line_PpdCPE": {
+          "type": "line",
+          "settings": {
+            "line_color": "#b4b8b3",
+            "padding_top": 12,
+            "padding_bottom": 12
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "hide_tax_shipping": true,
+            "reverse_price": false,
+            "save_text_size": 12,
+            "price_weight": "bold",
+            "price_text_size": 18,
+            "price_text_size_mb": 18,
+            "compare_price": "#ff5454",
+            "original_price": "#4a6741",
+            "show_save_price": true,
+            "save_text": "#ff5454",
+            "save_bg": "#fff7f7",
+            "save_border": "#fff7f7",
+            "save_border_thickness": 1,
+            "save_corner_radius": 4,
+            "save_shadow_opacity": 0,
+            "save_shadow_horizontal_offset": 2,
+            "save_shadow_vertical_offset": 2,
+            "save_shadow_blur": 0
+          }
+        },
+        "line_KPiMmi": {
+          "type": "line",
+          "settings": {
+            "line_color": "#b4b8b3",
+            "padding_top": 12,
+            "padding_bottom": 12
+          }
+        },
+        "trust_feature_xnRc3U": {
+          "type": "trust-feature",
+          "disabled": true,
+          "settings": {
+            "trust_alignment": "flex-start",
+            "layout_mode": "auto",
+            "hide_icon_1": false,
+            "icon_size_1": 36,
+            "heading_1": "Free Shipping",
+            "heading_size_1": 10,
+            "text_1": "<p>Globally</p>",
+            "text_size_1": 10,
+            "show_background_1": true,
+            "background_1": "#fff7f7",
+            "border_color_1": "#fff7f7",
+            "border_radius_1": 8,
+            "hide_second_feature": false,
+            "hide_icon_2": false,
+            "icon_size_2": 36,
+            "heading_2": "24/7 Support",
+            "heading_size_2": 10,
+            "text_2": "<p>Here to help</p>",
+            "text_size_2": 10,
+            "show_background_2": true,
+            "background_2": "#fff7f7",
+            "border_color_2": "#fff7f7",
+            "border_radius_2": 8,
+            "padding_top": 4,
+            "padding_bottom": 24
+          }
+        },
+        "review_v1_FKwtt9": {
+          "type": "review_v1",
+          "disabled": true,
+          "settings": {
+            "name": "Michelle",
+            "text": "and <strong>758</strong> people purchased",
+            "background_review": "#ffecef",
+            "text_color": "#000000",
+            "verified_badge": "#59a10b",
+            "border_color": "#ff7e8d",
+            "border_style": "dashed",
+            "border_size": 0.2,
+            "font_size": 12,
+            "padding_top": 5,
+            "padding_bottom": 15,
+            "margin_top": 10,
+            "margin_bottom": 10
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "label_style": "body",
+            "font_size": 14,
+            "font_style": "normal",
+            "swatch_type": "color",
+            "swatch_shape": "circle",
+            "swatch_size": 2.8,
+            "swatch_image_height": "square",
+            "swatch_image_custom_radius_value": 2,
+            "size_trigger": "",
+            "chart_id": "Size Chart",
+            "size_page": "",
+            "size_icon": "hanger",
+            "spaced_size": false
+          }
+        },
+        "lumin_quantity_break_p77TDi": {
+          "type": "lumin-quantity-break",
+          "disabled": true,
+          "settings": {
+            "show_on_all_products": true,
+            "selected_product": [],
+            "selected_collection": "",
+            "selected": false,
+            "hide_variant": false,
+            "compare_price_type": "original",
+            "discount_type": "percentage",
+            "discount": 0,
+            "fixed_price": 0,
+            "qty": 1,
+            "color_scheme": "background-1",
+            "title": "<strong>Single</strong>",
+            "title_size": 20,
+            "total_price_size": 18,
+            "subtitle": "Standard",
+            "subtitle_size": 12,
+            "subtitle_bg_color": "#fff9f9",
+            "subtitle_color_small": "#000000",
+            "subtitle_border_color": "rgba(0,0,0,0)",
+            "extra_text": "",
+            "extra_text_size": 12,
+            "extra_text_color": "#000000",
+            "badge_show": false,
+            "badge": "",
+            "badge_size": 12,
+            "badge_style": "tiered-option__badge",
+            "badge_bg_color": "#3450b3",
+            "badge_background_gradient": "",
+            "badge_color": "#ffffff",
+            "qty_show_image": false,
+            "qty_image_width": 60,
+            "qty_image_radius": 0,
+            "heading_title_show": true,
+            "heading_title": "<strong>BUNDLE & SAVE</strong>",
+            "heading_title_alignment": "center",
+            "heading_title_size": 14,
+            "use_custom_title_color": false,
+            "heading_title_color": "#000000",
+            "bottom_text_show": false,
+            "bottom_image_width": 24,
+            "bottom_image_radius": 0,
+            "bottom_text": "Free Shipping With This Offer",
+            "bottom_content_alignment": "flex-start",
+            "bottom_text_size": 14,
+            "text_color_bottom": "#ffffff",
+            "bg_color_bottom": "#000000",
+            "bottom_background_gradient": "",
+            "auto_add_product": "",
+            "auto_add_variant_selection": "first_available",
+            "show_auto_add_indicator": true,
+            "show_auto_add_image": true,
+            "auto_add_quantity": 1,
+            "auto_add_indicator_text": "+ Bonus Item",
+            "show_auto_add_discount": true,
+            "auto_add_discount_type": "percentage",
+            "auto_add_discount_value": 20,
+            "auto_add_discount_value_text": "0",
+            "auto_add_image_size": 20,
+            "auto_add_indicator_text_size": 12,
+            "auto_add_indicator_price_size": 12,
+            "auto_add_indicator_bg_color": "#212121",
+            "auto_add_indicator_text_color": "#ffffff",
+            "auto_add_indicator_price_color": "#ffffff",
+            "auto_add_indicator_sale_color": "#e80d0d",
+            "border_thickness": 2,
+            "border_radius": 6,
+            "mt": 16,
+            "mb": 12,
+            "custom_color": false,
+            "title_color": "#000000",
+            "subtitle_color": "#000000",
+            "discount_color": "#fe7676",
+            "uncheck_bg_color": "#ffffff",
+            "border_color": "#fdc9c9",
+            "dot_color": "#b6b4b4",
+            "text_color": "#000000",
+            "checked_bg_color": "#fef1f1",
+            "checked_border_color": "#fe7676",
+            "dot_check_color": "#fe7676",
+            "checked_text_color": "#000000"
+          }
+        },
+        "lumin_quantity_break_dnfpYT": {
+          "type": "lumin-quantity-break",
+          "disabled": true,
+          "settings": {
+            "show_on_all_products": true,
+            "selected_product": [],
+            "selected_collection": "",
+            "selected": true,
+            "hide_variant": false,
+            "compare_price_type": "original",
+            "discount_type": "percentage",
+            "discount": 10,
+            "fixed_price": 0,
+            "qty": 2,
+            "color_scheme": "background-1",
+            "title": "<strong>Duo</strong>",
+            "title_size": 20,
+            "total_price_size": 18,
+            "subtitle": "You save 10%",
+            "subtitle_size": 12,
+            "subtitle_bg_color": "#fff9f9",
+            "subtitle_color_small": "#000000",
+            "subtitle_border_color": "rgba(0,0,0,0)",
+            "extra_text": "",
+            "extra_text_size": 12,
+            "extra_text_color": "#000000",
+            "badge_show": true,
+            "badge": "Most Popular",
+            "badge_size": 12,
+            "badge_style": "lumin-ribbon lumin-top-short",
+            "badge_bg_color": "#4a6741",
+            "badge_background_gradient": "linear-gradient(127deg, rgba(NaN, NaN, NaN, 1) 10%, rgba(255, 70, 199, 1) 81%)",
+            "badge_color": "#ffffff",
+            "qty_show_image": false,
+            "qty_image_width": 60,
+            "qty_image_radius": 0,
+            "heading_title_show": true,
+            "heading_title": "",
+            "heading_title_alignment": "center",
+            "heading_title_size": 18,
+            "use_custom_title_color": false,
+            "heading_title_color": "#000000",
+            "bottom_text_show": true,
+            "bottom_image_width": 24,
+            "bottom_image_radius": 0,
+            "bottom_text": "<strong>Free Shipping With This Offer</strong>",
+            "bottom_content_alignment": "center",
+            "bottom_text_size": 12,
+            "text_color_bottom": "#ffffff",
+            "bg_color_bottom": "#4a6741",
+            "bottom_background_gradient": "linear-gradient(127deg, rgba(NaN, NaN, NaN, 1) 31%, rgba(255, 70, 199, 1) 69%, rgba(254, 117, 90, 1) 99.64%)",
+            "auto_add_product": "",
+            "auto_add_variant_selection": "first_available",
+            "show_auto_add_indicator": true,
+            "show_auto_add_image": true,
+            "auto_add_quantity": 1,
+            "auto_add_indicator_text": "+ Bonus Item",
+            "show_auto_add_discount": true,
+            "auto_add_discount_type": "percentage",
+            "auto_add_discount_value": 20,
+            "auto_add_discount_value_text": "0",
+            "auto_add_image_size": 20,
+            "auto_add_indicator_text_size": 12,
+            "auto_add_indicator_price_size": 12,
+            "auto_add_indicator_bg_color": "#212121",
+            "auto_add_indicator_text_color": "#ffffff",
+            "auto_add_indicator_price_color": "#ffffff",
+            "auto_add_indicator_sale_color": "#e80d0d",
+            "border_thickness": 2,
+            "border_radius": 6,
+            "mt": 16,
+            "mb": 12,
+            "custom_color": false,
+            "title_color": "#000000",
+            "subtitle_color": "#000000",
+            "discount_color": "#fe7676",
+            "uncheck_bg_color": "#ffffff",
+            "border_color": "#000000",
+            "dot_color": "#b6b4b4",
+            "text_color": "#000000",
+            "checked_bg_color": "#fef1f1",
+            "checked_border_color": "#fe7676",
+            "dot_check_color": "#fe7676",
+            "checked_text_color": "#000000"
+          }
+        },
+        "lumin_quantity_break_wrHDTA": {
+          "type": "lumin-quantity-break",
+          "disabled": true,
+          "settings": {
+            "show_on_all_products": true,
+            "selected_product": [],
+            "selected_collection": "",
+            "selected": false,
+            "hide_variant": false,
+            "compare_price_type": "original",
+            "discount_type": "percentage",
+            "discount": 20,
+            "fixed_price": 0,
+            "qty": 3,
+            "color_scheme": "background-1",
+            "title": "<strong>Trio</strong>",
+            "title_size": 20,
+            "total_price_size": 18,
+            "subtitle": "You save 20%",
+            "subtitle_size": 12,
+            "subtitle_bg_color": "#fff9f9",
+            "subtitle_color_small": "#000000",
+            "subtitle_border_color": "rgba(0,0,0,0)",
+            "extra_text": "",
+            "extra_text_size": 12,
+            "extra_text_color": "#000000",
+            "badge_show": true,
+            "badge": "20% Off + Free Shipping",
+            "badge_size": 12,
+            "badge_style": "lumin-ribbon lumin-top-short",
+            "badge_bg_color": "#4a6741",
+            "badge_background_gradient": "linear-gradient(127deg, rgba(NaN, NaN, NaN, 1) 8%, rgba(39, 134, 8, 1) 10%)",
+            "badge_color": "#ffffff",
+            "qty_show_image": false,
+            "qty_image_width": 60,
+            "qty_image_radius": 0,
+            "heading_title_show": true,
+            "heading_title": "",
+            "heading_title_alignment": "center",
+            "heading_title_size": 18,
+            "use_custom_title_color": false,
+            "heading_title_color": "#000000",
+            "bottom_text_show": true,
+            "bottom_image_width": 24,
+            "bottom_image_radius": 0,
+            "bottom_text": "<strong>Best Value + Free Shipping</strong>",
+            "bottom_content_alignment": "center",
+            "bottom_text_size": 12,
+            "text_color_bottom": "#ffffff",
+            "bg_color_bottom": "#4a6741",
+            "bottom_background_gradient": "linear-gradient(102deg, rgba(NaN, NaN, NaN, 1) 31%, rgba(255, 70, 199, 1) 69%, rgba(254, 117, 90, 1) 99.64%)",
+            "auto_add_product": "",
+            "auto_add_variant_selection": "first_available",
+            "show_auto_add_indicator": true,
+            "show_auto_add_image": true,
+            "auto_add_quantity": 1,
+            "auto_add_indicator_text": "+ Bonus Item",
+            "show_auto_add_discount": true,
+            "auto_add_discount_type": "percentage",
+            "auto_add_discount_value": 20,
+            "auto_add_discount_value_text": "0",
+            "auto_add_image_size": 20,
+            "auto_add_indicator_text_size": 12,
+            "auto_add_indicator_price_size": 12,
+            "auto_add_indicator_bg_color": "#212121",
+            "auto_add_indicator_text_color": "#ffffff",
+            "auto_add_indicator_price_color": "#ffffff",
+            "auto_add_indicator_sale_color": "#e80d0d",
+            "border_thickness": 2,
+            "border_radius": 6,
+            "mt": 16,
+            "mb": 12,
+            "custom_color": false,
+            "title_color": "#000000",
+            "subtitle_color": "#000000",
+            "discount_color": "#fe7676",
+            "uncheck_bg_color": "#ffffff",
+            "border_color": "#fdc9c9",
+            "dot_color": "#b6b4b4",
+            "text_color": "#000000",
+            "checked_bg_color": "#fef1f1",
+            "checked_border_color": "#fe7676",
+            "dot_check_color": "#fe7676",
+            "checked_text_color": "#000000"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true,
+            "skip_cart": false,
+            "button_padding_top": 20,
+            "button_padding_bottom": 20,
+            "button_custom_style": true,
+            "button_font_size": 20,
+            "button_height": 45,
+            "lm_main_button": "#278608",
+            "lm_main_button_gr": "",
+            "lm_main_text": "#ffffff",
+            "lm_main_text_hover": "#fcf7f5",
+            "lm_main_button_hover": "#000000",
+            "lm_main_button_gr_hover": "",
+            "lm_main_button_border_width": 0,
+            "lm_main_button_border_color": "#000000"
+          }
+        },
+        "custom_liquid_QcymEK": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Trust Badges — Preview</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n\n    body {\n      background: #ffffff;\n      font-family: 'Plus Jakarta Sans', sans-serif;\n      -webkit-font-smoothing: antialiased;\n    }\n\n    .trust-badges {\n      background: #F7F7F7;\n      padding: 28px 24px 32px;\n      text-align: center;\n    }\n\n    .trust-badges__inner {\n      max-width: 680px;\n      margin: 0 auto;\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      gap: 16px;\n    }\n\n    /* Features row */\n    .trust-badges__features {\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      gap: 28px;\n      flex-wrap: wrap;\n    }\n\n    .trust-badges__feature {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n    }\n\n    .trust-badges__feature svg {\n      width: 20px;\n      height: 20px;\n      stroke: #4A6741;\n      fill: none;\n      flex-shrink: 0;\n    }\n\n    .trust-badges__feature-text {\n      font-size: 15px;\n      font-weight: 600;\n      color: #1A1A18;\n    }\n\n    /* Payment icons — always centred, always wrap */\n    .trust-badges__payments {\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      gap: 6px;\n      flex-wrap: wrap;\n      max-width: 520px;\n    }\n\n    .trust-badges__pay-icon {\n      width: 48px;\n      height: 32px;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      flex-shrink: 0;\n    }\n\n    .trust-badges__pay-icon svg {\n      width: 100%;\n      height: 100%;\n      border-radius: 4px;\n    }\n\n    /* Tablet */\n    @media (max-width: 768px) {\n      .trust-badges { padding: 24px 20px 28px; }\n      .trust-badges__inner { gap: 14px; }\n      .trust-badges__features { gap: 24px; }\n      .trust-badges__feature-text { font-size: 14px; }\n      .trust-badges__feature svg { width: 18px; height: 18px; }\n      .trust-badges__payments { max-width: 440px; gap: 5px; }\n      .trust-badges__pay-icon { width: 42px; height: 28px; }\n    }\n\n    /* Mobile */\n    @media (max-width: 480px) {\n      .trust-badges { padding: 20px 16px 24px; }\n      .trust-badges__inner { gap: 12px; }\n      .trust-badges__features { gap: 16px; }\n      .trust-badges__feature { gap: 6px; }\n      .trust-badges__feature-text { font-size: 13px; }\n      .trust-badges__feature svg { width: 16px; height: 16px; }\n      .trust-badges__payments { max-width: 320px; gap: 4px; }\n      .trust-badges__pay-icon { width: 34px; height: 22px; }\n    }\n  </style>\n</head>\n<body>\n\n<section class=\"trust-badges\">\n  <div class=\"trust-badges__inner\">\n\n    <div class=\"trust-badges__features\">\n      <div class=\"trust-badges__feature\">\n        <svg viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z\"/>\n          <path d=\"M12 12l8-4.5M12 12v9M12 12L4 7.5M16 5.25L8 9.75\"/>\n        </svg>\n        <span class=\"trust-badges__feature-text\">Fast Delivery</span>\n      </div>\n      <div class=\"trust-badges__feature\">\n        <svg viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n          <path d=\"M12 3l8 4v5c0 4.5-3 8.5-8 10-5-1.5-8-5.5-8-10V7l8-4z\"/>\n          <rect x=\"8\" y=\"10\" width=\"8\" height=\"6\" rx=\"1\"/>\n          <path d=\"M10 10V8a2 2 0 0 1 4 0v2\"/>\n        </svg>\n        <span class=\"trust-badges__feature-text\">Secure Checkout</span>\n      </div>\n    </div>\n\n    <div class=\"trust-badges__payments\">\n      <div class=\"trust-badges__pay-icon\"><svg viewBox=\"0 0 40 26\"><rect width=\"40\" height=\"26\" rx=\"3\" fill=\"#1A6CB5\"/><text x=\"20\" y=\"15\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"6\" font-weight=\"700\" fill=\"#fff\" letter-spacing=\"0.5\">AMEX</text></svg></div>\n      <div class=\"trust-badges__pay-icon\"><svg viewBox=\"0 0 40 26\"><rect width=\"40\" height=\"26\" rx=\"3\" fill=\"#000\"/><text x=\"20\" y=\"15.5\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"6\" font-weight=\"600\" fill=\"#fff\">Pay</text></svg></div>\n      <div class=\"trust-badges__pay-icon\"><svg viewBox=\"0 0 40 26\"><rect width=\"40\" height=\"26\" rx=\"3\" fill=\"#fff\"/><circle cx=\"20\" cy=\"13\" r=\"9\" fill=\"none\" stroke=\"#1A478A\" stroke-width=\"1.5\"/><circle cx=\"17\" cy=\"13\" r=\"6.5\" fill=\"none\" stroke=\"#1A478A\" stroke-width=\"1\"/><circle cx=\"23\" cy=\"13\" r=\"6.5\" fill=\"none\" stroke=\"#1A478A\" stroke-width=\"1\"/></svg></div>\n      <div class=\"trust-badges__pay-icon\"><svg viewBox=\"0 0 40 26\"><rect width=\"40\" height=\"26\" rx=\"3\" fill=\"#fff\"/><text x=\"17\" y=\"15\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"5\" font-weight=\"700\" fill=\"#333\" letter-spacing=\"0.3\">DISCOVER</text><circle cx=\"33\" cy=\"13\" r=\"4\" fill=\"#E77C23\"/></svg></div>\n      <div class=\"trust-badges__pay-icon\"><svg viewBox=\"0 0 40 26\"><rect width=\"40\" height=\"26\" rx=\"3\" fill=\"#fff\"/><text x=\"12\" y=\"16\" font-family=\"sans-serif\" font-size=\"6\" font-weight=\"700\" fill=\"#4285F4\">G</text><text x=\"19\" y=\"16\" font-family=\"sans-serif\" font-size=\"5.5\" font-weight=\"500\" fill=\"#666\">Pay</text></svg></div>\n      <div class=\"trust-badges__pay-icon\"><svg viewBox=\"0 0 40 26\"><rect width=\"40\" height=\"26\" rx=\"3\" fill=\"#fff\"/><circle cx=\"16\" cy=\"13\" r=\"7\" fill=\"#EB001B\"/><circle cx=\"24\" cy=\"13\" r=\"7\" fill=\"#F79E1B\"/><path d=\"M20 7.5a7 7 0 0 1 0 11\" fill=\"#FF5F00\"/></svg></div>\n      <div class=\"trust-badges__pay-icon\"><svg viewBox=\"0 0 40 26\"><rect width=\"40\" height=\"26\" rx=\"3\" fill=\"#fff\"/><text x=\"12\" y=\"16\" font-family=\"sans-serif\" font-size=\"7\" font-weight=\"700\" fill=\"#003087\">P</text><text x=\"19\" y=\"16\" font-family=\"sans-serif\" font-size=\"7\" font-weight=\"700\" fill=\"#009CDE\">P</text></svg></div>\n      <div class=\"trust-badges__pay-icon\"><svg viewBox=\"0 0 40 26\"><rect width=\"40\" height=\"26\" rx=\"3\" fill=\"#5A31F4\"/><text x=\"20\" y=\"15\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"5.5\" font-weight=\"600\" fill=\"#fff\">shop</text></svg></div>\n      <div class=\"trust-badges__pay-icon\"><svg viewBox=\"0 0 40 26\"><rect width=\"40\" height=\"26\" rx=\"3\" fill=\"#fff\"/><text x=\"20\" y=\"16\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"8\" font-weight=\"700\" fill=\"#1A1F71\" font-style=\"italic\">VISA</text></svg></div>\n    </div>\n\n  </div>\n</section>\n\n</body>\n</html>"
+          }
+        },
+        "payment_pcDBqV": {
+          "type": "payment",
+          "disabled": true,
+          "settings": {
+            "original": "custom",
+            "payment_icon": "visa,master,paypal,apple_pay,shopify-pay,google-pay",
+            "payment_content_alignment": "center",
+            "custom_icon_1_width": 34,
+            "custom_icon_2_width": 34,
+            "custom_icon_3_width": 34
+          }
+        },
+        "custom_liquid_6Jc3Di": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Subscription Perks — Preview</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap\" rel=\"stylesheet\">\n  <style>\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n    body { background: #fff; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }\n\n    .sub-perks {\n      background: #FAFAF7;\n      padding: 32px 40px 36px;\n    }\n\n    .sub-perks__inner {\n      max-width: 600px;\n      margin: 0 auto;\n      display: flex;\n      flex-direction: column;\n      gap: 14px;\n    }\n\n    .sub-perks__item {\n      display: flex;\n      align-items: flex-start;\n      gap: 10px;\n    }\n\n    .sub-perks__check {\n      width: 22px;\n      height: 22px;\n      flex-shrink: 0;\n      margin-top: 2px;\n      color: #4A6741;\n    }\n\n    .sub-perks__text {\n      font-size: 17px;\n      font-weight: 500;\n      color: #3A5235;\n      line-height: 1.45;\n    }\n\n    @media (max-width: 600px) {\n      .sub-perks { padding: 24px 20px 28px; }\n      .sub-perks__inner { gap: 12px; }\n      .sub-perks__text { font-size: 15px; }\n      .sub-perks__check { width: 20px; height: 20px; }\n    }\n  </style>\n</head>\n<body>\n\n<section class=\"sub-perks\">\n  <div class=\"sub-perks__inner\">\n\n    <div class=\"sub-perks__item\">\n      <svg class=\"sub-perks__check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 13l4 4L19 7\"/></svg>\n      <span class=\"sub-perks__text\">Refills every 4 weeks at Purchased Price</span>\n    </div>\n\n    <div class=\"sub-perks__item\">\n      <svg class=\"sub-perks__check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 13l4 4L19 7\"/></svg>\n      <span class=\"sub-perks__text\">Skip, Pause, or Cancel Anytime</span>\n    </div>\n\n    <div class=\"sub-perks__item\">\n      <svg class=\"sub-perks__check\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 13l4 4L19 7\"/></svg>\n      <span class=\"sub-perks__text\">Flexible delivery schedule</span>\n    </div>\n\n  </div>\n</section>\n\n</body>\n</html>"
+          }
+        },
+        "custom_liquid_hm7Xk3": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Video Testimonials — Preview</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n    body { background: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }\n\n    .vid-testimonials { background: #ffffff; padding: 48px 40px 56px; }\n    .vid-testimonials__inner { max-width: 1200px; margin: 0 auto; }\n    .vid-testimonials__heading { font-size: 28px; font-weight: 700; color: #1A1A18; text-align: center; margin-bottom: 32px; }\n\n    .vid-testimonials__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }\n\n    .vid-card {\n      position: relative; border-radius: 14px; overflow: hidden;\n      background: #000; aspect-ratio: 9 / 16; cursor: pointer;\n    }\n    .vid-card video {\n      width: 100%; height: 100%; object-fit: cover; display: block;\n    }\n    .vid-card::after {\n      content: ''; position: absolute; bottom: 0; left: 0; right: 0;\n      height: 80px; background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);\n      pointer-events: none;\n    }\n    .vid-card__play {\n      position: absolute; bottom: 16px; left: 16px;\n      width: 36px; height: 36px;\n      background: rgba(255,255,255,0.2); backdrop-filter: blur(4px);\n      border-radius: 50%; display: flex; align-items: center; justify-content: center;\n      z-index: 2; border: none; cursor: pointer; transition: background 0.2s;\n    }\n    .vid-card__play:hover { background: rgba(255,255,255,0.35); }\n    .vid-card__play svg { width: 16px; height: 16px; fill: #fff; margin-left: 2px; }\n    /* Pause icon hidden by default */\n    .vid-card__play .pause-icon { display: none; }\n    .vid-card.is-playing .vid-card__play .play-icon { display: none; }\n    .vid-card.is-playing .vid-card__play .pause-icon { display: block; }\n\n    .vid-card__menu {\n      position: absolute; bottom: 16px; right: 16px; z-index: 2;\n      display: flex; flex-direction: column; gap: 3px; align-items: center;\n    }\n    .vid-card__menu span { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.8); }\n    .vid-card__progress {\n      position: absolute; bottom: 0; left: 0; right: 0;\n      height: 3px; background: rgba(255,255,255,0.2); z-index: 2;\n    }\n    .vid-card__progress-fill { height: 100%; width: 0; background: rgba(255,255,255,0.6); border-radius: 0 2px 2px 0; transition: width 0.3s linear; }\n\n    @media (max-width: 900px) {\n      .vid-testimonials { padding: 40px 24px 48px; }\n      .vid-testimonials__heading { font-size: 24px; margin-bottom: 24px; }\n      .vid-testimonials__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }\n    }\n    @media (max-width: 560px) {\n      .vid-testimonials { padding: 32px 0 40px; }\n      .vid-testimonials__heading { font-size: 20px; margin-bottom: 20px; padding: 0 20px; }\n      .vid-testimonials__grid {\n        display: flex; gap: 10px; overflow-x: auto; padding: 0 20px;\n        scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none;\n      }\n      .vid-testimonials__grid::-webkit-scrollbar { display: none; }\n      .vid-card { min-width: 200px; max-width: 220px; flex-shrink: 0; scroll-snap-align: start; }\n    }\n  </style>\n</head>\n<body>\n\n<section class=\"vid-testimonials\">\n  <div class=\"vid-testimonials__inner\">\n    <h2 class=\"vid-testimonials__heading\">What Our Customers Are Saying:</h2>\n    <div class=\"vid-testimonials__grid\">\n\n      <div class=\"vid-card\" onclick=\"toggleVid(this)\">\n        <video src=\"https://cdn.shopify.com/videos/c/o/v/59e32c00e2594dccb928c512ca9cf769.mp4\" loop playsinline muted preload=\"metadata\"></video>\n        <button class=\"vid-card__play\" aria-label=\"Play video\">\n          <svg class=\"play-icon\" viewBox=\"0 0 24 24\"><polygon points=\"6,4 20,12 6,20\"/></svg>\n          <svg class=\"pause-icon\" viewBox=\"0 0 24 24\" fill=\"#fff\"><rect x=\"5\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"15\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>\n        </button>\n        <div class=\"vid-card__menu\"><span></span><span></span><span></span></div>\n        <div class=\"vid-card__progress\"><div class=\"vid-card__progress-fill\"></div></div>\n      </div>\n\n      <div class=\"vid-card\" onclick=\"toggleVid(this)\">\n        <video src=\"https://cdn.shopify.com/videos/c/o/v/59e32c00e2594dccb928c512ca9cf769.mp4\" loop playsinline muted preload=\"metadata\"></video>\n        <button class=\"vid-card__play\" aria-label=\"Play video\">\n          <svg class=\"play-icon\" viewBox=\"0 0 24 24\"><polygon points=\"6,4 20,12 6,20\"/></svg>\n          <svg class=\"pause-icon\" viewBox=\"0 0 24 24\" fill=\"#fff\"><rect x=\"5\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"15\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>\n        </button>\n        <div class=\"vid-card__menu\"><span></span><span></span><span></span></div>\n        <div class=\"vid-card__progress\"><div class=\"vid-card__progress-fill\"></div></div>\n      </div>\n\n      <div class=\"vid-card\" onclick=\"toggleVid(this)\">\n        <video src=\"https://cdn.shopify.com/videos/c/o/v/59e32c00e2594dccb928c512ca9cf769.mp4\" loop playsinline muted preload=\"metadata\"></video>\n        <button class=\"vid-card__play\" aria-label=\"Play video\">\n          <svg class=\"play-icon\" viewBox=\"0 0 24 24\"><polygon points=\"6,4 20,12 6,20\"/></svg>\n          <svg class=\"pause-icon\" viewBox=\"0 0 24 24\" fill=\"#fff\"><rect x=\"5\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"15\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>\n        </button>\n        <div class=\"vid-card__menu\"><span></span><span></span><span></span></div>\n        <div class=\"vid-card__progress\"><div class=\"vid-card__progress-fill\"></div></div>\n      </div>\n\n      <div class=\"vid-card\" onclick=\"toggleVid(this)\">\n        <video src=\"https://cdn.shopify.com/videos/c/o/v/59e32c00e2594dccb928c512ca9cf769.mp4\" loop playsinline muted preload=\"metadata\"></video>\n        <button class=\"vid-card__play\" aria-label=\"Play video\">\n          <svg class=\"play-icon\" viewBox=\"0 0 24 24\"><polygon points=\"6,4 20,12 6,20\"/></svg>\n          <svg class=\"pause-icon\" viewBox=\"0 0 24 24\" fill=\"#fff\"><rect x=\"5\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"15\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/></svg>\n        </button>\n        <div class=\"vid-card__menu\"><span></span><span></span><span></span></div>\n        <div class=\"vid-card__progress\"><div class=\"vid-card__progress-fill\"></div></div>\n      </div>\n\n    </div>\n  </div>\n</section>\n\n<script>\nfunction toggleVid(card) {\n  var video = card.querySelector('video');\n  if (!video) return;\n\n  // Pause all others\n  document.querySelectorAll('.vid-card').forEach(function(c) {\n    if (c !== card) {\n      c.classList.remove('is-playing');\n      var v = c.querySelector('video');\n      if (v) { v.pause(); v.currentTime = 0; }\n    }\n  });\n\n  // Toggle\n  if (card.classList.contains('is-playing')) {\n    card.classList.remove('is-playing');\n    video.pause();\n  } else {\n    card.classList.add('is-playing');\n    video.play();\n  }\n\n  // Update progress bar\n  video.ontimeupdate = function() {\n    var fill = card.querySelector('.vid-card__progress-fill');\n    if (fill && video.duration) {\n      fill.style.width = (video.currentTime / video.duration * 100) + '%';\n    }\n  };\n}\n</script>\n\n</body>\n</html>"
+          }
+        },
+        "image_W8Q7rz": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/30_16.webp",
+            "aspect_ratio": "auto",
+            "object_fit": "cover",
+            "border_radius": 0,
+            "enable_lightbox": false,
+            "show_title": false,
+            "title": "Image title",
+            "show_text": false,
+            "text": "<p>Add descriptive text about your image here.</p>",
+            "caption": "",
+            "content_alignment": "center",
+            "content_spacing": 20,
+            "show_overlay": false,
+            "overlay_title": "<p>Overlay title</p>",
+            "overlay_text": "<p>Overlay text content goes here.</p>",
+            "overlay_vertical_alignment": "center",
+            "overlay_horizontal_alignment": "center",
+            "overlay_text_alignment": "center",
+            "overlay_padding": 40,
+            "overlay_color_start": "#000000",
+            "overlay_color_end": "#000000",
+            "overlay_opacity": 50,
+            "overlay_gradient_direction": 0,
+            "overlay_text_color": "#ffffff",
+            "title_size": 24,
+            "title_spacing": 12,
+            "title_color": "#000000",
+            "text_size": 16,
+            "text_spacing": 16,
+            "text_color": "#666666",
+            "caption_size": 14,
+            "caption_color": "#999999",
+            "overlay_title_size": 32,
+            "overlay_title_spacing": 16,
+            "overlay_text_size": 16
+          }
+        },
+        "order_timeline_9VkjVk": {
+          "type": "order_timeline",
+          "disabled": true,
+          "settings": {
+            "timeline_color_scheme": "background-1",
+            "order_within_label": "Order in",
+            "ships_within_label": "Ships",
+            "reset_hour": 16,
+            "shipping_lead_days": 1,
+            "skip_saturday": false,
+            "skip_sunday": false,
+            "date_locale": "en-US",
+            "label_size": 14,
+            "time_size": 14,
+            "border_width": 1,
+            "border_opacity": 0.1,
+            "border_radius": 10,
+            "margin_top": 10,
+            "margin_bottom": 10
+          }
+        },
+        "usp_rbUihm": {
+          "type": "usp",
+          "disabled": true,
+          "settings": {
+            "usp_1_text": "Fast Shipping",
+            "usp_1_icon": "truck",
+            "usp_2_text": "24/7 support",
+            "usp_2_icon": "chat_bubble",
+            "usp_3_text": "",
+            "usp_3_icon": "none",
+            "padding_top": 8,
+            "padding_bottom": 8,
+            "font_size_desktop": 12,
+            "font_size_mobile": 12,
+            "border_radius": 4,
+            "background_color": "#f3f3f3",
+            "text_color": "#2e2f3c",
+            "border_width": 0,
+            "border_color": "#212121"
+          }
+        },
+        "collapsible_tab_ptCdTk": {
+          "type": "collapsible_tab",
+          "disabled": true,
+          "settings": {
+            "heading": "Returns",
+            "icon": "none",
+            "content": "<p>If you're unhappy with your purchase, we'll find a solution for you. Most of our products can be returned within 365 days. All returns are subject to a $9.95 return fee deducted from your refund amount. Returns will be refunded to the original payment method or as a store credit. We do our best to make you comfortable, because let's face it, you're the best.</p>",
+            "page": "",
+            "open_by_default": false,
+            "show_product_description": false
+          }
+        },
+        "collapsible_tab_EBKNVc": {
+          "type": "collapsible_tab",
+          "disabled": true,
+          "settings": {
+            "heading": "Care Instructions",
+            "icon": "none",
+            "content": "<h3><strong>Washing Instructions</strong></h3><p>on a gentle cycle with like colors.<br/>mild detergent. Avoid bleach or fabric softeners—they can break down the fibers over time.<br/></p><p><strong>Drying Instructions</strong></p><p>or line dry for best results.<br/></p><p> <strong>General Tips</strong></p><p>Let me know if you'd like to format this for a product page, care card, or printable insert!</p>",
+            "page": "",
+            "open_by_default": false,
+            "show_product_description": false
+          }
+        },
+        "lumin_cross_sells_PdKwRH": {
+          "type": "lumin-cross-sells",
+          "disabled": true,
+          "settings": {
+            "metafield": "custom.cross_sells",
+            "color_scheme": "scheme-1",
+            "hue_rotate": 0,
+            "container_border_radius": 8,
+            "img_ratio": "ratio-1x1",
+            "img_border_radius": 6,
+            "btn_style": "button--primary",
+            "title": "Frequently Bought Together",
+            "title_font_size": "fs-lg",
+            "title_text_style": "body",
+            "description": "<p>Save up to 50% with one click!</p>",
+            "description_font_size": "fs-sm"
+          }
+        },
+        "description": {
+          "type": "description",
+          "disabled": true,
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "breadcrumbs_MW6ytk",
+        "review_mMj4kD",
+        "title_Fnnnm3",
+        "custom_liquid_k6VxRp",
+        "custom_liquid_XwN9a7",
+        "inventory_4fpVhP",
+        "line_PpdCPE",
+        "price",
+        "line_KPiMmi",
+        "trust_feature_xnRc3U",
+        "review_v1_FKwtt9",
+        "variant_picker",
+        "lumin_quantity_break_p77TDi",
+        "lumin_quantity_break_dnfpYT",
+        "lumin_quantity_break_wrHDTA",
+        "buy_buttons",
+        "custom_liquid_QcymEK",
+        "payment_pcDBqV",
+        "custom_liquid_6Jc3Di",
+        "custom_liquid_hm7Xk3",
+        "image_W8Q7rz",
+        "order_timeline_9VkjVk",
+        "usp_rbUihm",
+        "collapsible_tab_ptCdTk",
+        "collapsible_tab_EBKNVc",
+        "lumin_cross_sells_PdKwRH",
+        "description"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "no_scroll": false,
+        "show_feature_image_first": true,
+        "color_scheme": "background-1",
+        "block_padding": 1.5,
+        "media_size": "medium",
+        "constrain_to_viewport": false,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail",
+        "hide_slider_buttons": false,
+        "thumbnail_layout": "medium",
+        "thumbnail_size": 54,
+        "thumbnail_radius": 0,
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": true,
+        "variant_image_filtering": "none",
+        "filtering_products": [],
+        "mobile_thumbnails": "dots",
+        "mobile_slider_height": "adapt",
+        "show_full_image": true,
+        "first_image_size": 92,
+        "second_image_size": 0,
+        "show_container": false,
+        "container_bg": "#ffffff",
+        "container_radius": 10,
+        "container_padding": 20,
+        "container_border_color": "#ffc7c7",
+        "show_container_mb": false,
+        "container_bg_mb": "#ffffff",
+        "container_padding_mb": 20,
+        "container_radius_mb": 8,
+        "container_border_color_mb": "#fbdcdc",
+        "container_text": "✨ This offer is for limited time only",
+        "container_text_size": 13,
+        "container_text_bg": "#ffeeee",
+        "container_text_txt": "#000000",
+        "container_text_animation": true,
+        "container_text_speed": 20,
+        "padding_top": 24,
+        "padding_top_mb": 16,
+        "padding_bottom": 64
+      }
+    },
+    "custom_liquid_cQwEqR": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Social Reviews</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n    body { background: #fff; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }\n\n    .social-reviews { background: #ffffff; padding: 48px 40px 64px; }\n    .social-reviews__inner { max-width: 1100px; margin: 0 auto; }\n\n    /* Header */\n    .social-reviews__sub { font-size: 14px; font-weight: 400; color: #777; text-align: center; margin-bottom: 6px; }\n    .social-reviews__heading { font-size: 32px; font-weight: 700; color: #1A1A18; text-align: center; margin-bottom: 40px; }\n    .social-reviews__heading em { font-style: italic; color: #4A6741; }\n\n    /* Masonry 2-col (desktop) */\n    .social-reviews__grid { columns: 2; column-gap: 20px; }\n\n    .review-card {\n      break-inside: avoid;\n      background: #ffffff;\n      border: 1px solid #eaeaea;\n      border-radius: 14px;\n      padding: 24px;\n      margin-bottom: 20px;\n      display: inline-block;\n      width: 100%;\n    }\n\n    /* Author row */\n    .review-card__author { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }\n    .review-card__avatar {\n      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;\n      background: #E8EDE5; display: flex; align-items: center; justify-content: center;\n      font-size: 14px; font-weight: 600; color: #4A6741; overflow: hidden;\n    }\n    .review-card__avatar img { width: 100%; height: 100%; object-fit: cover; }\n    .review-card__avatar--green { background: #4A6741; color: #fff; }\n    .review-card__avatar--coral { background: #E8665A; color: #fff; }\n    .review-card__avatar--blue { background: #5B7FE8; color: #fff; }\n\n    .review-card__meta { flex: 1; }\n    .review-card__name { font-size: 14px; font-weight: 600; color: #1A1A18; }\n    .review-card__info { font-size: 12px; color: #999; margin-top: 1px; display: flex; align-items: center; gap: 6px; }\n\n    .review-card__date { font-size: 12px; color: #999; flex-shrink: 0; }\n\n    /* Trustpilot stars */\n    .tp-stars { display: flex; gap: 2px; margin-bottom: 10px; }\n    .tp-star { width: 20px; height: 20px; background: #00B67A; border-radius: 2px; display: flex; align-items: center; justify-content: center; }\n    .tp-star svg { width: 12px; height: 12px; fill: #fff; }\n\n    /* Review title (Trustpilot style) */\n    .review-card__title { font-size: 15px; font-weight: 700; color: #1A1A18; margin-bottom: 8px; }\n\n    /* Review text */\n    .review-card__text { font-size: 13.5px; font-weight: 400; color: #333; line-height: 1.65; }\n\n    /* Facebook-style actions */\n    .review-card__actions { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding-top: 10px; border-top: 1px solid #f0f0f0; }\n    .review-card__action { font-size: 12px; font-weight: 500; color: #666; cursor: pointer; }\n    .review-card__action--blue { color: #4A90D9; }\n    .review-card__actions-right { margin-left: auto; display: flex; gap: 4px; align-items: center; }\n\n    /* Reaction icons */\n    .reaction { width: 16px; height: 16px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; }\n    .reaction--like { background: #4A90D9; color: #fff; }\n    .reaction--love { background: #E8665A; color: #fff; }\n    .reaction-count { font-size: 12px; color: #999; margin-left: 2px; }\n\n    /* Nested reply */\n    .review-card__reply {\n      margin-top: 14px; padding: 14px 16px;\n      background: #f5f6f7; border-radius: 12px;\n    }\n    .review-card__reply .review-card__author { margin-bottom: 8px; }\n    .review-card__reply .review-card__avatar { width: 32px; height: 32px; font-size: 11px; }\n    .review-card__reply .review-card__text { font-size: 13px; }\n\n    /* Platform badge (small social icon) */\n    .platform-icons { display: flex; gap: 4px; margin-top: 10px; }\n    .platform-icon { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; }\n    .platform-icon--x { background: #1DA1F2; color: #fff; }\n    .platform-icon--fb { background: #1877F2; color: #fff; }\n    .platform-icon--pin { background: #E60023; color: #fff; }\n\n    /* Scroll hint (mobile only) */\n    .social-reviews__hint { display: none; }\n\n    /* ---- Mobile: horizontal swipe carousel ---- */\n    @media (max-width: 768px) {\n      .social-reviews { padding: 36px 0 48px; }\n      .social-reviews__sub,\n      .social-reviews__heading { padding-left: 20px; padding-right: 20px; }\n      .social-reviews__heading { font-size: 26px; margin-bottom: 8px; }\n\n      .social-reviews__hint {\n        display: block;\n        text-align: center;\n        font-size: 12px;\n        color: #aaa;\n        margin-bottom: 18px;\n      }\n\n      .social-reviews__grid {\n        columns: auto;\n        display: flex;\n        gap: 14px;\n        overflow-x: auto;\n        scroll-snap-type: x mandatory;\n        scroll-padding-left: 20px;\n        -webkit-overflow-scrolling: touch;\n        padding: 4px 20px 12px;\n        scrollbar-width: none;\n      }\n      .social-reviews__grid::-webkit-scrollbar { display: none; }\n\n      .review-card {\n        flex: 0 0 82%;\n        width: auto;\n        margin-bottom: 0;\n        padding: 20px;\n        scroll-snap-align: start;\n      }\n    }\n  </style>\n</head>\n<body>\n\n<section class=\"social-reviews\">\n  <div class=\"social-reviews__inner\">\n\n    <p class=\"social-reviews__sub\">Raw, unedited reviews</p>\n    <h2 class=\"social-reviews__heading\">Real Customers, <em>Real Results</em></h2>\n    <p class=\"social-reviews__hint\">← swipe to read more →</p>\n\n    <div class=\"social-reviews__grid\">\n\n      <!-- Facebook review 1 -->\n      <div class=\"review-card\">\n        <div class=\"review-card__author\">\n          <div class=\"review-card__avatar\"><img src=\"https://i.pravatar.cc/80?img=1\" alt=\"\"></div>\n          <div class=\"review-card__meta\">\n            <div class=\"review-card__name\">Jade Brown</div>\n          </div>\n        </div>\n        <p class=\"review-card__text\">I've tried so many cleanses and parasite formulas over the years and nothing compares to this. Within the first few days I could feel a shift—less bloating, more energy, and better digestion. After a couple of weeks, I actually saw results I didn't think were possible. Thank you Wild Harvest!</p>\n        <div class=\"review-card__actions\">\n          <span class=\"review-card__action\">1d</span>\n          <span class=\"review-card__action\">Like</span>\n          <span class=\"review-card__action\">Reply</span>\n          <span class=\"review-card__action review-card__action--blue\">Send Message</span>\n          <span class=\"review-card__action\">Hide</span>\n          <div class=\"review-card__actions-right\">\n            <span class=\"reaction-count\">6</span>\n            <span class=\"reaction reaction--like\">👍</span>\n            <span class=\"reaction reaction--love\">❤</span>\n          </div>\n        </div>\n        <div class=\"review-card__reply\">\n          <div class=\"review-card__author\">\n            <div class=\"review-card__avatar\"><img src=\"https://i.pravatar.cc/80?img=5\" alt=\"\"></div>\n            <div class=\"review-card__meta\"><div class=\"review-card__name\">Sarah L.</div></div>\n          </div>\n          <p class=\"review-card__text\">Within the first two weeks the bloating I had carried around my midsection for two years started to go down. By week four I was down 11 pounds without changing my diet at all.</p>\n        </div>\n      </div>\n\n      <!-- Trustpilot review 1 -->\n      <div class=\"review-card\">\n        <div style=\"display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;\">\n          <div class=\"tp-stars\">\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n          </div>\n          <span class=\"review-card__date\">Feb 2, 2025</span>\n        </div>\n        <p class=\"review-card__title\">Deep cleanse that actually works</p>\n        <p class=\"review-card__text\">I've tried so many supplements and cleanses before, but nothing worked like this. I had fatigue, bloating, and even skin issues from toxins and parasites. Wild Harvest gave me my life back. I feel clean, energized, and focused. Highly recommend to anyone needing a true reset.</p>\n        <div class=\"review-card__author\" style=\"margin-top:16px;margin-bottom:0;\">\n          <div class=\"review-card__avatar\"><img src=\"https://i.pravatar.cc/80?img=10\" alt=\"\"></div>\n          <div class=\"review-card__meta\">\n            <div class=\"review-card__name\">Lauren Phillips</div>\n            <div class=\"review-card__info\">1 review <span>⊕ US</span></div>\n          </div>\n        </div>\n      </div>\n\n      <!-- Trustpilot review 2 -->\n      <div class=\"review-card\">\n        <div class=\"review-card__author\">\n          <div class=\"review-card__avatar\"><img src=\"https://i.pravatar.cc/80?img=20\" alt=\"\"></div>\n          <div class=\"review-card__meta\">\n            <div class=\"review-card__name\">Monica R.</div>\n            <div class=\"review-card__info\">2 reviews <span>⊕ US</span></div>\n          </div>\n        </div>\n        <div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;\">\n          <div class=\"tp-stars\">\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n          </div>\n          <span class=\"review-card__date\">Jan 15, 2025</span>\n        </div>\n        <p class=\"review-card__title\">Parasites gone!</p>\n        <p class=\"review-card__text\">I did a stool test before and after using this and was shocked at what came out. I feel lighter, cleaner, and my body thanks me every day. No more bloating or stomach pain!</p>\n        <div class=\"review-card__reply\">\n          <div class=\"review-card__author\">\n            <div class=\"review-card__avatar\"><img src=\"https://i.pravatar.cc/80?img=25\" alt=\"\"></div>\n            <div class=\"review-card__meta\"><div class=\"review-card__name\">Sarah L.</div></div>\n          </div>\n          <p class=\"review-card__text\">Same here! I passed so many things I didn't even know were in my body. This stuff works!</p>\n        </div>\n        <div class=\"platform-icons\">\n          <span class=\"platform-icon platform-icon--x\">𝕏</span>\n          <span class=\"platform-icon platform-icon--fb\">f</span>\n          <span class=\"platform-icon platform-icon--pin\">P</span>\n        </div>\n      </div>\n\n      <!-- Trustpilot review 3 -->\n      <div class=\"review-card\">\n        <div style=\"display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;\">\n          <div class=\"tp-stars\">\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n            <div class=\"tp-star\"><svg viewBox=\"0 0 24 24\"><polygon points=\"12,2 15,9 22,9 17,14 18,21 12,17 6,21 7,14 2,9 9,9\"/></svg></div>\n          </div>\n          <span class=\"review-card__date\">Feb 20, 2025</span>\n        </div>\n        <p class=\"review-card__title\">Finally feel like myself again</p>\n        <p class=\"review-card__text\">This cleanse is the real deal. I had constant bloating, brain fog, and fatigue for months. After using Wild Harvest Gut Cleanse, I noticed a huge difference in my digestion and energy levels. I also feel lighter and more clear mentally. Highly recommend!</p>\n        <div class=\"review-card__author\" style=\"margin-top:16px;margin-bottom:0;\">\n          <div class=\"review-card__avatar\"><img src=\"https://i.pravatar.cc/80?img=32\" alt=\"\"></div>\n          <div class=\"review-card__meta\">\n            <div class=\"review-card__name\">Lauren Phillips</div>\n            <div class=\"review-card__info\">1 review <span>⊕ US</span></div>\n          </div>\n        </div>\n      </div>\n\n      <!-- Facebook review 2 -->\n      <div class=\"review-card\">\n        <div class=\"review-card__author\">\n          <div class=\"review-card__avatar\"><img src=\"https://i.pravatar.cc/80?img=44\" alt=\"\"></div>\n          <div class=\"review-card__meta\">\n            <div class=\"review-card__name\">Jessica Moore</div>\n          </div>\n        </div>\n        <p class=\"review-card__text\">I was skeptical at first, but after doing some research on the ingredients—fulvic acid, wormwood, clove—I decided to give it a try. Best decision ever. It's powerful but gentle, and I love that it's all natural. My gut has never felt better.</p>\n        <div class=\"review-card__actions\">\n          <span class=\"review-card__action\">3d</span>\n          <span class=\"review-card__action\">Like</span>\n          <span class=\"review-card__action\">Reply</span>\n          <span class=\"review-card__action review-card__action--blue\">Send Message</span>\n          <span class=\"review-card__action\">Hide</span>\n        </div>\n      </div>\n\n      <!-- Facebook-style comment -->\n      <div class=\"review-card\">\n        <div class=\"review-card__author\">\n          <div class=\"review-card__avatar review-card__avatar--green\">NM</div>\n          <div class=\"review-card__meta\">\n            <div class=\"review-card__name\">Natalie M.</div>\n          </div>\n        </div>\n        <p class=\"review-card__text\">Wild Harvest has become a staple in my wellness routine. I do it every few months just to keep my gut clean and my immune system strong. You can feel the difference right away—less bloating, better digestion, more energy. Love the natural ingredients!</p>\n        <div class=\"review-card__actions\">\n          <span class=\"review-card__action\">2d</span>\n          <span class=\"review-card__action\">Like</span>\n          <span class=\"review-card__action\">Reply</span>\n          <span class=\"review-card__action review-card__action--blue\">Send Message</span>\n          <span class=\"review-card__action\">Hide</span>\n        </div>\n      </div>\n\n      <!-- Simple text review -->\n      <div class=\"review-card\">\n        <div class=\"review-card__author\">\n          <div class=\"review-card__avatar\"><img src=\"https://i.pravatar.cc/80?img=52\" alt=\"\"></div>\n          <div class=\"review-card__meta\">\n            <div class=\"review-card__name\">David Thompson</div>\n            <div class=\"review-card__info\">1 review <span>⊕ US</span></div>\n          </div>\n        </div>\n        <p class=\"review-card__text\">I've struggled with digestive issues and suspected parasites for a while. Wild Harvest helped me finally cleanse and reset. I have more energy, my skin is clearer, and I just feel healthier overall. This is part of my regular routine now.</p>\n      </div>\n\n      <!-- Simple text review -->\n      <div class=\"review-card\">\n        <div class=\"review-card__author\">\n          <div class=\"review-card__avatar review-card__avatar--coral\">KB</div>\n          <div class=\"review-card__meta\">\n            <div class=\"review-card__name\">Kevin B.</div>\n          </div>\n        </div>\n        <p class=\"review-card__text\">I've been using Wild Harvest for a month now and feel amazing. My sleep is better, my digestion is on point, and I no longer crave junk food. This is a must-have for anyone looking to reset their gut and get rid of unwanted guests.</p>\n      </div>\n\n    </div>\n  </div>\n</section>\n\n</body>\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_FkLxie": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>GutCleanse Stats + CTA</title>\n  <link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    :root {\n      --gc-text: #f4f1e9;\n      --gc-muted: rgba(244, 241, 233, 0.8);\n      --gc-rule: rgba(244, 241, 233, 0.22);\n      --gc-overlay: #3a5240;\n      --gc-overlay-opacity: 0.8;\n      --gc-btn-bg: #f4f1e9;\n      --gc-btn-text: #2f4a35;\n    }\n\n    * { box-sizing: border-box; }\n\n    body {\n      margin: 0;\n      background: #e9e6dd;\n      font-family: 'Poppins', sans-serif;\n    }\n\n    .gc-banner {\n      position: relative;\n      isolation: isolate;\n      overflow: hidden;\n      color: var(--gc-text);\n      background-color: var(--gc-overlay);\n      background-image: url('https://cdn.shopify.com/s/files/1/0744/4709/3949/files/30_14.png');\n      background-size: cover;\n      background-position: center;\n      background-repeat: no-repeat;\n    }\n\n    .gc-banner::before {\n      content: \"\";\n      position: absolute;\n      inset: 0;\n      z-index: 0;\n      background: var(--gc-overlay);\n      opacity: var(--gc-overlay-opacity);\n    }\n\n    .gc-inner {\n      position: relative;\n      z-index: 1;\n      display: flex;\n      flex-wrap: wrap;\n      align-items: stretch;\n      gap: clamp(24px, 4vw, 56px);\n      width: 100%;\n      max-width: 1440px;\n      margin: 0 auto;\n      padding: clamp(28px, 4vw, 56px) clamp(24px, 4vw, 60px);\n    }\n\n    /* Stats */\n    .gc-stats {\n      flex: 1.4 1 420px;\n      min-width: 0;\n      display: grid;\n      grid-template-columns: repeat(2, minmax(0, 1fr));\n      column-gap: clamp(24px, 3vw, 56px);\n      align-content: center;\n    }\n\n    .gc-stat {\n      min-width: 0;\n      padding: clamp(16px, 2.2vw, 26px) 0;\n    }\n\n    .gc-stat:nth-child(1),\n    .gc-stat:nth-child(2) {\n      border-bottom: 1px solid var(--gc-rule);\n    }\n\n    .gc-num {\n      margin: 0 0 0.5rem;\n      font-weight: 700;\n      font-size: clamp(2.1rem, 3.4vw, 3rem);\n      line-height: 1;\n      letter-spacing: -0.02em;\n    }\n\n    .gc-lead {\n      margin: 0 0 0.25rem;\n      font-weight: 700;\n      font-size: clamp(0.95rem, 1.05vw, 1.05rem);\n      line-height: 1.3;\n    }\n\n    .gc-desc {\n      margin: 0;\n      font-weight: 400;\n      font-size: clamp(0.95rem, 1.05vw, 1.05rem);\n      line-height: 1.35;\n      color: var(--gc-muted);\n    }\n\n    /* CTA */\n    .gc-cta {\n      flex: 1 1 300px;\n      min-width: 0;\n      display: flex;\n      flex-direction: column;\n      justify-content: center;\n      align-items: center;\n      text-align: center;\n      gap: clamp(14px, 1.6vw, 20px);\n    }\n\n    .gc-title {\n      margin: 0;\n      font-weight: 700;\n      font-size: clamp(1.5rem, 2.1vw, 2rem);\n      line-height: 1.14;\n      letter-spacing: -0.01em;\n      text-wrap: balance;\n    }\n\n    .gc-sub {\n      margin: 0;\n      max-width: 38ch;\n      font-weight: 400;\n      font-size: clamp(0.92rem, 1vw, 1rem);\n      line-height: 1.45;\n      color: var(--gc-muted);\n    }\n\n    .gc-btn {\n      display: block;\n      width: 100%;\n      margin-top: 0.4rem;\n      padding: clamp(14px, 1.6vw, 18px) 24px;\n      border-radius: 10px;\n      background: var(--gc-btn-bg);\n      color: var(--gc-btn-text);\n      font-weight: 700;\n      font-size: clamp(1rem, 1.1vw, 1.1rem);\n      text-align: center;\n      text-decoration: none;\n      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);\n      transition: transform 0.18s ease, box-shadow 0.18s ease;\n    }\n\n    .gc-btn:hover {\n      transform: translateY(-2px);\n      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);\n    }\n\n    .gc-guarantee {\n      display: inline-flex;\n      align-items: center;\n      gap: 8px;\n      margin: 0;\n      font-weight: 700;\n      font-size: 0.8rem;\n      letter-spacing: 0.04em;\n    }\n\n    .gc-guarantee svg {\n      width: 16px;\n      height: 16px;\n      flex: 0 0 auto;\n    }\n\n    /* Desktop divider */\n    @media (min-width: 900px) {\n      .gc-cta {\n        border-left: 1px solid var(--gc-rule);\n        padding-left: clamp(28px, 3vw, 56px);\n      }\n    }\n\n    /* Mobile stack */\n    @media (max-width: 600px) {\n      .gc-stats { grid-template-columns: minmax(0, 1fr); }\n      .gc-stat:nth-child(3) { border-bottom: 1px solid var(--gc-rule); }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"gc-banner\">\n    <div class=\"gc-inner\">\n      <div class=\"gc-stats\">\n        <div class=\"gc-stat\">\n          <p class=\"gc-num\">87%</p>\n          <p class=\"gc-lead\">Reported noticeable improvement</p>\n          <p class=\"gc-desc\">in bloating and digestive comfort within the first 2 weeks*</p>\n        </div>\n        <div class=\"gc-stat\">\n          <p class=\"gc-num\">82%</p>\n          <p class=\"gc-lead\">Noticed improved energy levels</p>\n          <p class=\"gc-desc\">and reduced fatigue after completing the first cycle*</p>\n        </div>\n        <div class=\"gc-stat\">\n          <p class=\"gc-num\">91%</p>\n          <p class=\"gc-lead\">Reported no side effects,</p>\n          <p class=\"gc-desc\">no cramping, no nausea, no harsh reactions*</p>\n        </div>\n        <div class=\"gc-stat\">\n          <p class=\"gc-num\">88%</p>\n          <p class=\"gc-lead\">Said they would recommend Wild Harvest&reg; GutCleanse</p>\n          <p class=\"gc-desc\">to a friend or family member*</p>\n        </div>\n      </div>\n\n      <div class=\"gc-cta\">\n        <h2 class=\"gc-title\">Natural Herbal Detox for a Cleaner, Healthier Gut</h2>\n        <p class=\"gc-sub\">2-step system: herbal cleanse + fulvic acid mineral recovery for complete gut restoration</p>\n        <a class=\"gc-btn\" href=\"#\">Try Risk-Free Today</a>\n        <p class=\"gc-guarantee\">\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n            <circle cx=\"12\" cy=\"12\" r=\"10\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n            <path d=\"M8 12.5l2.5 2.5L16 9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          </svg>\n          30-day money back guarantee\n        </p>\n      </div>\n    </div>\n  </div>\n</body>\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_fjEUMp": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>4 Reasons Why — Preview</title>\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n  <link href=\"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n    body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; background: #fff; }\n\n    #four-reasons { background: #F4F6F9; padding: 56px clamp(16px, 3vw, 40px); }\n    #four-reasons .fr4-wrap { max-width: 1280px; margin: 0 auto; }\n\n    #four-reasons .fr4-title {\n      margin-bottom: clamp(28px, 4vw, 48px);\n      font-family: 'Space Grotesk', sans-serif;\n      font-weight: 700;\n      font-size: clamp(24px, 3.2vw, 40px);\n      line-height: 1.2;\n      color: #1B2430;\n      text-align: center;\n    }\n    #four-reasons .fr4-title .accent { color: #5E7C5E; }\n\n    #four-reasons .fr4-grid {\n      display: grid;\n      grid-template-columns: repeat(4, 1fr);\n      gap: clamp(16px, 1.8vw, 26px);\n    }\n\n    #four-reasons .fr4-card {\n      display: flex;\n      flex-direction: column;\n      background: #fff;\n      border: 1px solid #E4E8EE;\n      border-radius: 16px;\n      padding: clamp(16px, 1.4vw, 22px);\n    }\n\n    /* Square image container */\n    #four-reasons .fr4-card__img-wrap {\n      width: 100%;\n      aspect-ratio: 1 / 1;\n      border-radius: 12px;\n      overflow: hidden;\n      background: #E9ECEF;\n      margin-bottom: clamp(16px, 1.6vw, 22px);\n      flex-shrink: 0;\n    }\n\n    #four-reasons .fr4-card__img-wrap img {\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n      display: block;\n    }\n\n    #four-reasons .fr4-card__title {\n      margin-bottom: clamp(12px, 1.2vw, 16px);\n      font-family: 'Space Grotesk', sans-serif;\n      font-weight: 700;\n      font-size: clamp(17px, 1.35vw, 21px);\n      line-height: 1.25;\n      color: #1B2430;\n      text-align: center;\n    }\n\n    #four-reasons .fr4-card__text {\n      font-family: 'Plus Jakarta Sans', sans-serif;\n      font-weight: 400;\n      font-size: clamp(14px, 1.05vw, 16px);\n      line-height: 1.55;\n      color: #5A6472;\n      text-align: center;\n    }\n\n    @media (max-width: 990px) {\n      #four-reasons .fr4-grid { grid-template-columns: repeat(2, 1fr); }\n    }\n    @media (max-width: 560px) {\n      #four-reasons .fr4-grid { grid-template-columns: 1fr; }\n    }\n  </style>\n</head>\n<body>\n\n<section id=\"four-reasons\">\n  <div class=\"fr4-wrap\">\n\n    <h2 class=\"fr4-title\">\n      4 Reasons WildHarvest&reg; GutCleanse Is the Smarter\n      <span class=\"accent\">Parasite Cleanse</span>\n    </h2>\n\n    <div class=\"fr4-grid\">\n\n      <article class=\"fr4-card\">\n        <div class=\"fr4-card__img-wrap\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/15_48c02238-eaa2-41b8-b2bc-f39b82fae863.png?width=393\" alt=\"Targets the Full Parasite Lifecycle\" loading=\"lazy\">\n        </div>\n        <h3 class=\"fr4-card__title\">1. Targets the Full Parasite Lifecycle</h3>\n        <p class=\"fr4-card__text\">Most cleanses only kill adult parasites, leaving eggs and larvae behind to reinfect you within weeks. WildHarvest&reg; combines wormwood (targets adult worms) with clove (prevents eggs from hatching), and the cycling protocol catches newly hatched organisms in subsequent rounds.</p>\n      </article>\n\n      <article class=\"fr4-card\">\n        <div class=\"fr4-card__img-wrap\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/17_828ba66f-7983-4fa7-ab0a-5a169343216c.png?width=393\" alt=\"Wormwood, Clove, Neem & Pumpkin Seed\" loading=\"lazy\">\n        </div>\n        <h3 class=\"fr4-card__title\">2. Wormwood, Clove, Neem &amp; Pumpkin Seed</h3>\n        <p class=\"fr4-card__text\">Wormwood's absinthin targets intestinal worms. Clove's eugenol disrupts parasite cell membranes. Neem brings Ayurvedic anti-parasitic tradition. Pumpkin seed alkaloids paralyze worms for easier expulsion. Together, a multi-mechanism cleanse that works from every angle.</p>\n      </article>\n\n      <article class=\"fr4-card\">\n        <div class=\"fr4-card__img-wrap\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/18_91db8dc4-c38b-4ca6-86ab-9ae315bb2d77.png?width=393\" alt=\"Fulvic Acid Recovery\" loading=\"lazy\">\n        </div>\n        <h3 class=\"fr4-card__title\">3. Fulvic Acid Recovery, The Step Most Skip</h3>\n        <p class=\"fr4-card__text\">Parasites don't just live in your gut, they steal your nutrients. Fulvic acid trace minerals enhance nutrient absorption, repair gut lining, and restore immune function. You don't just eliminate the problem, you rebuild the foundation for long-term gut health.</p>\n      </article>\n\n      <article class=\"fr4-card\">\n        <div class=\"fr4-card__img-wrap\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/Untitled_design_22_1.png?width=393\" alt=\"Clean, Tested Quality\" loading=\"lazy\">\n        </div>\n        <h3 class=\"fr4-card__title\">4. Clean, Tested Quality, No Surprises</h3>\n        <p class=\"fr4-card__text\">Non-GMO, vegan, gluten-free, alcohol-free, cruelty-free. No synthetic chemicals, no fillers, no artificial anything. What's on the label is exactly what's in the bottle. No proprietary blends hiding weak dosages.</p>\n      </article>\n\n    </div>\n  </div>\n</section>\n\n</body>\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_ytqVYB": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Real Stories Reviews</title>\n  <link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    :root {\n      --rv-bg: #f2f1e8;\n      --rv-card: #f8f7f0;\n      --rv-border: #dcdacb;\n      --rv-heading: #1d251f;\n      --rv-accent: #5b7a60;\n      --rv-text: #35352d;\n      --rv-muted: #6f6f64;\n    }\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n    body { font-family: 'Poppins', sans-serif; -webkit-font-smoothing: antialiased; }\n\n    .rv-section { background: var(--rv-bg); padding: clamp(40px,6vw,72px) 0 clamp(32px,5vw,56px); }\n    .rv-inner { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px,4vw,48px); }\n\n    /* Header */\n    .rv-head { text-align: center; margin-bottom: clamp(28px,4vw,44px); }\n    .rv-head__stars { display: inline-flex; gap: 4px; margin-bottom: 14px; }\n    .rv-head__stars .rv-star { width: 22px; height: 22px; fill: var(--rv-accent); }\n    .rv-title { font-weight: 700; font-size: clamp(1.8rem,3.4vw,2.8rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--rv-heading); margin-bottom: 12px; }\n    .rv-title em { font-style: normal; color: var(--rv-accent); }\n    .rv-sub { font-size: clamp(1rem,1.3vw,1.15rem); color: var(--rv-muted); }\n\n    /* Track */\n    .rv-track { display: flex; gap: clamp(16px,1.6vw,24px); overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 8px; }\n    .rv-track::-webkit-scrollbar { display: none; }\n\n    /* Card */\n    .rv-card { flex: 0 0 85%; scroll-snap-align: start; display: flex; flex-direction: column; background: var(--rv-card); border: 1px solid var(--rv-border); border-radius: 18px; padding: clamp(22px,2.4vw,30px); }\n    @media (min-width: 640px) { .rv-card { flex-basis: 47%; } }\n    @media (min-width: 1000px) { .rv-card { flex-basis: 31.2%; } }\n\n    .rv-card__rating { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }\n    .rv-card__score { font-weight: 700; font-size: 1.15rem; color: var(--rv-heading); }\n    .rv-card__stars { display: inline-flex; gap: 3px; }\n    .rv-card__stars .rv-star { width: 17px; height: 17px; fill: var(--rv-accent); }\n\n    .rv-card__title { font-weight: 700; font-size: clamp(1.15rem,1.4vw,1.4rem); line-height: 1.25; color: var(--rv-heading); margin-bottom: 14px; }\n    .rv-card__body { font-size: clamp(0.95rem,1.05vw,1.05rem); line-height: 1.6; color: var(--rv-text); margin-bottom: 22px; }\n\n    .rv-card__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }\n    .rv-card__author { font-size: 0.95rem; color: var(--rv-muted); }\n    .rv-card__verified { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; color: var(--rv-accent); }\n    .rv-card__verified svg { width: 16px; height: 16px; fill: var(--rv-accent); flex: 0 0 auto; }\n\n    /* Dots */\n    .rv-dots { display: flex; justify-content: center; gap: 9px; margin-top: clamp(24px,3vw,36px); }\n    .rv-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; cursor: pointer; padding: 0; background: color-mix(in srgb, var(--rv-accent) 28%, transparent); transition: background .2s ease, transform .2s ease; }\n    .rv-dot.is-active { background: var(--rv-accent); transform: scale(1.15); }\n  </style>\n</head>\n<body>\n\n<section class=\"rv-section\" id=\"reviews\">\n  <div class=\"rv-inner\">\n\n    <div class=\"rv-head\">\n      <div class=\"rv-head__stars\" id=\"head-stars\"></div>\n      <h2 class=\"rv-title\">Real Stories, <em>Real Results</em></h2>\n      <p class=\"rv-sub\">Honest experiences from real people using WildHarvest&reg; GutCleanse</p>\n    </div>\n\n    <div class=\"rv-track\" id=\"track\"></div>\n    <div class=\"rv-dots\" id=\"dots\"></div>\n\n  </div>\n</section>\n\n<script>\n  var STAR = '<svg class=\"rv-star\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.401 8.172L12 18.896l-7.335 3.863 1.401-8.172L.132 9.21l8.2-1.192z\"/></svg>';\n  var SEAL = '<svg viewBox=\"0 0 24 24\" fill-rule=\"evenodd\" aria-hidden=\"true\"><path d=\"M23 12l-2.44-2.78.34-3.68-3.61-.82-1.89-3.18L12 3l-3.4-1.46-1.89 3.18-3.61.81.34 3.69L1 12l2.44 2.78-.34 3.69 3.61.82 1.89 3.18L12 21l3.4 1.46 1.89-3.18 3.61-.82-.34-3.68zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48z\"/></svg>';\n\n  var reviews = [\n    { score:\"4.9\", title:\"I Can Finally Eat Without Feeling Like a Balloon\", body:\"I've dealt with bloating and gas after every single meal for over two years. Doctors said it was IBS and told me to manage stress. I started the WildHarvest GutCleanse out of desperation and by day 5, the bloating was already noticeably less. By the end of the first cycle, I was eating full meals without that awful pressure in my stomach. I'm on my third cycle now and my digestion has never been this smooth. I genuinely feel like a different person.\", name:\"Priya M.\", age:\"34\" },\n    { score:\"5.0\", title:\"What I Saw on Day 7 Told Me Everything I Needed to Know\", body:\"I'll spare the details, but let's just say what came out during the first week of this cleanse was deeply unsettling. I had no idea what was living inside me. The wormwood and clove blend clearly did its job. By week two, my energy was higher than it had been in months. My skin cleared up. The brain fog I'd been blaming on work stress \\u2014 gone. I've told everyone in my family to do this cleanse. Three cycles in and I feel ten years younger.\", name:\"Rahul S.\", age:\"41\" },\n    { score:\"4.9\", title:\"My Naturopath Was Impressed\", body:\"I mentioned to my naturopath that I'd started a parasite cleanse with wormwood and clove. She looked at the ingredient list and said it was one of the cleanest formulations she'd seen \\u2014 no fillers, no harsh chemicals, proper traditional herbs. By my second appointment, my digestion had improved dramatically and my chronic fatigue was lifting. She said to keep doing what I was doing. Four months in and I'm not stopping.\", name:\"Sarah K.\", age:\"38\" },\n    { score:\"5.0\", title:\"Better Than Dewormers\", body:\"I've tried prescription dewormers before and they wiped me out for days. A friend recommended this and I was skeptical that herbs alone worked without the harsh side effects. Gentle but effective \\u2014 I did three full cycles and it transformed my digestion, my energy, and I even lost the stubborn weight around my middle.\", name:\"David R.\", age:\"47\" },\n    { score:\"5.0\", title:\"Worth Every Penny\", body:\"I was hesitant about the price, but after one cycle I'm completely sold. The bloating that plagued me for years is gone, I sleep better, and I've stopped reaching for sugar. I've already reordered and recommended it to my sister and two friends.\", name:\"Megan T.\", age:\"29\" }\n  ];\n\n  document.getElementById('head-stars').innerHTML = STAR.repeat(5);\n\n  var track = document.getElementById('track');\n  var dotsWrap = document.getElementById('dots');\n\n  track.innerHTML = reviews.map(function (r) {\n    return '<article class=\"rv-card\">' +\n      '<div class=\"rv-card__rating\"><span class=\"rv-card__score\">' + r.score + '</span><span class=\"rv-card__stars\">' + STAR.repeat(5) + '</span></div>' +\n      '<h3 class=\"rv-card__title\">\\u201C' + r.title + '\\u201D</h3>' +\n      '<p class=\"rv-card__body\">' + r.body + '</p>' +\n      '<div class=\"rv-card__foot\"><span class=\"rv-card__author\">' + r.name + ', ' + r.age + '</span>' +\n      '<span class=\"rv-card__verified\">' + SEAL + 'Verified Customer</span></div>' +\n    '</article>';\n  }).join('');\n\n  dotsWrap.innerHTML = reviews.map(function (_, i) {\n    return '<button class=\"rv-dot' + (i === 0 ? ' is-active' : '') + '\" type=\"button\" aria-label=\"Go to review ' + (i + 1) + '\"></button>';\n  }).join('');\n\n  var cards = Array.prototype.slice.call(track.querySelectorAll('.rv-card'));\n  var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll('.rv-dot'));\n\n  function setActive(i) { dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === i); }); }\n  dots.forEach(function (dot, i) { dot.addEventListener('click', function () { cards[i].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); }); });\n\n  var io = new IntersectionObserver(function (entries) {\n    entries.forEach(function (e) { if (e.isIntersecting) { var idx = cards.indexOf(e.target); if (idx > -1) setActive(idx); } });\n  }, { root: track, threshold: 0.6 });\n  cards.forEach(function (c) { io.observe(c); });\n</script>\n\n</body>\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_EWfMik": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Feel Better Benefits</title>\n  <link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    :root {\n      --fb-bg: #647a5e;\n      --fb-accent: #c3ddae;\n      --fb-heading: #f4f5ed;\n      --fb-text: #f4f5ed;\n      --fb-sub: #e3e8db;\n      --fb-icon: #d6e2c9;\n      --fb-ring: #ffffff;\n    }\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n    body { font-family: 'Poppins', sans-serif; -webkit-font-smoothing: antialiased; }\n\n    .fb-section { background: var(--fb-bg); color: var(--fb-text); padding: clamp(44px,6vw,80px) 0 clamp(40px,5vw,72px); overflow: hidden; }\n    .fb-inner { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px,4vw,56px); }\n\n    /* Header */\n    .fb-head { text-align: center; margin-bottom: clamp(36px,5vw,64px); }\n    .fb-title { font-weight: 700; font-size: clamp(1.9rem,3.6vw,3rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--fb-heading); margin-bottom: 14px; }\n    .fb-title em { font-style: normal; color: var(--fb-accent); }\n    .fb-sub { font-size: clamp(1rem,1.3vw,1.2rem); color: var(--fb-sub); max-width: 60ch; margin: 0 auto; }\n\n    /* Layout */\n    .fb-grid { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(32px,5vw,72px); }\n\n    /* Benefits */\n    .fb-benefits { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: clamp(24px,3vw,56px); row-gap: clamp(36px,5vw,64px); }\n    .fb-benefit { min-width: 0; }\n    .fb-benefit__icon { width: 46px; height: 46px; color: var(--fb-icon); margin-bottom: 16px; }\n    .fb-benefit__icon svg { width: 100%; height: 100%; display: block; }\n    .fb-benefit__label { font-weight: 700; font-size: clamp(1.1rem,1.5vw,1.4rem); line-height: 1.2; color: var(--fb-text); }\n\n    /* Media + rings */\n    .fb-media { position: relative; display: flex; align-items: center; justify-content: center; min-height: clamp(340px,32vw,460px); }\n    .fb-ring { position: absolute; aspect-ratio: 1; border-radius: 50%; border: 1px dashed var(--fb-ring); }\n    .fb-ring--outer { width: min(96%,480px); }\n    .fb-ring--inner { width: min(78%,380px); }\n    .fb-media img { position: relative; z-index: 1; width: min(74%,360px); height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.22)); }\n\n    @media (max-width: 880px) {\n      .fb-grid { grid-template-columns: 1fr; gap: clamp(36px,8vw,56px); }\n      .fb-media { order: 2; }\n    }\n  </style>\n</head>\n<body>\n\n<section class=\"fb-section\">\n  <div class=\"fb-inner\">\n\n    <div class=\"fb-head\">\n      <h2 class=\"fb-title\"><em>Feel Better.</em> Every Day.</h2>\n      <p class=\"fb-sub\">From a cleaner gut to renewed energy, here's what makes WildHarvest&reg; different.</p>\n    </div>\n\n    <div class=\"fb-grid\">\n      <div class=\"fb-benefits\">\n        <div class=\"fb-benefit\">\n          <div class=\"fb-benefit__icon\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 30c3-5 6 5 9 0s6 5 9 0 6 5 9 0\"/><circle cx=\"42\" cy=\"26\" r=\"2.4\"/></svg></div>\n          <p class=\"fb-benefit__label\">Eliminates Parasite &amp; Worm</p>\n        </div>\n        <div class=\"fb-benefit\">\n          <div class=\"fb-benefit__icon\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 11h6a5 5 0 0 1 0 10h-6a5 5 0 0 0 0 10h6a5 5 0 0 1 0 10h-6\"/><path d=\"M33 24l6 2v5c0 4-6 6-6 6s-6-2-6-6v-5z\"/><path d=\"M33 28v6M30 31h6\"/></svg></div>\n          <p class=\"fb-benefit__label\">Restores Gut Health</p>\n        </div>\n        <div class=\"fb-benefit\">\n          <div class=\"fb-benefit__icon\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 6 14 27h9l-2 15 13-21h-9z\"/></svg></div>\n          <p class=\"fb-benefit__label\">Improves Energy &amp; Vitality</p>\n        </div>\n        <div class=\"fb-benefit\">\n          <div class=\"fb-benefit__icon\"><svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c-7 2-10 9-7 16s9 11 16 8 9-9 7-15\"/><circle cx=\"31\" cy=\"13\" r=\"2.2\"/><circle cx=\"38\" cy=\"19\" r=\"1.6\"/><circle cx=\"34\" cy=\"25\" r=\"1.3\"/></svg></div>\n          <p class=\"fb-benefit__label\">Reduces Bloating &amp; Gas</p>\n        </div>\n      </div>\n\n      <div class=\"fb-media\">\n        <span class=\"fb-ring fb-ring--outer\"></span>\n        <span class=\"fb-ring fb-ring--inner\"></span>\n        <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/30_10.png?width=710\" alt=\"WildHarvest GutCleanse 2-step kit\" loading=\"lazy\">\n      </div>\n    </div>\n\n  </div>\n</section>\n\n</body>\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_TN8k4h": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Proven Benefits</title>\n  <link href=\"https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400&display=swap\" rel=\"stylesheet\">\n  <style>\n    :root {\n      --pb-bg: #faf9f2;\n      --pb-card: #ffffff;\n      --pb-border: #e6e4d8;\n      --pb-accent: #5b7a60;\n      --pb-heading: #1c1c18;\n      --pb-text: #454540;\n      --pb-muted: #6f6f64;\n    }\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n    body { font-family: 'Poppins', sans-serif; -webkit-font-smoothing: antialiased; }\n\n    .pb-section { background: var(--pb-bg); padding: clamp(40px,6vw,72px) 0 clamp(44px,6vw,76px); }\n    .pb-inner { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px,4vw,48px); }\n\n    /* Header */\n    .pb-head { text-align: center; margin-bottom: clamp(32px,4vw,48px); }\n    .pb-title { font-weight: 700; font-size: clamp(1.8rem,3.4vw,2.7rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--pb-heading); margin-bottom: 12px; }\n    .pb-title em { font-style: normal; color: var(--pb-accent); }\n    .pb-sub { font-size: clamp(1rem,1.25vw,1.15rem); line-height: 1.5; color: var(--pb-text); max-width: 64ch; margin: 0 auto; }\n\n    /* Grid */\n    .pb-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px,1.8vw,24px); }\n    @media (max-width: 760px) { .pb-grid { grid-template-columns: 1fr; } }\n\n    /* Card */\n    .pb-card { background: var(--pb-card); border: 1px solid var(--pb-border); border-radius: 16px; overflow: hidden; }\n    .pb-card__head { display: flex; align-items: center; gap: clamp(16px,1.8vw,24px); padding: clamp(14px,1.4vw,18px); cursor: pointer; background: none; border: 0; width: 100%; text-align: left; }\n    .pb-card__img { flex: 0 0 auto; width: clamp(84px,8vw,110px); aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--pb-border); }\n    .pb-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }\n    .pb-card__meta { flex: 1; min-width: 0; }\n    .pb-card__title { display: block; font-weight: 700; font-size: clamp(1.2rem,1.6vw,1.55rem); line-height: 1.2; color: var(--pb-heading); margin-bottom: 4px; }\n    .pb-card__subtitle { display: block; font-size: clamp(0.95rem,1.1vw,1.1rem); font-style: italic; color: var(--pb-muted); }\n    .pb-toggle { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--pb-border); background: none; color: var(--pb-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .28s ease, border-color .2s ease, color .2s ease; }\n    .pb-toggle svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; }\n    .pb-card.is-open .pb-toggle { transform: rotate(45deg); border-color: var(--pb-accent); color: var(--pb-accent); }\n\n    /* Panel */\n    .pb-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s ease; }\n    .pb-card.is-open .pb-panel { grid-template-rows: 1fr; }\n    .pb-panel__inner { overflow: hidden; }\n    .pb-panel__text { padding: 0 clamp(14px,1.4vw,18px) clamp(16px,1.6vw,20px); padding-left: calc(clamp(84px,8vw,110px) + clamp(30px,3.2vw,42px)); font-size: clamp(.92rem,1.05vw,1rem); line-height: 1.6; color: var(--pb-text); }\n    @media (max-width: 760px) { .pb-panel__text { padding-left: clamp(14px,4vw,18px); } }\n\n    /* Preview-only placeholder thumbnails */\n    .ph { width: 100%; height: 100%; }\n    .ph--red { background: radial-gradient(circle at 40% 35%, #e0584a, #8f2f28); }\n    .ph--grey1 { background: linear-gradient(135deg, #cfd2cf, #aeb4ad); }\n    .ph--green { background: linear-gradient(135deg, #a9c39a, #6f9a63); }\n    .ph--grey2 { background: linear-gradient(135deg, #9aa0a6, #6f757b); }\n  </style>\n</head>\n<body>\n\n<section class=\"pb-section\">\n  <div class=\"pb-inner\">\n\n    <div class=\"pb-head\">\n      <h2 class=\"pb-title\"><em>Proven Benefits.</em> Backed By Science.</h2>\n      <p class=\"pb-sub\">Your body deserves more than empty claims. WildHarvest&reg; GutCleanse delivers real, measurable results using ingredients with centuries of traditional use and modern research.</p>\n    </div>\n\n    <div class=\"pb-grid\" id=\"grid\"></div>\n\n  </div>\n</section>\n\n<script>\n  var cards = [\n    { img:\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/29_cc8816be-2da2-4904-9fc2-18e30fa5b3bd.png?width=159\", title:\"Parasite Elimination\", subtitle:\"Cleanse what's hiding inside\", details:\"A targeted blend of wormwood, clove and neem extract helps clear out unwanted parasites and worms, giving your gut the reset it needs.\" },\n    { img:\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/30_1a959669-3204-4cdc-9fa8-f4848687bf1f.png?width=159\", title:\"Digestion\", subtitle:\"Gut health without the bloat\", details:\"Supports smoother digestion and a calmer gut, easing the bloating and discomfort that so often follow meals.\" },\n    { img:\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/31_a034c456-61eb-4542-8a6d-9597f3aed3b2.png?width=159\", title:\"Energy\", subtitle:\"Stop feeling drained for no reason\", details:\"As your gut clears and absorbs nutrients more efficiently, steady natural energy returns \\u2014 no crashes, no stimulants.\" },\n    { img:\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/32_6d015967-a4ce-4f02-ae7c-034476a87a3e.png?width=159\", title:\"Immunity\", subtitle:\"Rebuild your body's defenses\", details:\"Around 70% of your immune system lives in your gut. A cleaner gut means stronger, more resilient day-to-day defenses.\" }\n  ];\n\n  var PLUS = '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\"><line x1=\"12\" y1=\"5\" x2=\"12\" y2=\"19\"/><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/></svg>';\n\n  document.getElementById('grid').innerHTML = cards.map(function (c) {\n    return '<div class=\"pb-card\">' +\n      '<button class=\"pb-card__head\" type=\"button\" aria-expanded=\"false\">' +\n        '<span class=\"pb-card__img\"><img src=\"' + c.img + '\" alt=\"' + c.title + '\" loading=\"lazy\"></span>' +\n        '<span class=\"pb-card__meta\"><span class=\"pb-card__title\">' + c.title + '</span><span class=\"pb-card__subtitle\">' + c.subtitle + '</span></span>' +\n        '<span class=\"pb-toggle\" aria-hidden=\"true\">' + PLUS + '</span>' +\n      '</button>' +\n      '<div class=\"pb-panel\"><div class=\"pb-panel__inner\"><p class=\"pb-panel__text\">' + c.details + '</p></div></div>' +\n    '</div>';\n  }).join('');\n\n  document.querySelectorAll('.pb-card__head').forEach(function (head) {\n    head.addEventListener('click', function () {\n      var card = head.closest('.pb-card');\n      var open = card.classList.toggle('is-open');\n      head.setAttribute('aria-expanded', open ? 'true' : 'false');\n    });\n  });\n</script>\n\n</body>\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_td8Bw9": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>WildHarvest Cleanse Journey Timeline</title>\n  <style>\n    /* ------------------------\n       BASE STYLES\n    ------------------------ */\n    #JourneySection { --brand: #6b7e62; } /* WildHarvest sage green */\n\n    #JourneySection img { border: 0; height: auto; max-width: 100%; vertical-align: bottom; }\n    #JourneySection h2,\n    #JourneySection section { display: block; }\n\n    .inherited-styles-for-exported-element {\n      color: #1f2937;\n      font-family: 'Satoshi', system-ui, sans-serif;\n      font-size: calc(17px*.92);\n      font-weight: 400;\n      letter-spacing: 0;\n      line-height: 1.4;\n      visibility: visible;\n    }\n    @media only screen and (min-width: 769px) { .inherited-styles-for-exported-element { font-size: 17px; } }\n\n    #JourneySection h2,\n    #JourneySection p img { margin: 0; }\n    #JourneySection ul { text-rendering: optimizelegibility; }\n\n    .container-1095 { margin-left: auto; margin-right: auto; max-width: 1222px; padding-left: 50px; padding-right: 50px; }\n    #JourneySection h2 { text-transform: none; }\n\n    .cta-button, p.cta-note { align-items: center; display: inline-flex; justify-content: center; letter-spacing: 0; text-align: center; width: 100%; }\n    .cta-button, #JourneySection h2 { font-family: \"Clash Grotesk\", system-ui, sans-serif; }\n\n    .cta-button {\n      background-color: var(--brand);\n      border-radius: 100px;\n      color: #fff; font-size: 19.39px; font-weight: 500; height: 54.53px; line-height: 19.39px; max-width: 336px; padding: 0; text-decoration: none; transition: all .5s; transition-behavior: normal;\n    }\n    .cta-button:hover, .journey-button:hover { background-color: transparent; box-shadow: var(--brand) 0 0 0 2px inset; color: var(--brand); }\n\n    p.cta-note { column-gap: 6px; font-size: 16.96px; font-weight: 400; line-height: 21.33px; margin-bottom: 0; margin-top: 12.21px; row-gap: 3.88px; }\n    p.cta-note svg { width: 18px; height: 18px; color: var(--brand); flex: 0 0 auto; }\n\n    @media (max-width: 991px) {\n      .cta-button { border-radius: 100px; font-size: 16px; height: 45px; }\n      p.cta-note { column-gap: 5px; font-size: 14px; line-height: 17.6px; margin-top: 10px; row-gap: 3.2px; }\n      p.cta-note svg { width: 15px; height: 15px; }\n      .hide-mob { display: none !important; }\n      .container-1095 { padding-left: 20px; padding-right: 20px; }\n    }\n\n    @media only screen and (min-width: 992px) { .hide-desk { display: none !important; } }\n    @media (min-width: 915px) { body .container-1095 { max-width: 1500px; } }\n\n    .wellness-journey-section *, .wellness-journey-section ::after, .wellness-journey-section ::before { box-sizing: border-box; }\n    #JourneySection p { margin-left: 0; margin-right: 0; margin-top: 0; }\n\n    /* ------------------------\n       LAYOUT STYLES\n    ------------------------ */\n    .wellness-journey-section { padding-bottom: 40px; padding-top: 40px; }\n    .journey-container { align-items: flex-start; display: flex; justify-content: space-between; gap: 40px; }\n    .content-column { align-items: center; display: flex; flex-direction: column; text-align: center; width: 50%; }\n\n    .brand-image { margin-bottom: 47px; object-fit: cover; width: 100%; border-radius: 12px; }\n\n    .main-heading { font-size: 36.08px; font-weight: 500; letter-spacing: 0; line-height: 44px; text-align: center; width: 100%; margin-bottom: 20px; }\n    .highlight-text { color: var(--brand); }\n\n    p.prdoff-cta-note { column-gap: 6px; display: inline-flex; align-items: center; font-size: 16.96px; font-weight: 400; line-height: 21.33px; margin-bottom: 0; margin-top: 14px; row-gap: 3.88px; }\n    p.prdoff-cta-note svg { width: 18px; height: 18px; color: var(--brand); flex: 0 0 auto; }\n\n    .description-text { font-size: 19.43px; font-weight: 400; letter-spacing: 0; line-height: 26.37px; margin-bottom: 35px; margin-left: auto; margin-right: auto; max-width: 410px; text-align: center; }\n\n    .journey-button, p.prdoff-cta-note { align-items: center; justify-content: center; letter-spacing: 0; text-align: center; width: 100%; }\n    .journey-button { background-color: var(--brand); border-radius: 100px; color: #fff; display: flex; font-family: \"Clash Grotesk\", sans-serif; font-size: 20px; font-weight: 500; height: 62.4px; max-width: 100%; padding: 18px; text-decoration: none; transition: all .5s; transition-behavior: normal; }\n\n    /* ------------------------\n       TIMELINE STYLES\n    ------------------------ */\n    .timeline-column { max-width: 50%; position: relative; width: 100%; }\n    .milestones-container { display: flex; flex-direction: column; row-gap: 30px; }\n    .milestone-item { padding-left: 40px; position: relative; }\n\n    .timeline-dot, .timeline-line-segment { background-color: #e5e7eb; position: absolute; }\n    .timeline-dot { border: 0 solid #fff; border-radius: 50%; height: 16.65px; left: 0; top: 6px; transition: all 1s ease-in-out; width: 16.65px; z-index: 1; }\n\n    /* Active states triggered by JS */\n    .milestone-item.active span.timeline-dot { background-color: var(--brand); }\n\n    .timeline-line-segment { height: 100%; left: 8px; pointer-events: none; top: 22px; width: 1.39px; }\n    .milestones-container > .milestone-item:last-child span.timeline-line-progress, .milestones-container > .milestone-item:last-child span.timeline-line-segment { display: none; }\n\n    .timeline-line-progress { background-color: var(--brand); height: 0; left: 6.5px; pointer-events: none; position: absolute; top: 22px; transition: all 1.2s ease-out; width: 4px; z-index: 1; border-radius: 20px; }\n    .milestone-item.active .timeline-line-progress { height: 105%; }\n\n    /* Week label inactive state (neutral gray) */\n    .week-label { align-items: center; background-color: #f3f4f6; border-radius: 6.94px; color: #374151; display: inline-flex; font-family: \"Clash Grotesk\", sans-serif; font-weight: 500; height: 48px; margin-bottom: 20px; padding: 4px 37px; transition: all 1s ease-in-out; font-size: 19.43px; }\n\n    /* Week label active state (brand color) */\n    .milestone-item.active .week-label { background-color: var(--brand); color: #fff; }\n\n    /* Checkmark bullet points */\n    .bullet-list { color: #374151; display: flex; flex-direction: column; row-gap: 4px; }\n    .bullet-list ul { list-style: none; margin: 0; padding: 0; }\n    .bullet-list li { font-weight: 400; margin-bottom: 15px; padding-left: 30px; position: relative; font-size: 18px; line-height: 1.45; }\n    .bullet-list li:last-child { margin-bottom: 0; }\n    .bullet-list li::before {\n      background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7e62' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4 10-11'/%3E%3C/svg%3E\");\n      background-repeat: no-repeat;\n      background-size: contain;\n      content: \"\";\n      display: inline-block;\n      height: 20px;\n      left: 0;\n      position: absolute;\n      top: 2px;\n      width: 20px;\n    }\n\n    @media (min-width: 992px) {\n      .content-column { position: sticky; top: 70px; }\n    }\n\n    @media (max-width: 991px) {\n      .journey-container { flex-wrap: wrap; gap: 0; }\n      .content-column { width: 100%; }\n\n      .journey-container .action-callout.hide-desk { margin-left: auto; margin-right: auto; margin-top: 30px; max-width: 100%; }\n\n      .wellness-journey-section .action-callout .cta-button { background-color: var(--brand); border-radius: 100px; color: #fff; font-size: 18px; height: 54px; max-width: 100%; transition: all .5s; }\n      .wellness-journey-section .action-callout .cta-button:hover { background-color: transparent; box-shadow: var(--brand) 0 0 0 2px inset; color: var(--brand); }\n\n      .content-column > img { display: inline-block; margin-bottom: 34px; margin-left: 0; margin-right: 0; max-width: none; padding-top: 16px; width: 100%; }\n      .timeline-column { max-width: 100%; padding-top: 40px; }\n      .wellness-journey-section { padding-top: 0; }\n      .main-heading { font-size: 26px; line-height: 32px; margin-bottom: 10px; }\n      .description-text { font-size: 14px; line-height: 19px; margin-bottom: 28px; }\n\n      .bullet-list li, .week-label { font-size: 14px; line-height: 18px; }\n      .week-label { border-radius: 5px; height: 35px; margin-bottom: 15px; padding: 9px 27px; }\n      .milestone-item { padding-left: 28px; }\n      .bullet-list li { margin-bottom: 14px; padding-left: 24px; }\n      .bullet-list li::before { background-size: contain; height: 16px; left: 0; top: 1px; width: 16px; }\n    }\n  </style>\n</head>\n<body>\n\n  <section id=\"JourneySection\" class=\"wellness-journey-section inherited-styles-for-exported-element\">\n    <div class=\"container-1095\">\n      <div class=\"journey-container\">\n\n        <div class=\"content-column\">\n          <img src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/30_11.png?width=996\" alt=\"WildHarvest GutCleanse\" width=\"400\" height=\"400\" loading=\"lazy\" class=\"brand-image\">\n\n          <h2 class=\"main-heading\">\n            <span class=\"highlight-text\">Your Cleanse Journey with WildHarvest&reg;</span>\n          </h2>\n\n          <p class=\"description-text\">WildHarvest&reg; GutCleanse is designed to deliver real, lasting results, not just a quick flush. Here's how your body begins to transform once you start the 2-step daily protocol:</p>\n\n          <a href=\"#\" class=\"journey-button hide-mob\">\n            Start Your Journey\n          </a>\n\n          <p class=\"prdoff-cta-note hide-mob\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>\n            30-day money-back guarantee\n          </p>\n        </div>\n\n        <div class=\"timeline-column\">\n          <div class=\"milestones-container\">\n\n            <div class=\"milestone-item js-milestone\">\n              <span class=\"timeline-dot\"></span>\n              <span class=\"timeline-line-segment\"></span>\n              <span class=\"timeline-line-progress\"></span>\n              <div class=\"week-label\">Days 1–3: The Cleanse Begins</div>\n              <div class=\"bullet-list\">\n                <ul>\n                  <li>Wormwood and clove start targeting parasites in your digestive tract</li>\n                  <li>Bowel movements may shift as your body begins eliminating waste</li>\n                  <li>No cramping, no harsh reactions, just a gentle process starting</li>\n                </ul>\n              </div>\n            </div>\n\n            <div class=\"milestone-item js-milestone\">\n              <span class=\"timeline-dot\"></span>\n              <span class=\"timeline-line-segment\"></span>\n              <span class=\"timeline-line-progress\"></span>\n              <div class=\"week-label\">Days 4–7: Relief Kicks In</div>\n              <div class=\"bullet-list\">\n                <ul>\n                  <li>Bloating and gas noticeably reduced</li>\n                  <li>Digestion starts to feel lighter and more comfortable</li>\n                  <li>Fulvic acid minerals begin replenishing depleted nutrients</li>\n                </ul>\n              </div>\n            </div>\n\n            <div class=\"milestone-item js-milestone\">\n              <span class=\"timeline-dot\"></span>\n              <span class=\"timeline-line-segment\"></span>\n              <span class=\"timeline-line-progress\"></span>\n              <div class=\"week-label\">Week 2: Energy Returns</div>\n              <div class=\"bullet-list\">\n                <ul>\n                  <li>Daily energy feels more stable, no more afternoon crashes</li>\n                  <li>Brain fog starts lifting, focus sharpens</li>\n                  <li>Bowel regularity improves and feels more complete</li>\n                </ul>\n              </div>\n            </div>\n\n            <div class=\"milestone-item js-milestone\">\n              <span class=\"timeline-dot\"></span>\n              <span class=\"timeline-line-segment\"></span>\n              <span class=\"timeline-line-progress\"></span>\n              <div class=\"week-label\">Week 3–4: Rest &amp; Rebuild</div>\n              <div class=\"bullet-list\">\n                <ul>\n                  <li>Cycle 1 complete, your body recovers during the rest period</li>\n                  <li>Skin starts looking clearer as internal toxin load drops</li>\n                  <li>You feel lighter, calmer, and more in control of your gut</li>\n                </ul>\n              </div>\n            </div>\n\n            <div class=\"milestone-item js-milestone\">\n              <span class=\"timeline-dot\"></span>\n              <span class=\"timeline-line-segment\"></span>\n              <span class=\"timeline-line-progress\"></span>\n              <div class=\"week-label\">Cycle 2–3: Deep, Lasting Results</div>\n              <div class=\"bullet-list\">\n                <ul>\n                  <li>Newly hatched organisms caught and eliminated in repeat cycles</li>\n                  <li>Sustained energy, flatter stomach, stronger immunity</li>\n                  <li>Your body feels cleaner, stronger, and restored from the inside out</li>\n                </ul>\n              </div>\n            </div>\n\n          </div>\n\n          <div class=\"action-callout hide-desk\">\n            <a href=\"#\" class=\"cta-button\">\n              Start Your Journey\n            </a>\n            <p class=\"cta-note\">\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>\n              30-day money-back guarantee\n            </p>\n          </div>\n\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <script>\n    document.addEventListener('DOMContentLoaded', function () {\n      const milestones = document.querySelectorAll('#JourneySection .js-milestone');\n\n      const handleScroll = () => {\n        // Determines where on the screen the animation triggers (75% down the window)\n        const triggerPoint = window.innerHeight * 0.75;\n\n        milestones.forEach((milestone) => {\n          // Distance of the milestone from the top of the viewport\n          const milestoneTop = milestone.getBoundingClientRect().top;\n\n          // If the milestone hits the trigger point, add 'active', otherwise remove it\n          if (milestoneTop < triggerPoint) {\n            milestone.classList.add('active');\n          } else {\n            milestone.classList.remove('active');\n          }\n        });\n      };\n\n      window.addEventListener('scroll', handleScroll);\n      handleScroll();\n    });\n  </script>\n\n</body>\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_zHWGPH": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>5 Reasons Why — Preview</title>\n  <link href=\"https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap\" rel=\"stylesheet\">\n  <style>\n    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }\n    body { font-family: 'Poppins', sans-serif; -webkit-font-smoothing: antialiased; background: #fff; }\n\n    /* All styles scoped under #five-reasons to prevent bleed */\n    #five-reasons { background: #faf9f2; padding: clamp(40px,6vw,72px) 0 clamp(36px,5vw,60px); }\n    #five-reasons * { box-sizing: border-box; }\n\n    #five-reasons .fr-inner { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px,4vw,48px); }\n\n    #five-reasons .fr-head { text-align: center; margin-bottom: clamp(28px,4vw,44px); }\n    #five-reasons .fr-badge { display: inline-block; background: #6b7e62; color: #fff; font-weight: 700; font-size: clamp(1rem,1.3vw,1.2rem); padding: 8px 18px; border-radius: 8px; margin-bottom: 16px; }\n    #five-reasons .fr-title { font-weight: 700; font-size: clamp(1.6rem,3vw,2.5rem); line-height: 1.15; letter-spacing: -0.01em; color: #1c1c18; margin: 0 auto; max-width: 24ch; }\n\n    #five-reasons .fr-track { display: flex; gap: clamp(16px,1.8vw,26px); overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 6px; }\n    #five-reasons .fr-track::-webkit-scrollbar { display: none; }\n\n    #five-reasons .fr-card { flex: 0 0 82%; scroll-snap-align: start; display: flex; flex-direction: column; background: #fff; border: 1px solid #e6e4d8; border-radius: 16px; overflow: hidden; }\n    @media (min-width: 640px) { #five-reasons .fr-card { flex-basis: 47%; } }\n    @media (min-width: 1000px) { #five-reasons .fr-card { flex-basis: 31.4%; } }\n\n    #five-reasons .fr-card__img { aspect-ratio: 1 / 1; background: #e6e4d8; }\n    #five-reasons .fr-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }\n    #five-reasons .fr-card__body { padding: clamp(18px,1.8vw,24px); }\n    #five-reasons .fr-pill { display: inline-block; background: #6b7e62; color: #fff; font-weight: 600; font-size: 0.85rem; padding: 5px 14px; border-radius: 7px; margin-bottom: 14px; }\n    #five-reasons .fr-card__title { font-weight: 700; font-size: clamp(1.25rem,1.6vw,1.5rem); line-height: 1.2; color: #1c1c18; margin-bottom: 12px; }\n    #five-reasons .fr-card__text { font-size: clamp(0.95rem,1.05vw,1.05rem); line-height: 1.55; color: #4a4a44; }\n\n    #five-reasons .fr-dots { display: flex; justify-content: center; gap: 9px; margin-top: clamp(20px,2.6vw,30px); min-height: 12px; }\n    #five-reasons .fr-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; cursor: pointer; padding: 0; background: rgba(107,126,98,0.3); transition: background .2s, transform .2s; }\n    #five-reasons .fr-dot.is-active { background: #6b7e62; transform: scale(1.15); }\n\n    #five-reasons .fr-cta { text-align: center; margin-top: clamp(24px,3vw,36px); }\n    #five-reasons .fr-button { display: block; width: 100%; max-width: 760px; margin: 0 auto; background: #6b7e62; color: #fff; font-weight: 700; font-size: clamp(1.05rem,1.3vw,1.25rem); padding: clamp(16px,1.7vw,20px) 24px; border-radius: 12px; text-decoration: none; transition: transform .18s, opacity .18s; box-shadow: 0 8px 22px rgba(107,126,98,0.35); font-family: 'Poppins', sans-serif; border: none; cursor: pointer; }\n    #five-reasons .fr-button:hover { transform: translateY(-2px); opacity: .95; }\n    #five-reasons .fr-guarantee { display: inline-flex; align-items: center; gap: 7px; margin: 14px auto 0; font-size: 0.85rem; font-weight: 600; letter-spacing: .03em; color: #4a4a44; }\n    #five-reasons .fr-guarantee svg { width: 15px; height: 15px; color: #6b7e62; flex: 0 0 auto; }\n  </style>\n</head>\n<body>\n\n<section id=\"five-reasons\">\n  <div class=\"fr-inner\">\n    <div class=\"fr-head\">\n      <span class=\"fr-badge\">5 Reasons Why</span>\n      <h2 class=\"fr-title\">WildHarvest&reg; GutCleanse is Different From Everything You&rsquo;ve Tried</h2>\n    </div>\n\n    <div class=\"fr-track\" id=\"fr-track\"></div>\n    <div class=\"fr-dots\" id=\"fr-dots\"></div>\n\n    <div class=\"fr-cta\">\n      <a class=\"fr-button\" href=\"#\">Try Risk-Free Today</a>\n      <p class=\"fr-guarantee\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l7 3v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>\n        30-day money-back guarantee\n      </p>\n    </div>\n  </div>\n</section>\n\n<script>\n(function() {\n  var reasons = [\n    { img:\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/29_cc8816be-2da2-4904-9fc2-18e30fa5b3bd.png?width=800\", title:\"Targets the Full Parasite Lifecycle\", text:\"Most cleanses only kill adult parasites. WildHarvest\\u00ae combines wormwood for adults with clove for eggs and larvae, so they don\\u2019t just die, they stop coming back.\" },\n    { img:\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/30_10.png?width=800\", title:\"Cleanse + Recovery in One Kit\", text:\"Why cleanse without rebuilding? Step 1 eliminates parasites. Step 2\\u2019s fulvic acid minerals replenish what they stole, nutrients, gut lining health, and immune strength.\" },\n    { img:\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/32_6d015967-a4ce-4f02-ae7c-034476a87a3e.png?width=800\", title:\"Gentle, Not Harsh\", text:\"No cramping, no nausea, no running to the bathroom. WildHarvest\\u00ae works with your body\\u2019s natural elimination, effective enough to work, gentle enough to live your life.\" },\n    { img:\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/31_a034c456-61eb-4542-8a6d-9597f3aed3b2.png?width=800\", title:\"Rooted in Traditional Herbs\", text:\"Wormwood, clove, and neem have been trusted across traditional medicine for centuries. We pair that heritage with modern fulvic-acid science so every dose is grounded in both.\" },\n    { img:\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/30_1a959669-3204-4cdc-9fa8-f4848687bf1f.png?width=800\", title:\"Made for Real Life\", text:\"A simple 2-step daily routine, no fasting, no complicated protocols. Take it, get on with your day, and let your gut reset on its own schedule.\" }\n  ];\n\n  var track = document.getElementById('fr-track');\n  var dotsWrap = document.getElementById('fr-dots');\n\n  track.innerHTML = reasons.map(function(r, i) {\n    return '<article class=\"fr-card\"><div class=\"fr-card__img\"><img src=\"' + r.img + '\" alt=\"' + r.title + '\" loading=\"lazy\"></div><div class=\"fr-card__body\"><span class=\"fr-pill\">Reason ' + (i+1) + '</span><h3 class=\"fr-card__title\">' + r.title + '</h3><p class=\"fr-card__text\">' + r.text + '</p></div></article>';\n  }).join('');\n\n  function pageCount() { return Math.max(1, Math.ceil(track.scrollWidth / track.clientWidth - 0.05)); }\n  function currentPage() { return Math.round(track.scrollLeft / track.clientWidth); }\n  function update() { var p = currentPage(); dotsWrap.querySelectorAll('.fr-dot').forEach(function(d,i) { d.classList.toggle('is-active', i === p); }); }\n  function build() {\n    var n = pageCount(); dotsWrap.innerHTML = '';\n    for (var i = 0; i < n; i++) {\n      var b = document.createElement('button'); b.className = 'fr-dot'; b.type = 'button';\n      (function(idx) { b.addEventListener('click', function() { track.scrollTo({ left: idx * track.clientWidth, behavior: 'smooth' }); }); })(i);\n      dotsWrap.appendChild(b);\n    }\n    dotsWrap.style.display = n <= 1 ? 'none' : 'flex';\n    update();\n  }\n  track.addEventListener('scroll', function() { requestAnimationFrame(update); });\n  var rt; window.addEventListener('resize', function() { clearTimeout(rt); rt = setTimeout(build, 150); });\n  build();\n})();\n</script>\n\n</body>\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_p8KMCK": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>30-Day Risk-Free Trial Section</title>\n<link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">\n<style>\n  * { margin: 0; padding: 0; box-sizing: border-box; }\n\n  :root {\n    --brand-green: #3D5A40;\n    --brand-green-light: #4A6B4D;\n    --brand-green-dark: #2F4732;\n    --bg-cream: #F5F1EB;\n    --text-dark: #1A1A1A;\n    --text-muted: #5A5A5A;\n    --white: #FFFFFF;\n    --row-border: rgba(255,255,255,0.12);\n  }\n\n  body {\n    font-family: 'DM Sans', sans-serif;\n    background: var(--bg-cream);\n    color: var(--text-dark);\n  }\n\n  .guarantee-section {\n    max-width: 1200px;\n    margin: 0 auto;\n    padding: 60px 24px;\n    display: grid;\n    grid-template-columns: 1fr 1fr;\n    gap: 48px;\n    align-items: center;\n  }\n\n  /* ── Left Column ── */\n  .left-col {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    text-align: center;\n    padding: 0 20px;\n  }\n\n  .badge-img {\n    width: 220px;\n    height: auto;\n    margin-bottom: 28px;\n  }\n\n  .eyebrow {\n    font-size: 12px;\n    font-weight: 600;\n    letter-spacing: 2.5px;\n    text-transform: uppercase;\n    color: var(--text-muted);\n    margin-bottom: 10px;\n  }\n\n  .left-col h2 {\n    font-family: 'Playfair Display', serif;\n    font-size: 32px;\n    font-weight: 600;\n    color: var(--text-dark);\n    margin-bottom: 14px;\n    line-height: 1.2;\n  }\n\n  .left-col p {\n    font-size: 15px;\n    line-height: 1.65;\n    color: var(--text-muted);\n    max-width: 460px;\n    margin-bottom: 24px;\n  }\n\n  .cta-btn {\n    display: block;\n    width: 100%;\n    max-width: 480px;\n    padding: 18px 32px;\n    background: var(--brand-green);\n    color: var(--white);\n    font-family: 'DM Sans', sans-serif;\n    font-size: 16px;\n    font-weight: 600;\n    border: none;\n    border-radius: 6px;\n    cursor: pointer;\n    transition: background 0.25s ease;\n    text-decoration: none;\n    text-align: center;\n  }\n\n  .cta-btn:hover {\n    background: var(--brand-green-dark);\n  }\n\n  .guarantee-note {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin-top: 14px;\n    font-size: 13px;\n    color: var(--text-muted);\n    font-weight: 500;\n  }\n\n  .guarantee-note svg {\n    flex-shrink: 0;\n  }\n\n  /* ── Right Column ── */\n  .right-col {\n    display: flex;\n    justify-content: center;\n  }\n\n  .features-card {\n    width: 100%;\n    max-width: 480px;\n    border-radius: 12px;\n    overflow: hidden;\n    box-shadow: 0 4px 24px rgba(0,0,0,0.08);\n  }\n\n  .feature-row {\n    display: grid;\n    grid-template-columns: 1fr 80px;\n    background: var(--brand-green);\n  }\n\n  .feature-row:not(:last-child) .feature-info {\n    border-bottom: 1px solid var(--row-border);\n  }\n\n  .feature-info {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    padding: 22px 28px;\n  }\n\n  .feature-icon {\n    flex-shrink: 0;\n    width: 36px;\n    height: 36px;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n  }\n\n  .feature-icon svg {\n    width: 28px;\n    height: 28px;\n    stroke: rgba(255,255,255,0.85);\n    fill: none;\n    stroke-width: 1.5;\n    stroke-linecap: round;\n    stroke-linejoin: round;\n  }\n\n  .feature-label {\n    font-size: 16px;\n    font-weight: 600;\n    color: var(--white);\n    letter-spacing: 0.2px;\n  }\n\n  .feature-x {\n    background: var(--white);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 26px;\n    font-weight: 400;\n    color: #999;\n    border-bottom: 1px solid #eee;\n  }\n\n  .feature-row:last-child .feature-x {\n    border-bottom: none;\n  }\n\n  /* ── Product Images Row ── */\n  .products-row {\n    display: grid;\n    grid-template-columns: 1fr 80px;\n    background: var(--brand-green);\n    border-radius: 0 0 12px 12px;\n  }\n\n  .products-area {\n    display: flex;\n    align-items: flex-end;\n    justify-content: center;\n    padding: 16px 28px 0;\n    gap: 8px;\n  }\n\n  .product-bottle {\n    width: 60px;\n    height: auto;\n    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));\n  }\n\n  .products-x {\n    background: var(--white);\n    border-radius: 0 0 12px 0;\n  }\n\n  /* ── Responsive ── */\n  @media (max-width: 768px) {\n    .guarantee-section {\n      grid-template-columns: 1fr;\n      gap: 40px;\n      padding: 40px 16px;\n    }\n\n    .left-col h2 {\n      font-size: 26px;\n    }\n\n    .features-card {\n      max-width: 400px;\n    }\n  }\n</style>\n</head>\n<body>\n\n<section class=\"guarantee-section\">\n\n  <!-- Left Column -->\n  <div class=\"left-col\">\n    <img\n      class=\"badge-img\"\n      src=\"https://cdn.shopify.com/s/files/1/0744/4709/3949/files/35_02c9b2ff-ae1a-45ca-a730-2b52987e7322.png?width=299\"\n      alt=\"30 Day Money Back Guarantee\"\n      loading=\"lazy\"\n    >\n    <span class=\"eyebrow\">See the Difference</span>\n    <h2>30–Day Risk–Free Trial</h2>\n    <p>If you don't experience noticeable improvements within 30 days, simply return your order for a full refund, no questions asked.</p>\n    <a href=\"#\" class=\"cta-btn\">Try Risk-Free Today</a>\n    <span class=\"guarantee-note\">\n      <svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\">\n        <rect x=\"1\" y=\"1\" width=\"14\" height=\"14\" rx=\"3\" stroke=\"#5A5A5A\" stroke-width=\"1.4\"/>\n        <path d=\"M4.5 8.2L6.8 10.5L11.5 5.5\" stroke=\"#5A5A5A\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      </svg>\n      30-day money back guarantee\n    </span>\n  </div>\n\n  <!-- Right Column -->\n  <div class=\"right-col\">\n    <div class=\"features-card\">\n\n      <!-- Clinically Backed -->\n      <div class=\"feature-row\">\n        <div class=\"feature-info\">\n          <div class=\"feature-icon\">\n            <svg viewBox=\"0 0 24 24\"><path d=\"M9 12h6M12 9v6\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>\n          </div>\n          <span class=\"feature-label\">Clinically Backed</span>\n        </div>\n        <div class=\"feature-x\">✕</div>\n      </div>\n\n      <!-- 3rd-Party Tested -->\n      <div class=\"feature-row\">\n        <div class=\"feature-info\">\n          <div class=\"feature-icon\">\n            <svg viewBox=\"0 0 24 24\"><path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z\"/></svg>\n          </div>\n          <span class=\"feature-label\">3rd-Party Tested</span>\n        </div>\n        <div class=\"feature-x\">✕</div>\n      </div>\n\n      <!-- Allergen-Free & Clean -->\n      <div class=\"feature-row\">\n        <div class=\"feature-info\">\n          <div class=\"feature-icon\">\n            <svg viewBox=\"0 0 24 24\"><path d=\"M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>\n          </div>\n          <span class=\"feature-label\">Allergen-Free &amp; Clean</span>\n        </div>\n        <div class=\"feature-x\">✕</div>\n      </div>\n\n      <!-- Global Certified Facilities -->\n      <div class=\"feature-row\">\n        <div class=\"feature-info\">\n          <div class=\"feature-icon\">\n            <svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20\"/><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/></svg>\n          </div>\n          <span class=\"feature-label\">Global Certified Facilities</span>\n        </div>\n        <div class=\"feature-x\">✕</div>\n      </div>\n\n      <!-- Vegan & Gluten-Free -->\n      <div class=\"feature-row\">\n        <div class=\"feature-info\">\n          <div class=\"feature-icon\">\n            <svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12l2 2 4-4\"/></svg>\n          </div>\n          <span class=\"feature-label\">Vegan &amp; Gluten-Free</span>\n        </div>\n        <div class=\"feature-x\">✕</div>\n      </div>\n\n    </div>\n  </div>\n\n</section>\n\n</body>\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "accent-1",
+        "image_ratio": "adapt",
+        "image_no_crop": false,
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "show_scroll_tags": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "174300570336aa0ded": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_liquid_cQwEqR",
+    "custom_liquid_FkLxie",
+    "custom_liquid_fjEUMp",
+    "custom_liquid_ytqVYB",
+    "custom_liquid_EWfMik",
+    "custom_liquid_TN8k4h",
+    "custom_liquid_td8Bw9",
+    "custom_liquid_zHWGPH",
+    "custom_liquid_p8KMCK",
+    "related-products",
+    "174300570336aa0ded"
+  ]
+}

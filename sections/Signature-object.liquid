@@ -1,0 +1,192 @@
+{%- comment -%}
+  Section: Signature object ‚Äî split panel (cream product left / dark detail right + spec list)
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = section.id
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+{% style %}
+  #Feature-{{ uid }}{
+    --left-bg: {{ section.settings.left_bg }};
+    --right-bg: {{ section.settings.right_bg }};
+    --gold: {{ section.settings.accent }};
+    --cream: {{ section.settings.cream }};
+    --track:.2em;
+    font-family:'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:grid; grid-template-columns:1fr 1fr;
+    min-height:clamp(680px, 90vh, 1000px);
+    background:var(--right-bg);
+  }
+
+  /* LEFT */
+  #Feature-{{ uid }} .feature__left{
+    position:relative; background:var(--left-bg);
+    display:flex; align-items:center; justify-content:center; padding:64px;
+  }
+  #Feature-{{ uid }} .feature__tag{
+    position:absolute; top:40px; left:clamp(28px,3vw,52px);
+    font-size:12px; letter-spacing:var(--track); text-transform:uppercase;
+    color: {{ section.settings.left_ink }}80; font-weight:400;
+  }
+  #Feature-{{ uid }} .feature__media{ width:clamp(220px, 60%, 520px); aspect-ratio:5/8; overflow:hidden; }
+  #Feature-{{ uid }} .feature__media img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* RIGHT */
+  #Feature-{{ uid }} .feature__right{
+    background:var(--right-bg); display:flex; align-items:center; padding:clamp(40px,5vw,110px);
+  }
+  #Feature-{{ uid }} .feature__content{ max-width:620px; width:100%; }
+  #Feature-{{ uid }} .feature__eyebrow{
+    display:block; font-size:12px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; margin-bottom:34px;
+  }
+  #Feature-{{ uid }} .feature__title{
+    font-family:'Lora', Georgia, serif; font-style:italic; font-weight:500; color:var(--cream);
+    font-size:clamp(42px,4.7vw,74px); line-height:1.03; letter-spacing:.004em;
+  }
+  #Feature-{{ uid }} .feature__body{
+    margin-top:36px; max-width:36ch; font-size:clamp(15px,1.05vw,18px); line-height:1.85;
+    color: {{ section.settings.cream }}9e; font-weight:300;
+  }
+
+  #Feature-{{ uid }} .feature__specs{ margin-top:clamp(40px,4vw,60px); display:grid; gap:26px; max-width:520px; }
+  #Feature-{{ uid }} .spec{ display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:baseline; }
+  #Feature-{{ uid }} .spec dt{
+    font-size:12px; letter-spacing:.18em; text-transform:uppercase;
+    color: {{ section.settings.cream }}6b; font-weight:400;
+  }
+  #Feature-{{ uid }} .spec dd{
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color: {{ section.settings.cream }}e6; font-weight:400;
+  }
+
+  #Feature-{{ uid }} .feature__cta{
+    margin-top:clamp(44px,4.4vw,60px); display:flex; align-items:center; gap:18px; max-width:520px;
+    border-bottom:1px solid {{ section.settings.cream }}42; padding-bottom:18px; text-decoration:none;
+    transition:border-color .3s ease;
+  }
+  #Feature-{{ uid }} .feature__cta:hover{ border-bottom-color: {{ section.settings.cream }}99; }
+  #Feature-{{ uid }} .feature__cta-label{ color:var(--cream); font-size:13px; letter-spacing:.2em; text-transform:uppercase; }
+  #Feature-{{ uid }} .feature__cta-arrow{ color:var(--gold); font-size:17px; line-height:1; transition:transform .3s ease; }
+  #Feature-{{ uid }} .feature__cta:hover .feature__cta-arrow{ transform:translateX(5px); }
+
+  @media (max-width:900px){
+    #Feature-{{ uid }}{ grid-template-columns:1fr; }
+    #Feature-{{ uid }} .feature__left{ padding:72px 32px 48px; min-height:auto; flex-direction:column; align-items:flex-start; }
+    #Feature-{{ uid }} .feature__tag{ position:static; margin-bottom:36px; align-self:flex-start; }
+    #Feature-{{ uid }} .feature__media{ width:min(78%, 420px); align-self:center; }
+    #Feature-{{ uid }} .feature__right{ padding:56px 32px 72px; }
+    #Feature-{{ uid }} .feature__title{ font-size:clamp(42px,11vw,64px); }
+  }
+{% endstyle %}
+
+<section id="Feature-{{ uid }}" class="feature">
+
+  <div class="feature__left">
+    {%- if section.settings.tag != blank -%}
+      <span class="feature__tag">{{ section.settings.tag }}</span>
+    {%- endif -%}
+    <div class="feature__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1040 | image_tag:
+            loading: 'lazy', widths: '440,600,800,1040', alt: section.settings.image_alt | escape }}
+      {%- elsif section.settings.image_external != blank -%}
+        <img src="{{ section.settings.image_external }}" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="feature__right">
+    <div class="feature__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="feature__eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h2 class="feature__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <p class="feature__body">{{ section.settings.body }}</p>
+      {%- endif -%}
+
+      {%- assign specs = section.blocks | where: 'type', 'spec' -%}
+      {%- if specs.size > 0 -%}
+        <dl class="feature__specs">
+          {%- for block in specs -%}
+            <div class="spec" {{ block.shopify_attributes }}>
+              <dt>{{ block.settings.label }}</dt>
+              <dd>{{ block.settings.value }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link | default: '#' }}" class="feature__cta">
+          <span class="feature__cta-label">{{ section.settings.cta_label }}</span>
+          <span class="feature__cta-arrow">&rarr;</span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Signature Object",
+  "tag": "section",
+  "class": "section-signature-object",
+  "settings": [
+    { "type": "header", "content": "Left panel (product)" },
+    { "type": "text", "id": "tag", "label": "Corner tag", "default": "Signature Object ¬∑ No. 003" },
+    { "type": "image_picker", "id": "image", "label": "Product image" },
+    { "type": "text", "id": "image_external", "label": "Image URL (fallback)", "default": "https://oznepo-craft-luxe.lovable.app/assets/product-backpack-BVyAtbRF.jpg" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "The Nomad Rucksack" },
+
+    { "type": "header", "content": "Right panel (detail)" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "III. The Signature Object" },
+    { "type": "html", "id": "title", "label": "Title (use <br> for line breaks)", "default": "The Nomad<br>Rucksack." },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "Cut from triple-weight hemp canvas and finished with hand-cast brass, the Nomad has accompanied photographers, architects and quiet travellers across four continents since 2014. A study in patient construction." },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Acquire ‚Äî USD 495" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "left_bg", "label": "Left background", "default": "#e8e2d3" },
+    { "type": "color", "id": "left_ink", "label": "Left tag text", "default": "#28241e" },
+    { "type": "color", "id": "right_bg", "label": "Right background", "default": "#181512" },
+    { "type": "color", "id": "cream", "label": "Right text (cream)", "default": "#f2ece0" },
+    { "type": "color", "id": "accent", "label": "Accent (gold)", "default": "#b89a63" }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Spec",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Material" },
+        { "type": "text", "id": "value", "label": "Value", "default": "Triple-Weight Hemp" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Signature Object",
+      "blocks": [
+        { "type": "spec", "settings": { "label": "Material", "value": "Triple-Weight Hemp" } },
+        { "type": "spec", "settings": { "label": "Furniture", "value": "Hand-Cast Brass" } },
+        { "type": "spec", "settings": { "label": "Capacity", "value": "24 Litres" } },
+        { "type": "spec", "settings": { "label": "Atelier Time", "value": "34 Hours" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

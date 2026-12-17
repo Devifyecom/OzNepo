@@ -1,0 +1,212 @@
+{% comment %}
+  Trust Bar ‚Äî Auto-scrolling marquee carousel
+  Infinite seamless loop, pause on hover, Shopify customizer controls
+{% endcomment %}
+
+{% liquid
+  assign s = section.settings
+  assign section_id = 'section-' | append: section.id
+  assign speed = s.scroll_speed | default: 30
+%}
+
+<!-- DM Sans font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<section id="{{ section_id }}" class="trust-bar-section">
+  <div class="trust-bar">
+    <div class="trust-bar__track">
+      <!-- First copy -->
+      <div class="trust-bar__slide-group">
+        {% for block in section.blocks %}
+          <div class="trust-bar__item" {{ block.shopify_attributes }}>
+            {% if block.settings.icon_svg != blank %}
+              <span class="trust-bar__icon" aria-hidden="true">{{ block.settings.icon_svg }}</span>
+            {% endif %}
+            <span class="trust-bar__label">{{ block.settings.text }}</span>
+          </div>
+          <span class="trust-bar__divider" aria-hidden="true"></span>
+        {% endfor %}
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="trust-bar__slide-group" aria-hidden="true">
+        {% for block in section.blocks %}
+          <div class="trust-bar__item">
+            {% if block.settings.icon_svg != blank %}
+              <span class="trust-bar__icon" aria-hidden="true">{{ block.settings.icon_svg }}</span>
+            {% endif %}
+            <span class="trust-bar__label">{{ block.settings.text }}</span>
+          </div>
+          <span class="trust-bar__divider" aria-hidden="true"></span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #{{ section_id }} .trust-bar {
+    background: {{ s.bar_bg }};
+    padding: {{ s.padding_y }}px 0;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Fade edges */
+  #{{ section_id }} .trust-bar::before,
+  #{{ section_id }} .trust-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  #{{ section_id }} .trust-bar::before {
+    left: 0;
+    background: linear-gradient(to right, {{ s.bar_bg }}, transparent);
+  }
+  #{{ section_id }} .trust-bar::after {
+    right: 0;
+    background: linear-gradient(to left, {{ s.bar_bg }}, transparent);
+  }
+
+  /* Track ‚Äî holds two copies side-by-side, scrolls infinitely */
+  #{{ section_id }} .trust-bar__track {
+    display: flex;
+    width: max-content;
+    animation: trustMarquee {{ speed }}s linear infinite;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  /* Never pause ‚Äî continuous scroll */
+
+  @keyframes trustMarquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Each copy of the items */
+  #{{ section_id }} .trust-bar__slide-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* Individual item */
+  #{{ section_id }} .trust-bar__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 {{ s.item_spacing }}px;
+    color: {{ s.text_color }};
+    font-family: 'DM Sans', sans-serif;
+    font-size: {{ s.font_size }}px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Dot divider between items */
+  #{{ section_id }} .trust-bar__divider {
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: {{ s.divider_color }};
+    flex-shrink: 0;
+  }
+
+  /* Icon */
+  #{{ section_id }} .trust-bar__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+  #{{ section_id }} .trust-bar__icon svg {
+    width: {{ s.icon_size }}px;
+    height: {{ s.icon_size }}px;
+    stroke: {{ s.text_color }};
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    #{{ section_id }} .trust-bar { padding: {{ s.padding_y | minus: 4 }}px 0; }
+    #{{ section_id }} .trust-bar__item { font-size: 13px; padding: 0 20px; }
+    #{{ section_id }} .trust-bar__track { animation-duration: {{ speed | divided_by: 2 }}s; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Trust Bar (Marquee)",
+  "settings": [
+    { "type": "color", "id": "bar_bg", "label": "Background color", "default": "#4A6741" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "color", "id": "divider_color", "label": "Divider dot color", "default": "rgba(255,255,255,0.35)" },
+    { "type": "range", "id": "padding_y", "label": "Padding (top/bottom)", "min": 6, "max": 30, "step": 2, "default": 14 },
+    { "type": "range", "id": "font_size", "label": "Font size (px)", "min": 11, "max": 18, "step": 1, "default": 14 },
+    { "type": "range", "id": "icon_size", "label": "Icon size (px)", "min": 12, "max": 24, "step": 1, "default": 17 },
+    { "type": "range", "id": "item_spacing", "label": "Item spacing (px)", "min": 16, "max": 60, "step": 2, "default": 32 },
+    { "type": "range", "id": "scroll_speed", "label": "Scroll speed (seconds per loop)", "min": 10, "max": 80, "step": 5, "default": 30 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Trust point" },
+        { "type": "textarea", "id": "icon_svg", "label": "Icon SVG (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Trust Bar (Marquee)",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "text": "Formulato in Italia",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 21c-4-4-6-7.5-6-10a6 6 0 0 1 12 0c0 2.5-2 6-6 10z\"/><circle cx=\"12\" cy=\"11\" r=\"2\"/></svg>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Laboratori certificati",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"9\" r=\"6\"/><path d=\"M9 14.5 7.5 21l4.5-2 4.5 2L15 14.5\"/></svg>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Testato su ogni lotto",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M9 3h6M9 3v7L4.5 17A2 2 0 0 0 6.27 20h11.46A2 2 0 0 0 19.5 17L15 10V3M9 3H7M15 3h2\"/></svg>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "text": "Ingredienti sicuri e naturali",
+            "icon_svg": "<svg viewBox=\"0 0 24 24\"><path d=\"M6.5 17.5C5 15 4 11 6 7c2-3 6-4 10-3-1 4-2 7-4 9s-5 4-5 4z\"/><path d=\"M6.5 17.5 12 12\"/></svg>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,107 @@
+{%- comment -%}
+  Section: The Material Library ‚Äî dark head (heading + intro) above a full-width image
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = section.id
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+{% style %}
+  #Material-{{ uid }}{
+    --dark: {{ section.settings.bg_color }};
+    --gold: {{ section.settings.accent_color }};
+    --cream: {{ section.settings.heading_color }};
+    background: var(--dark);
+    font-family:'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:block;
+  }
+  #Material-{{ uid }} .material__head{
+    background: var(--dark);
+    padding:clamp(28px,3.4vw,44px) clamp(28px,4vw,80px) clamp(40px,5vw,64px);
+  }
+  #Material-{{ uid }} .material__eyebrow{
+    display:block; font-size:12px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; margin-bottom:clamp(28px,3vw,42px);
+  }
+  #Material-{{ uid }} .material__row{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:clamp(40px,6vw,120px);
+  }
+  #Material-{{ uid }} .material__heading{
+    font-family:'Lora', Georgia, serif; font-style:italic; font-weight:500; color:var(--cream);
+    font-size:clamp(40px,4.6vw,64px); line-height:1.08; letter-spacing:.004em; max-width:600px;
+  }
+  #Material-{{ uid }} .material__intro{
+    flex:none; max-width:600px; padding-top:8px;
+    font-size:clamp(15px,1.05vw,17px); line-height:1.75;
+    color: {{ section.settings.heading_color }}94; font-weight:300;
+  }
+  #Material-{{ uid }} .material__media img,
+  #Material-{{ uid }} .material__media svg{ width:100%; height:auto; display:block; }
+
+  @media (max-width:860px){
+    #Material-{{ uid }} .material__row{ flex-direction:column; gap:26px; }
+    #Material-{{ uid }} .material__intro{ max-width:560px; padding-top:0; }
+    #Material-{{ uid }} .material__heading{ font-size:clamp(38px,10vw,54px); }
+  }
+{% endstyle %}
+
+<section id="Material-{{ uid }}" class="material-section">
+  <div class="material__head">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="material__eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+    <div class="material__row">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="material__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.intro != blank -%}
+        <p class="material__intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="material__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2000 | image_tag:
+          loading: 'lazy', widths: '800,1200,1600,2000', sizes: '100vw',
+          alt: section.settings.image_alt | escape }}
+    {%- elsif section.settings.image_external != blank -%}
+      <img src="{{ section.settings.image_external }}" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Material Library",
+  "tag": "section",
+  "class": "section-material-library",
+  "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "V. The Material Library" },
+    { "type": "html", "id": "heading", "label": "Heading (use <br> for line breaks)", "default": "Four substances.<br>Honestly used." },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "We work with a deliberately narrow palette of materials. Each is traceable to its source, each is chosen for the way it ages, and each is asked to do only what it does best." },
+
+    { "type": "header", "content": "Image (full width)" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_external", "label": "Image URL (fallback)", "default": "https://oznepo-craft-luxe.lovable.app/assets/materials-BNVw7mcX.jpg" },
+    { "type": "text", "id": "image_alt", "label": "Alt text", "default": "Hemp, pressed felt, vegetable-tanned leather and hand-cast brass on linen" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#000000" },
+    { "type": "color", "id": "heading_color", "label": "Heading / text (cream)", "default": "#f2ece0" },
+    { "type": "color", "id": "accent_color", "label": "Eyebrow accent (gold)", "default": "#b89a63" }
+  ],
+  "presets": [
+    { "name": "Material Library" }
+  ]
+}
+{% endschema %}
+

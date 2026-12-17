@@ -1,0 +1,165 @@
+{%- comment -%}
+  Section: Editorial hero (image background + eyebrow, italic headline, lede, two buttons)
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = section.id
+  assign a_side = section.settings.overlay_side | divided_by: 100.0
+  assign a_side_mid = section.settings.overlay_side | times: 0.5 | divided_by: 100.0
+  assign a_bottom = section.settings.overlay_bottom | divided_by: 100.0
+-%}
+
+{% style %}
+  #Hero-{{ uid }}{
+    --cream: {{ section.settings.cream_color }};
+    --cream-soft: {{ section.settings.button_bg }};
+    --cream-dim: {{ section.settings.cream_color }}9e;   /* ~.62 alpha */
+    --ink: {{ section.settings.button_text }};
+    --border-cream: {{ section.settings.cream_color }}8c; /* ~.55 alpha */
+    position:relative; width:100%;
+    min-height:720px; height:46.5vw; max-height:760px;
+    overflow:hidden; display:flex; align-items:center;
+    background:#d9d2c4;
+    font-family:'Jost', sans-serif;
+  }
+  #Hero-{{ uid }} .hero__bg{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; object-position:center {{ section.settings.focal_y }}%; z-index:0;
+  }
+  #Hero-{{ uid }}::before{
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:
+      linear-gradient(90deg, rgba(40,34,26,{{ a_side }}) 0%, rgba(40,34,26,{{ a_side_mid }}) 34%, rgba(40,34,26,0) 60%),
+      linear-gradient(0deg, rgba(40,34,26,{{ a_bottom }}) 0%, rgba(40,34,26,0) 38%);
+  }
+  #Hero-{{ uid }} .hero__inner{
+    position:relative; z-index:2; width:100%;
+    max-width:1560px; margin:0 auto;
+    padding:0 clamp(28px, 4.2vw, 64px);
+  }
+  #Hero-{{ uid }} .hero__content{ max-width:760px; }
+
+  #Hero-{{ uid }} .eyebrow{
+    font-size:13px; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--cream-dim); font-weight:400;
+    margin-bottom:clamp(18px, 2.4vw, 34px);
+  }
+  #Hero-{{ uid }} .headline{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic; font-weight:500; color:var(--cream);
+    font-size:clamp(48px, 6.4vw, 100px); line-height:.96; letter-spacing:.005em;
+    text-shadow:0 2px 30px rgba(40,34,26,.25);
+  }
+  #Hero-{{ uid }} .lede{
+    margin-top:clamp(22px, 2.6vw, 34px); max-width:480px;
+    font-size:clamp(15px, 1.15vw, 18px); font-weight:300;
+    line-height:1.55; color:var(--cream); letter-spacing:.005em;
+  }
+  #Hero-{{ uid }} .actions{
+    margin-top:clamp(26px, 3vw, 40px);
+    display:flex; flex-wrap:nowrap; align-items:stretch; gap:16px;
+  }
+  #Hero-{{ uid }} .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    padding:21px 40px; font-size:14px; font-weight:500;
+    letter-spacing:.22em; text-transform:uppercase; text-decoration:none;
+    white-space:nowrap; cursor:pointer; border:1px solid transparent;
+    transition:background .35s ease, color .35s ease, border-color .35s ease;
+  }
+  #Hero-{{ uid }} .btn--solid{ background:var(--cream-soft); color:var(--ink); }
+  #Hero-{{ uid }} .btn--solid:hover{ background:#fff; }
+  #Hero-{{ uid }} .btn--ghost{ background:transparent; color:var(--cream); border-color:var(--border-cream); }
+  #Hero-{{ uid }} .btn--ghost:hover{ background:{{ section.settings.cream_color }}1a; border-color:var(--cream); }
+
+  @media (max-width:640px){
+    #Hero-{{ uid }}{ height:auto; min-height:560px; padding:80px 0; }
+    #Hero-{{ uid }} .hero__bg{ object-position:center 20%; }
+    #Hero-{{ uid }}::before{ background:linear-gradient(0deg, rgba(40,34,26,.62) 0%, rgba(40,34,26,.18) 70%); }
+    #Hero-{{ uid }} .headline{ font-size:clamp(42px, 13vw, 64px); }
+    #Hero-{{ uid }} .actions{ flex-wrap:wrap; }
+    #Hero-{{ uid }} .btn{ flex:1 1 100%; max-width:360px; padding:19px 32px; }
+  }
+{% endstyle %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<section id="Hero-{{ uid }}" class="hero">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2400 | image_tag:
+        class: 'hero__bg',
+        loading: 'eager',
+        fetchpriority: 'high',
+        sizes: '100vw',
+        widths: '800,1200,1600,2000,2400',
+        alt: section.settings.image_alt | escape }}
+  {%- elsif section.settings.image_external != blank -%}
+    <img class="hero__bg" src="{{ section.settings.image_external }}"
+         alt="{{ section.settings.image_alt | escape }}" loading="eager">
+  {%- else -%}
+    <div class="hero__bg" style="background:#c9c1b0;"></div>
+  {%- endif -%}
+
+  <div class="hero__inner">
+    <div class="hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.headline != blank -%}
+        <h1 class="headline">{{ section.settings.headline }}</h1>
+      {%- endif -%}
+      {%- if section.settings.lede != blank -%}
+        <p class="lede">{{ section.settings.lede }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.btn1_label != blank or section.settings.btn2_label != blank -%}
+        <div class="actions">
+          {%- if section.settings.btn1_label != blank -%}
+            <a href="{{ section.settings.btn1_link | default: '#' }}" class="btn btn--solid">{{ section.settings.btn1_label }}</a>
+          {%- endif -%}
+          {%- if section.settings.btn2_label != blank -%}
+            <a href="{{ section.settings.btn2_link | default: '#' }}" class="btn btn--ghost">{{ section.settings.btn2_label }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Hero",
+  "tag": "section",
+  "class": "section-editorial-hero",
+  "settings": [
+    { "type": "header", "content": "Background image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_external", "label": "Image URL (fallback if none uploaded)", "default": "https://cdn.shopify.com/s/files/1/0761/8258/5611/files/hero.jpg?v=1782134398" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Handwoven hemp bag" },
+    { "type": "range", "id": "focal_y", "min": 0, "max": 100, "step": 1, "unit": "%", "label": "Vertical focal point", "default": 28 },
+
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Spring Edit ‚Äî MMXXVI" },
+    { "type": "html", "id": "headline", "label": "Headline (use <br> for line breaks)", "default": "Of the hand,<br>for the world." },
+    { "type": "textarea", "id": "lede", "label": "Lede", "default": "A maison of handwoven hemp and pressed felt, conceived in the Kathmandu valley and tailored for the considered traveller." },
+
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "btn1_label", "label": "Primary button label", "default": "Discover the Collection" },
+    { "type": "url", "id": "btn1_link", "label": "Primary button link" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary button label", "default": "Maison Partnerships" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary button link" },
+
+    { "type": "header", "content": "Colors & overlay" },
+    { "type": "color", "id": "cream_color", "label": "Cream / text on image", "default": "#f3efe4" },
+    { "type": "color", "id": "button_bg", "label": "Primary button background", "default": "#f5f1e8" },
+    { "type": "color", "id": "button_text", "label": "Primary button text", "default": "#2e2820" },
+    { "type": "range", "id": "overlay_side", "min": 0, "max": 80, "step": 5, "unit": "%", "label": "Left overlay strength", "default": 55 },
+    { "type": "range", "id": "overlay_bottom", "min": 0, "max": 80, "step": 5, "unit": "%", "label": "Bottom overlay strength", "default": 30 }
+  ],
+  "presets": [
+    { "name": "Editorial Hero" }
+  ]
+}
+{% endschema %}
+

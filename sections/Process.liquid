@@ -1,0 +1,113 @@
+{%- comment -%}
+  Section: The Process ‚Äî auto-numbered step list (number / name / description rows)
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = section.id
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+{% style %}
+  #Process-{{ uid }}{
+    --cream: {{ section.settings.bg_color }};
+    --charcoal: {{ section.settings.ink_color }};
+    --gold: {{ section.settings.accent_color }};
+    --rule: {{ section.settings.ink_color }}1f;   /* ~.12 alpha */
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family:'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:block;
+  }
+  #Process-{{ uid }} .process{
+    max-width:2300px; margin:0 auto;
+    padding:clamp(48px,5vw,72px) clamp(28px,4vw,80px);
+  }
+  #Process-{{ uid }} .process__list{ border-bottom:1px solid var(--rule); }
+  #Process-{{ uid }} .step{
+    display:grid; grid-template-columns:96px minmax(120px,1fr) 1.45fr;
+    align-items:center; column-gap:clamp(24px,3vw,56px);
+    padding:clamp(32px,3.5vw,46px) 0; border-top:1px solid var(--rule);
+  }
+  #Process-{{ uid }} .step__num{
+    font-family:'Lora', Georgia, serif; font-style:italic; font-weight:400;
+    color:var(--gold); font-size:clamp(19px,1.5vw,23px); letter-spacing:.02em;
+  }
+  #Process-{{ uid }} .step__name{
+    font-family:'Lora', Georgia, serif; font-weight:400;
+    color:var(--charcoal); font-size:clamp(24px,2vw,31px); line-height:1;
+  }
+  #Process-{{ uid }} .step__desc{
+    font-size:clamp(15px,1.1vw,18px); line-height:1.5;
+    color: {{ section.settings.ink_color }}99; font-weight:400;
+  }
+  @media (max-width:720px){
+    #Process-{{ uid }} .step{
+      grid-template-columns:56px 1fr; row-gap:14px; align-items:baseline; padding:28px 0;
+    }
+    #Process-{{ uid }} .step__desc{ grid-column:2 / -1; }
+  }
+{% endstyle %}
+
+<section id="Process-{{ uid }}" class="process-section">
+  <div class="process">
+    <div class="process__list">
+      {%- for block in section.blocks -%}
+        {%- assign n = forloop.index -%}
+        {%- if n < 10 -%}{%- assign num = n | prepend: '0' -%}{%- else -%}{%- assign num = n -%}{%- endif -%}
+        <div class="step" {{ block.shopify_attributes }}>
+          <span class="step__num">{{ block.settings.number | default: num }}</span>
+          {%- if block.settings.name != blank -%}
+            <h3 class="step__name">{{ block.settings.name }}</h3>
+          {%- endif -%}
+          {%- if block.settings.desc != blank -%}
+            <p class="step__desc">{{ block.settings.desc }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "The Process",
+  "tag": "section",
+  "class": "section-process",
+  "settings": [
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f4efe7" },
+    { "type": "color", "id": "ink_color", "label": "Text", "default": "#26221d" },
+    { "type": "color", "id": "accent_color", "label": "Step number (accent)", "default": "#ab8d5b" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number (leave blank to auto-number)" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Sourcing" },
+        { "type": "text", "id": "desc", "label": "Description", "default": "Fibre selected at altitude, sorted by hand." }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "The Process",
+      "blocks": [
+        { "type": "step", "settings": { "name": "Sourcing",   "desc": "Fibre selected at altitude, sorted by hand." } },
+        { "type": "step", "settings": { "name": "Hand-loom",  "desc": "Woven on traditional pit looms over weeks." } },
+        { "type": "step", "settings": { "name": "Cutting",    "desc": "Patterned and cut to a single object's spec." } },
+        { "type": "step", "settings": { "name": "Stitching",  "desc": "Saddle-stitched by a single artisan." } },
+        { "type": "step", "settings": { "name": "Inspection", "desc": "Reviewed against the maison standard." } },
+        { "type": "step", "settings": { "name": "Despatch",   "desc": "Wrapped in unbleached cotton, sent worldwide." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,117 @@
+{%- comment -%}
+  Section: Material substances ‚Äî auto-numbered 4-up column grid (dark)
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = section.id
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+{% style %}
+  #MatGrid-{{ uid }}{
+    --dark: {{ section.settings.bg_color }};
+    --gold: {{ section.settings.accent_color }};
+    --cream: {{ section.settings.text_color }};
+    --rule: {{ section.settings.text_color }}2e;   /* ~.18 alpha */
+    background: var(--dark);
+    font-family:'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:block;
+  }
+  #MatGrid-{{ uid }} .matgrid{
+    padding:clamp(40px,4.5vw,72px) clamp(28px,4vw,80px) clamp(56px,6vw,96px);
+  }
+  #MatGrid-{{ uid }} .matgrid__row{
+    display:grid; grid-template-columns:repeat({{ section.settings.columns }}, minmax(0,1fr));
+    gap:clamp(28px,3vw,56px);
+  }
+  #MatGrid-{{ uid }} .matcol{
+    border-top:1px solid var(--rule); padding-top:clamp(28px,3vw,40px);
+  }
+  #MatGrid-{{ uid }} .matcol__num{
+    font-family:'Lora', Georgia, serif; font-style:italic; font-weight:400;
+    color:var(--gold); font-size:clamp(19px,1.4vw,22px); letter-spacing:.02em;
+    margin-bottom:clamp(26px,3vw,40px);
+  }
+  #MatGrid-{{ uid }} .matcol__name{
+    font-family:'Lora', Georgia, serif; font-weight:400; color:var(--cream);
+    font-size:clamp(22px,1.7vw,28px); line-height:1.12; letter-spacing:-.005em;
+    margin-bottom:clamp(18px,1.6vw,24px);
+  }
+  #MatGrid-{{ uid }} .matcol__desc{
+    font-size:clamp(14px,1vw,16px); line-height:1.55;
+    color: {{ section.settings.text_color }}85; font-weight:300; max-width:34ch;
+  }
+  @media (max-width:1024px){
+    #MatGrid-{{ uid }} .matgrid__row{
+      grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,4vw,48px); row-gap:clamp(40px,5vw,56px);
+    }
+  }
+  @media (max-width:560px){
+    #MatGrid-{{ uid }} .matgrid__row{ grid-template-columns:1fr; }
+  }
+{% endstyle %}
+
+<section id="MatGrid-{{ uid }}" class="material-grid-section">
+  <div class="matgrid">
+    <div class="matgrid__row">
+      {%- for block in section.blocks -%}
+        {%- assign n = forloop.index -%}
+        {%- if n < 10 -%}{%- assign num = n | prepend: '0' -%}{%- else -%}{%- assign num = n -%}{%- endif -%}
+        <div class="matcol" {{ block.shopify_attributes }}>
+          <div class="matcol__num">{{ block.settings.number | default: num }}</div>
+          {%- if block.settings.name != blank -%}
+            <h3 class="matcol__name">{{ block.settings.name }}</h3>
+          {%- endif -%}
+          {%- if block.settings.desc != blank -%}
+            <p class="matcol__desc">{{ block.settings.desc }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Material Substances",
+  "tag": "section",
+  "class": "section-material-substances",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "label": "Columns (desktop)", "default": 4 },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#000000" },
+    { "type": "color", "id": "text_color", "label": "Text (cream)", "default": "#f2ece0" },
+    { "type": "color", "id": "accent_color", "label": "Number (accent)", "default": "#b89a63" }
+  ],
+  "blocks": [
+    {
+      "type": "substance",
+      "name": "Substance",
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number (leave blank to auto-number)" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Wild Himalayan Hemp" },
+        { "type": "textarea", "id": "desc", "label": "Description", "default": "Harvested by hand above 2,000 metres, naturally regenerative, requiring neither pesticide nor irrigation." }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Material Substances",
+      "blocks": [
+        { "type": "substance", "settings": { "name": "Wild Himalayan Hemp",       "desc": "Harvested by hand above 2,000 metres, naturally regenerative, requiring neither pesticide nor irrigation." } },
+        { "type": "substance", "settings": { "name": "Pressed Mountain Felt",      "desc": "Carded and pressed from local highland wool. Dyed in small lots with mineral and plant pigments." } },
+        { "type": "substance", "settings": { "name": "Vegetable-Tanned Leather",   "desc": "Slow-tanned with bark extracts. Aged twelve weeks for a patina that deepens with each season of use." } },
+        { "type": "substance", "settings": { "name": "Hand-Cast Brass",            "desc": "Furniture cast in a small Patan foundry. Hand-finished, unlacquered, intended to develop." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

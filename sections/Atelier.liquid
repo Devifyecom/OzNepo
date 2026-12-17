@@ -1,0 +1,135 @@
+{%- comment -%}
+  Section: The Atelier ‚Äî eyebrow, split head (heading + intro), 2-image grid (wide + tall)
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = section.id
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+{% style %}
+  #Atelier-{{ uid }}{
+    --cream: {{ section.settings.bg_color }};
+    --charcoal: {{ section.settings.ink_color }};
+    --gold: {{ section.settings.accent_color }};
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family:'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:block;
+  }
+  #Atelier-{{ uid }} .atelier{
+    max-width:2000px; margin:0 auto;
+    padding:clamp(48px,6vw,104px) clamp(24px,3.4vw,56px);
+  }
+  #Atelier-{{ uid }} .atelier__eyebrow{
+    display:block; font-size:11px; letter-spacing:.26em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; margin-bottom:clamp(28px,3vw,44px);
+  }
+  #Atelier-{{ uid }} .atelier__head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:clamp(40px,6vw,120px);
+  }
+  #Atelier-{{ uid }} .atelier__heading{
+    font-family:'Lora', Georgia, serif; font-weight:500;
+    font-size:clamp(38px,4.5vw,60px); line-height:1.06; letter-spacing:-.01em; max-width:690px;
+  }
+  #Atelier-{{ uid }} .atelier__intro{
+    flex:none; max-width:600px;
+    font-size:clamp(15px,1.05vw,17px); line-height:1.78;
+    color: {{ section.settings.ink_color }}9e; font-weight:400; padding-bottom:6px;
+  }
+  #Atelier-{{ uid }} .atelier__media{
+    margin-top:clamp(48px,6vw,92px);
+    display:grid; grid-template-columns:2fr 1fr; gap:clamp(20px,2vw,34px); align-items:stretch;
+  }
+  #Atelier-{{ uid }} .atelier__media figure{ overflow:hidden; margin:0; }
+  #Atelier-{{ uid }} .atelier__media .wide{ aspect-ratio:16/10; }
+  #Atelier-{{ uid }} .atelier__media img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  @media (max-width:860px){
+    #Atelier-{{ uid }} .atelier__head{ flex-direction:column; align-items:flex-start; gap:28px; }
+    #Atelier-{{ uid }} .atelier__intro{ max-width:560px; }
+    #Atelier-{{ uid }} .atelier__media{ grid-template-columns:1fr; }
+    #Atelier-{{ uid }} .atelier__media .wide{ aspect-ratio:16/11; }
+    #Atelier-{{ uid }} .atelier__media .tall{ aspect-ratio:4/5; }
+  }
+{% endstyle %}
+
+<section id="Atelier-{{ uid }}" class="atelier-section">
+  <div class="atelier">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="atelier__eyebrow">{{ section.settings.eyebrow }}</span>
+    {%- endif -%}
+
+    <div class="atelier__head">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="atelier__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.intro != blank -%}
+        <p class="atelier__intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="atelier__media">
+      <figure class="wide">
+        {%- if section.settings.image_wide != blank -%}
+          {{ section.settings.image_wide | image_url: width: 1600 | image_tag:
+              loading: 'lazy', widths: '800,1200,1600,2000', sizes: '(max-width:860px) 100vw, 66vw',
+              alt: section.settings.image_wide_alt | escape }}
+        {%- elsif section.settings.image_wide_external != blank -%}
+          <img src="{{ section.settings.image_wide_external }}" alt="{{ section.settings.image_wide_alt | escape }}" loading="lazy">
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag }}
+        {%- endif -%}
+      </figure>
+      <figure class="tall">
+        {%- if section.settings.image_tall != blank -%}
+          {{ section.settings.image_tall | image_url: width: 900 | image_tag:
+              loading: 'lazy', widths: '450,600,900', sizes: '(max-width:860px) 100vw, 33vw',
+              alt: section.settings.image_tall_alt | escape }}
+        {%- elsif section.settings.image_tall_external != blank -%}
+          <img src="{{ section.settings.image_tall_external }}" alt="{{ section.settings.image_tall_alt | escape }}" loading="lazy">
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag }}
+        {%- endif -%}
+      </figure>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "The Atelier",
+  "tag": "section",
+  "class": "section-atelier",
+  "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "IV. The Atelier" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Six processes. One object." },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Every OzNepo object passes through the hands of six artisans. We do not outsource. We do not industrialise. The atelier remains, deliberately, the slowest part of the company." },
+
+    { "type": "header", "content": "Wide image (left)" },
+    { "type": "image_picker", "id": "image_wide", "label": "Image" },
+    { "type": "text", "id": "image_wide_external", "label": "Image URL (fallback)", "default": "https://oznepo-craft-luxe.lovable.app/assets/atelier-gtswaIfr.jpg" },
+    { "type": "text", "id": "image_wide_alt", "label": "Alt text", "default": "The atelier interior, hemp drying on the long table" },
+
+    { "type": "header", "content": "Tall image (right)" },
+    { "type": "image_picker", "id": "image_tall", "label": "Image" },
+    { "type": "text", "id": "image_tall_external", "label": "Image URL (fallback)", "default": "https://oznepo-craft-luxe.lovable.app/assets/artisan-VswRTxhW.jpg" },
+    { "type": "text", "id": "image_tall_alt", "label": "Alt text", "default": "Master artisan portrait" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f4efe7" },
+    { "type": "color", "id": "ink_color", "label": "Text", "default": "#26221d" },
+    { "type": "color", "id": "accent_color", "label": "Eyebrow accent", "default": "#ab8d5b" }
+  ],
+  "presets": [
+    { "name": "The Atelier" }
+  ]
+}
+{% endschema %}
+

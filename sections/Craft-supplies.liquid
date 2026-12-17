@@ -1,0 +1,208 @@
+{%- comment -%}
+  Section: Craft Supplies category grid
+  - Editable heading, subtitle, subtitle link
+  - Repeatable "Category" blocks (image + title + link)
+  - Each tile: uploaded image (image_picker) OR external image URL fallback
+{%- endcomment -%}
+
+{%- liquid
+  assign uid = section.id
+  assign radius = section.settings.radius | default: 16
+-%}
+
+{% style %}
+  #CraftSupplies-{{ uid }}{
+    --cs-secondary: {{ section.settings.secondary_color }};
+    --cs-heading-ink: {{ section.settings.heading_color }};
+    --cs-label-ink: {{ section.settings.label_color }};
+    --cs-radius: {{ radius }}px;
+    background: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  #CraftSupplies-{{ uid }} .cs-inner{
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 15px;
+    text-align: center;
+    font-family: {{ section.settings.font_family }};
+    -webkit-font-smoothing: antialiased;
+  }
+  #CraftSupplies-{{ uid }} .cs-title{
+    margin: 0;
+    font-size: 2.625rem;
+    line-height: 1.2;
+    letter-spacing: .5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--cs-heading-ink);
+  }
+  #CraftSupplies-{{ uid }} .cs-subtitle{
+    margin: .5rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: rgba(0,0,0,.5);
+  }
+  #CraftSupplies-{{ uid }} .cs-subtitle a{
+    color: var(--cs-secondary);
+    margin-left: .35rem;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  #CraftSupplies-{{ uid }} .cs-subtitle svg{
+    width: 1.1em; height: 1.1em;
+    display: block;
+    fill: currentColor;
+  }
+
+  #CraftSupplies-{{ uid }} .cs-grid{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+  #CraftSupplies-{{ uid }} .cs-item{
+    flex: 1 0 0%;
+    max-width: 12.5%;         /* 8 across on desktop */
+    padding: 0 15px;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+  }
+  #CraftSupplies-{{ uid }} .cs-item a{
+    display: block;
+    text-decoration: none;
+    color: var(--cs-label-ink);
+  }
+  #CraftSupplies-{{ uid }} .cs-item img{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--cs-radius);
+    transition: opacity .3s ease;
+  }
+  #CraftSupplies-{{ uid }} .cs-item a:hover img{ opacity: .8; }
+  #CraftSupplies-{{ uid }} .cs-label{
+    margin: 1rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--cs-label-ink);
+  }
+
+  /* Tablet: 4 across */
+  @media (max-width: 991.98px){
+    #CraftSupplies-{{ uid }} .cs-title{ font-size: 2.25rem; }
+    #CraftSupplies-{{ uid }} .cs-item{ flex: 0 0 25%; max-width: 25%; }
+  }
+  /* Mobile: 2 across */
+  @media (max-width: 767.98px){
+    #CraftSupplies-{{ uid }} .cs-title{ font-size: 1.75rem; }
+    #CraftSupplies-{{ uid }} .cs-subtitle{ font-size: 1rem; }
+    #CraftSupplies-{{ uid }} .cs-item{ flex: 0 0 50%; max-width: 50%; }
+  }
+{% endstyle %}
+
+<div id="CraftSupplies-{{ uid }}" class="craft-supplies-section">
+  <div class="cs-inner">
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="cs-title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.subtitle != blank -%}
+      <p class="cs-subtitle">
+        {{ section.settings.subtitle }}
+        {%- if section.settings.subtitle_link != blank -%}
+          <a href="{{ section.settings.subtitle_link }}" aria-label="{{ section.settings.subtitle | escape }}">
+            {%- comment -%}Solid circle arrow (fa-arrow-circle-right equivalent){%- endcomment -%}
+            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+              <path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm115.6 260.5-107 106.9c-6.2 6.2-16.4 6.2-22.6 0l-23.1-23.1c-6.3-6.3-6.2-16.6.2-22.8l55.5-53H132c-8.8 0-16-7.2-16-16v-32c0-8.8 7.2-16 16-16h142.6l-55.5-53c-6.4-6.2-6.5-16.5-.2-22.8l23.1-23.1c6.2-6.2 16.4-6.2 22.6 0l107 106.9c6.3 6.3 6.3 16.5 0 22.9z"/>
+            </svg>
+          </a>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    <div class="cs-grid">
+      {%- for block in section.blocks -%}
+        <div class="cs-item" {{ block.shopify_attributes }}>
+          <a {% if block.settings.link != blank %}href="{{ block.settings.link }}"{% endif %}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 400 | image_tag:
+                  loading: 'lazy',
+                  widths: '200,300,400,600',
+                  alt: block.settings.title | escape }}
+            {%- elsif block.settings.image_external != blank -%}
+              <img src="{{ block.settings.image_external }}"
+                   alt="{{ block.settings.title | escape }}"
+                   width="300" height="300" loading="lazy">
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag }}
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="cs-label">{{ block.settings.title }}</h3>
+            {%- endif -%}
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Craft Supplies",
+  "tag": "section",
+  "class": "section-craft-supplies",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Craft Supplies" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Over 500+ unique designs with customization" },
+    { "type": "url", "id": "subtitle_link", "label": "Subtitle link" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#2b2b2b" },
+    { "type": "color", "id": "label_color", "label": "Category label", "default": "#333333" },
+    { "type": "color", "id": "secondary_color", "label": "Arrow (secondary)", "default": "#8a7fa8" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "text", "id": "font_family", "label": "Font stack", "default": "Roboto, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" },
+    { "type": "range", "id": "radius", "min": 0, "max": 40, "step": 1, "unit": "px", "label": "Image corner radius", "default": 16 },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 24 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_external", "label": "Image URL (fallback if no image uploaded)" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Craft Supplies",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Felt Balls", "image_external": "https://www.feltandyarn.com/img/cms/home-cats/felt-balls.jpg" } },
+        { "type": "category", "settings": { "title": "Heart, Stars & Rainbows", "image_external": "https://www.feltandyarn.com/img/cms/home-cats/heart.jpg" } },
+        { "type": "category", "settings": { "title": "Food, Fruits & Vegetables", "image_external": "https://www.feltandyarn.com/img/cms/home-cats/apple-slice.jpg" } },
+        { "type": "category", "settings": { "title": "Animals & Characters", "image_external": "https://www.feltandyarn.com/img/cms/home-cats/unicorn.jpg" } },
+        { "type": "category", "settings": { "title": "Sports Ball & Accessories", "image_external": "https://www.feltandyarn.com/img/cms/home-cats/sports-ball.jpg" } },
+        { "type": "category", "settings": { "title": "Alphabets & Numbers", "image_external": "https://www.feltandyarn.com/img/cms/home-cats/letters.jpg" } },
+        { "type": "category", "settings": { "title": "Felt Sheets", "image_external": "https://www.feltandyarn.com/img/cms/home-cats/sheets.jpg" } },
+        { "type": "category", "settings": { "title": "Other Shapes", "image_external": "https://www.feltandyarn.com/img/cms/home-cats/planets.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

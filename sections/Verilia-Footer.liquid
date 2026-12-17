@@ -1,0 +1,358 @@
+{% comment %}
+  ============================================================
+  Section: Site Footer ‚Äî Ver√¨lia
+  4-column layout: brand + 3 nav columns + bottom legal bar
+  Brand: WildHarvest colour palette
+  Font:  Cormorant Garamond (logo) + DM Sans (body/nav)
+
+  HOW TO USE
+
+  1. Copy this file to sections/footer-verilia.liquid
+  2. In your theme.liquid (or layout file) replace the existing
+     {% section 'footer' %} with {% section 'footer-verilia' %}
+  3. Customise all content from Shopify Admin ‚Üí Customize ‚Üí Footer
+
+  BRAND COLOUR PALETTE
+
+  Footer BG       #3A5235   Deep Forest Green
+  Text primary    #E8EDE5   Off-white sage
+  Text muted      65% opacity of primary
+  Text dim        45% opacity of primary (legal)
+  Divider         15% opacity of primary
+
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  .site-footer {
+    background: {{ section.settings.footer_bg }};
+    padding: 64px 60px 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .site-footer__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Top grid */
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 56px;
+  }
+
+  /* Brand col */
+  .footer-brand__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    text-decoration: none;
+  }
+
+  .footer-brand__name {
+    font-size: 20px;
+    font-weight: 500;
+    color: #E8EDE5;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-brand__logo-img {
+    max-height: 36px;
+    max-width: 160px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+  }
+
+  .footer-brand__logo-fallback {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .footer-brand__logo-fallback svg {
+    width: 20px;
+    height: 20px;
+    stroke: rgba(232,237,229,0.7);
+    fill: none;
+    flex-shrink: 0;
+  }
+
+  .footer-brand__tagline {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(232,237,229,0.65);
+    max-width: 240px;
+  }
+
+  /* Nav cols */
+  .footer-nav__heading {
+    font-size: 15px;
+    font-weight: 500;
+    color: #E8EDE5;
+    margin-bottom: 20px;
+    letter-spacing: 0.01em;
+  }
+
+  .footer-nav__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .footer-nav__list a {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(232,237,229,0.65);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.15s ease;
+  }
+
+  .footer-nav__list a:hover {
+    color: #E8EDE5;
+  }
+
+  /* Divider */
+  .site-footer__divider {
+    border: none;
+    border-top: 1px solid rgba(232,237,229,0.15);
+    margin: 0;
+  }
+
+  /* Bottom bar */
+  .site-footer__bottom {
+    padding: 20px 0 24px;
+  }
+
+  .site-footer__legal {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(232,237,229,0.45);
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .site-footer { padding: 52px 32px 0; }
+    .site-footer__top { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+    .footer-brand__logo-img {
+    max-height: 36px;
+    max-width: 160px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+  }
+
+  .footer-brand__logo-fallback {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .footer-brand__logo-fallback svg {
+    width: 20px;
+    height: 20px;
+    stroke: rgba(232,237,229,0.7);
+    fill: none;
+    flex-shrink: 0;
+  }
+
+  .footer-brand__tagline { max-width: 100%; }
+  }
+
+  @media (max-width: 560px) {
+    .site-footer { padding: 48px 24px 0; }
+    .site-footer__top { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>
+
+<footer class="site-footer" id="site-footer-{{ section.id }}">
+  <div class="site-footer__inner">
+
+    <div class="site-footer__top">
+
+      <!-- Brand column -->
+      <div class="footer-brand">
+        <a href="{{ routes.root_url }}" class="footer-brand__logo">
+          {%- if section.settings.brand_logo != blank -%}
+            <img
+              src="{{ section.settings.brand_logo | image_url: width: 320 }}"
+              alt="{{ section.settings.brand_name | escape }}"
+              class="footer-brand__logo-img"
+              loading="lazy"
+              width="{{ section.settings.brand_logo.width }}"
+              height="{{ section.settings.brand_logo.height }}"
+            >
+          {%- else -%}
+            <span class="footer-brand__logo-fallback">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 17.5C5 15 4 11 6 7c2-3 6-4 10-3-1 4-2 7-4 9s-5 4-5 4z"/>
+                <path d="M6.5 17.5 12 12"/>
+              </svg>
+              <span class="footer-brand__name">{{ section.settings.brand_name }}</span>
+            </span>
+          {%- endif -%}
+        </a>
+        {%- if section.settings.brand_tagline != blank -%}
+          <p class="footer-brand__tagline">{{ section.settings.brand_tagline }}</p>
+        {%- endif -%}
+      </div>
+
+      <!-- Nav columns (blocks) -->
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'nav_column' -%}
+          <nav class="footer-nav" {{ block.shopify_attributes }}>
+            {%- if block.settings.col_heading != blank -%}
+              <p class="footer-nav__heading">{{ block.settings.col_heading }}</p>
+            {%- endif -%}
+            {%- if block.settings.nav_menu != blank -%}
+              {%- assign nav = linklists[block.settings.nav_menu] -%}
+              {%- if nav != blank -%}
+                <ul class="footer-nav__list">
+                  {%- for link in nav.links -%}
+                    <li>
+                      <a href="{{ link.url }}">{{ link.title }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            {%- elsif block.settings.manual_links != blank -%}
+              <ul class="footer-nav__list">
+                {%- assign lines = block.settings.manual_links | newline_to_br | split: '<br />' -%}
+                {%- for line in lines -%}
+                  {%- assign parts = line | strip | split: '|' -%}
+                  {%- if parts.size == 2 -%}
+                    <li><a href="{{ parts[1] | strip }}">{{ parts[0] | strip }}</a></li>
+                  {%- elsif parts.size == 1 and parts[0] != blank -%}
+                    <li><a href="#">{{ parts[0] | strip }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+
+    </div>
+
+    <hr class="site-footer__divider">
+
+    <div class="site-footer__bottom">
+      <p class="site-footer__legal">{{ section.settings.legal_text }}</p>
+    </div>
+
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "class": "section-footer",
+  "limit": 1,
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "color",
+      "id": "footer_bg",
+      "label": "Footer background colour",
+      "default": "#3A5235"
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_logo",
+      "label": "Logo image",
+      "info": "Upload your logo. Recommended: SVG or PNG with transparent background. Will be displayed in white."
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Brand name (shown if no logo uploaded)",
+      "default": "Verìlia"
+    },
+    {
+      "type": "text",
+      "id": "brand_tagline",
+      "label": "Brand tagline",
+      "default": "Formulato in Italia. Integratori sviluppati in laboratorio."
+    },
+    {
+      "type": "textarea",
+      "id": "legal_text",
+      "label": "Legal / copyright line",
+      "default": "[ Verìlia S.r.l. · P.IVA 00000000000 · Sede legale, città ] — © 2026 Verìlia"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_column",
+      "name": "Navigation column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "col_heading",
+          "label": "Column heading",
+          "default": "Prodotti"
+        },
+        {
+          "type": "link_list",
+          "id": "nav_menu",
+          "label": "Navigation menu (optional)",
+          "info": "Link to an existing Shopify navigation menu. If set, overrides manual links below."
+        },
+        {
+          "type": "textarea",
+          "id": "manual_links",
+          "label": "Manual links (one per line)",
+          "info": "Format: Link label | /url ‚Äî e.g. 'Catalogo | /collections/all'",
+          "default": "Catalogo | /collections/all\nAbbonamenti | /pages/abbonamenti"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Verilia Footer",
+      "category": "Footer",
+      "blocks": [
+        {
+          "type": "nav_column",
+          "settings": {
+            "col_heading": "Prodotti",
+            "manual_links": "Catalogo | /collections/all\nAbbonamenti | /pages/abbonamenti"
+          }
+        },
+        {
+          "type": "nav_column",
+          "settings": {
+            "col_heading": "Azienda",
+            "manual_links": "Il laboratorio | /pages/laboratorio\nQualit√† e sicurezza | /pages/qualita"
+          }
+        },
+        {
+          "type": "nav_column",
+          "settings": {
+            "col_heading": "Legale",
+            "manual_links": "Termini | /policies/terms-of-service\nPrivacy & Cookie | /policies/privacy-policy"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

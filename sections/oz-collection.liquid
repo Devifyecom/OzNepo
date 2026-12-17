@@ -1,0 +1,180 @@
+{%- comment -%}
+  Maison Curated Series ‚Äî hand-pick products
+  Each block has a product selector. The card pulls that product's real image,
+  title, price and link automatically. Badge / numeral / material are optional overrides.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign romans = "I.,II.,III.,IV.,V.,VI.,VII.,VIII.,IX.,X.,XI.,XII." | split: ","
+-%}
+
+<style>
+  #curated-{{ section.id }}{
+    --cream:{{ s.bg_color }}; --card-bg:{{ s.card_color }};
+    --charcoal:{{ s.text_color }}; --gold:{{ s.accent_color }}; --black:{{ s.quickadd_bg }};
+    background:var(--cream); color:var(--charcoal);
+    padding:clamp(72px,8vw,128px) clamp(24px,4vw,64px); -webkit-font-smoothing:antialiased;
+    font-family:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif;
+  }
+  #curated-{{ section.id }} .cs-wrap{ max-width:{{ s.max_width }}px; margin:0 auto; }
+  #curated-{{ section.id }} .cs-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; margin-bottom:clamp(56px,6.5vw,104px); }
+  #curated-{{ section.id }} .cs-eyebrow{ display:block; font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--gold); font-weight:500; margin-bottom:26px; }
+  #curated-{{ section.id }} .cs-title{ font-family:'Lora',Georgia,serif; font-weight:500; font-size:clamp(34px,4.3vw,56px); line-height:1.08; letter-spacing:-.01em; max-width:18ch; text-wrap:balance; }
+  #curated-{{ section.id }} .cs-link{ flex:none; align-self:flex-end; font-size:11px; letter-spacing:.26em; text-transform:uppercase; text-decoration:none; color:var(--charcoal); border-bottom:1px solid {{ s.text_color }}4d; padding-bottom:5px; transition:border-color .3s ease; white-space:nowrap; }
+  #curated-{{ section.id }} .cs-link:hover{ border-bottom-color:var(--charcoal); }
+
+  #curated-{{ section.id }} .cs-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(28px,2.6vw,44px); align-items:start; }
+  #curated-{{ section.id }} .cs-card:nth-child(3n+2){ margin-top:clamp(40px,5.5vw,88px); }
+
+  #curated-{{ section.id }} .cs-media{ position:relative; overflow:hidden; aspect-ratio:4/5; background:var(--card-bg); }
+  #curated-{{ section.id }} .cs-media a.cs-imglink{ display:block; width:100%; height:100%; }
+  #curated-{{ section.id }} .cs-media img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
+  #curated-{{ section.id }} .cs-card:hover .cs-media img{ transform:scale(1.03); }
+  #curated-{{ section.id }} .cs-badge{ position:absolute; top:22px; left:22px; background:var(--cream); color:var(--charcoal); font-size:10px; letter-spacing:.2em; text-transform:uppercase; padding:9px 15px; line-height:1; z-index:2; }
+  #curated-{{ section.id }} .cs-qadd{ position:absolute; left:0; right:0; bottom:0; z-index:2; transform:translateY(100%); transition:transform .4s cubic-bezier(.2,.7,.2,1); }
+  #curated-{{ section.id }} .cs-card:hover .cs-qadd{ transform:translateY(0); }
+  #curated-{{ section.id }} .cs-qadd .cs-qadd-btn{ display:block; width:100%; background:var(--black); color:var(--cream); text-align:center; padding:19px 10px; font-size:12px; letter-spacing:.24em; text-transform:uppercase; border:0; cursor:pointer; font-family:inherit; text-decoration:none; }
+  #curated-{{ section.id }} .cs-qadd .cs-qadd-btn[disabled]{ opacity:.55; cursor:default; }
+
+  #curated-{{ section.id }} .cs-cap{ margin-top:22px; }
+  #curated-{{ section.id }} .cs-row{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; }
+  #curated-{{ section.id }} .cs-name{ font-family:'Lora',Georgia,serif; font-weight:400; font-size:clamp(19px,1.45vw,22px); color:var(--charcoal); line-height:1.15; }
+  #curated-{{ section.id }} .cs-name a{ color:inherit; text-decoration:none; }
+  #curated-{{ section.id }} .cs-num{ font-style:italic; color:var(--gold); margin-right:9px; }
+  #curated-{{ section.id }} .cs-price{ flex:none; font-size:13px; letter-spacing:.06em; color:var(--charcoal); white-space:nowrap; }
+  #curated-{{ section.id }} .cs-price s{ opacity:.5; margin-right:7px; }
+  #curated-{{ section.id }} .cs-meta{ margin-top:11px; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:{{ s.text_color }}80; }
+
+  @media (max-width:1024px){
+    #curated-{{ section.id }} .cs-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #curated-{{ section.id }} .cs-card:nth-child(3n+2){ margin-top:0; }
+    #curated-{{ section.id }} .cs-card:nth-child(2n){ margin-top:clamp(32px,5vw,64px); }
+  }
+  @media (max-width:600px){
+    #curated-{{ section.id }} .cs-head{ flex-direction:column; align-items:flex-start; gap:22px; }
+    #curated-{{ section.id }} .cs-link{ align-self:flex-start; }
+    #curated-{{ section.id }} .cs-grid{ grid-template-columns:1fr; gap:40px; }
+    #curated-{{ section.id }} .cs-card:nth-child(2n){ margin-top:0; }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<section id="curated-{{ section.id }}">
+  <div class="cs-wrap">
+
+    <div class="cs-head">
+      <div>
+        {%- if s.eyebrow != blank -%}<span class="cs-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="cs-title">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+      {%- if s.link_label != blank -%}<a href="{{ s.link_url | default: '#' }}" class="cs-link">{{ s.link_label }}</a>{%- endif -%}
+    </div>
+
+    <div class="cs-grid">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign product = b.product -%}
+
+        {%- if b.numeral != blank -%}{%- assign num = b.numeral -%}{%- else -%}{%- assign num = romans[forloop.index0] -%}{%- endif -%}
+        {%- assign badge = b.badge | default: product.metafields.custom.badge.value -%}
+        {%- assign meta = b.meta | default: product.metafields.custom.material.value | default: product.type -%}
+
+        <article class="cs-card" {{ block.shopify_attributes }}>
+          <div class="cs-media">
+            <a class="cs-imglink" href="{{ product.url | default: '#' }}">
+              {% if product != blank and product.featured_media %}
+                <img src="{{ product.featured_media | image_url: width: 1200 }}" alt="{{ product.title | escape }}" loading="lazy" width="{{ product.featured_media.width }}" height="{{ product.featured_media.height }}">
+              {% else %}
+                {{ 'product-1' | placeholder_svg_tag: 'cs-ph' }}
+              {% endif %}
+            </a>
+            {%- if badge != blank -%}<span class="cs-badge">{{ badge }}</span>{%- endif -%}
+
+            {%- if s.show_quick_add and product != blank -%}
+              {%- assign variant = product.selected_or_first_available_variant -%}
+              {%- if product.variants.size == 1 and variant.available -%}
+                {%- form 'product', product, class: 'cs-qadd' -%}
+                  <input type="hidden" name="id" value="{{ variant.id }}">
+                  <button type="submit" name="add" class="cs-qadd-btn">{{ s.quick_add_label | default: 'Quick Add' }}</button>
+                {%- endform -%}
+              {%- elsif product.available == false -%}
+                <div class="cs-qadd"><span class="cs-qadd-btn" aria-disabled="true">Sold Out</span></div>
+              {%- else -%}
+                <div class="cs-qadd"><a href="{{ product.url }}" class="cs-qadd-btn">{{ s.quick_add_label | default: 'Quick Add' }}</a></div>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+
+          <div class="cs-cap">
+            <div class="cs-row">
+              <h3 class="cs-name"><span class="cs-num">{{ num }}</span><a href="{{ product.url | default: '#' }}">{{ product.title | default: 'Select a product' }}</a></h3>
+              {%- if product != blank -%}
+                <span class="cs-price">
+                  {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+                  {%- if product.price_varies -%}{{ 'products.product.from' | t: price: product.price | money }}{%- else -%}{{ product.price | money }}{%- endif -%}
+                </span>
+              {%- endif -%}
+            </div>
+            {%- if meta != blank -%}<p class="cs-meta">{{ meta }}</p>{%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Curated Series",
+  "tag": "section",
+  "class": "curated-series-section",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Quick Add" },
+    { "type": "checkbox", "id": "show_quick_add", "label": "Show Quick Add on hover", "default": true },
+    { "type": "text", "id": "quick_add_label", "label": "Quick Add label", "default": "Quick Add" },
+
+    { "type": "header", "content": "Header" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "II. The Curated Series" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Six objects, each composed for a long life." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "The Entire Collection" },
+    { "type": "url", "id": "link_url", "label": "Link URL" },
+
+    { "type": "header", "content": "Layout & colour" },
+    { "type": "range", "id": "max_width", "label": "Max width", "min": 1200, "max": 2000, "step": 20, "unit": "px", "default": 1600 },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#f4efe7" },
+    { "type": "color", "id": "card_color", "label": "Image backdrop", "default": "#f6f2e9" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#26221d" },
+    { "type": "color", "id": "accent_color", "label": "Numeral / eyebrow accent", "default": "#ab8d5b" },
+    { "type": "color", "id": "quickadd_bg", "label": "Quick Add bar", "default": "#17140f" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "badge", "label": "Corner badge", "info": "Optional. Falls back to metafield custom.badge.", "default": "Atelier Edition" },
+        { "type": "text", "id": "numeral", "label": "Numeral", "info": "Optional. Leave blank to auto-number (I, II, III ‚Ä¶)." },
+        { "type": "text", "id": "meta", "label": "Material line", "info": "Optional. Falls back to metafield custom.material, then product type." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Curated Series",
+      "blocks": [
+        { "type": "product", "settings": { "badge": "Atelier Edition" } },
+        { "type": "product", "settings": { "badge": "New Object" } },
+        { "type": "product", "settings": { "badge": "Maison Classic" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
