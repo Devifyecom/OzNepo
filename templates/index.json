@@ -175,6 +175,7 @@
         "spotlight-2",
         "spotlight-3"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "product": "natural-bag-pack-oznepo",
