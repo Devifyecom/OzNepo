@@ -86,29 +86,32 @@
           "type": "category",
           "settings": {
             "collection": "home-decor",
-            "label": "Home Décor"
-          }
-        },
-        "categories-3": {
-          "type": "category",
-          "settings": {
-            "collection": "fashion",
-            "label": "Fashion"
+            "label": "Ring",
+            "image": "shopify://shop_images/990711470430.jpg"
           }
         },
         "categories-4": {
           "type": "category",
           "settings": {
-            "collection": "jewelry",
-            "label": "Jewelry"
+            "collection": "boho",
+            "label": "Jewelry",
+            "image": "shopify://shop_images/2620667497212.jpg"
+          }
+        },
+        "categories-3": {
+          "type": "category",
+          "settings": {
+            "collection": "frontpage",
+            "label": "Fashion",
+            "image": "shopify://shop_images/2857194636252.jpg"
           }
         }
       },
       "block_order": [
         "categories-1",
         "categories-2",
-        "categories-3",
-        "categories-4"
+        "categories-4",
+        "categories-3"
       ],
       "settings": {
         "color_scheme": "",
