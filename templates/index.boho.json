@@ -1,0 +1,238 @@
+{
+  "layout": "theme.boho",
+  "sections": {
+    "hero": {
+      "type": "boho-hero",
+      "settings": {
+        "image": "shopify://shop_images/WhatsApp_Image_2026-07-13_at_5.23.32_PM.jpg"
+      }
+    },
+    "usp": {
+      "type": "boho-usp-strip",
+      "blocks": {
+        "usp-1": {
+          "type": "item",
+          "settings": {
+            "icon": "hand",
+            "title": "Pieces with character",
+            "text": "Texture, color and detail you want to touch"
+          }
+        },
+        "usp-2": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "title": "Natural hemp",
+            "text": "At the heart of our signature bags"
+          }
+        },
+        "usp-3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Shipping made clear",
+            "text": "Rates shown at checkout"
+          }
+        },
+        "usp-4": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Payments handled by Shopify"
+          }
+        }
+      },
+      "block_order": [
+        "usp-1",
+        "usp-2",
+        "usp-3",
+        "usp-4"
+      ],
+      "settings": {}
+    },
+    "categories": {
+      "type": "boho-categories",
+      "blocks": {
+        "categories-1": {
+          "type": "category",
+          "settings": {
+            "collection": "bags",
+            "label": "Bags"
+          }
+        },
+        "categories-2": {
+          "type": "category",
+          "settings": {
+            "collection": "home-decor",
+            "label": "Home Décor"
+          }
+        },
+        "categories-3": {
+          "type": "category",
+          "settings": {
+            "collection": "fashion",
+            "label": "Fashion"
+          }
+        },
+        "categories-4": {
+          "type": "category",
+          "settings": {
+            "collection": "jewelry",
+            "label": "Jewelry"
+          }
+        }
+      },
+      "block_order": [
+        "categories-1",
+        "categories-2",
+        "categories-3",
+        "categories-4"
+      ],
+      "settings": {}
+    },
+    "bestsellers": {
+      "type": "boho-bestsellers",
+      "settings": {
+        "collection": "shop"
+      }
+    },
+    "story": {
+      "type": "boho-brand-story",
+      "settings": {
+        "image": "shopify://shop_images/merochittra-02092.jpg"
+      }
+    },
+    "spotlight": {
+      "type": "boho-product-spotlight",
+      "blocks": {
+        "spotlight-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "text": "Earthy hemp texture that softens with use"
+          }
+        },
+        "spotlight-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "bag",
+            "text": "Room for the everyday and the unplanned"
+          }
+        },
+        "spotlight-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "hand",
+            "text": "A look that goes from market day to mountain town"
+          }
+        }
+      },
+      "block_order": [
+        "spotlight-1",
+        "spotlight-2",
+        "spotlight-3"
+      ],
+      "settings": {
+        "product": "natural-bag-pack-oznepo"
+      }
+    },
+    "look": {
+      "type": "boho-shop-the-look",
+      "blocks": {
+        "look-1": {
+          "type": "hotspot",
+          "settings": {
+            "product": "bag-pack-oznepo",
+            "x": 30,
+            "y": 50
+          }
+        },
+        "look-2": {
+          "type": "hotspot",
+          "settings": {
+            "product": "green-bag-pack-oznepo",
+            "x": 55,
+            "y": 45
+          }
+        },
+        "look-3": {
+          "type": "hotspot",
+          "settings": {
+            "product": "natural-bag-pack-oznepo",
+            "x": 75,
+            "y": 55
+          }
+        }
+      },
+      "block_order": [
+        "look-1",
+        "look-2",
+        "look-3"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Laydown_together_with_other.jpg"
+      }
+    },
+    "arrivals": {
+      "type": "boho-new-arrivals",
+      "settings": {}
+    },
+    "social": {
+      "type": "boho-social-proof",
+      "settings": {}
+    },
+    "values": {
+      "type": "boho-values",
+      "blocks": {
+        "values-1": {
+          "type": "value",
+          "settings": {
+            "icon": "leaf",
+            "title": "Natural where it counts",
+            "text": "We are drawn to fibers like hemp, and we tell you what each piece is made of."
+          }
+        },
+        "values-2": {
+          "type": "value",
+          "settings": {
+            "icon": "hand",
+            "title": "Room for the maker",
+            "text": "We love pieces with texture, irregularity and the feeling that someone cared."
+          }
+        },
+        "values-3": {
+          "type": "value",
+          "settings": {
+            "icon": "return",
+            "title": "Made to be kept",
+            "text": "Buy the one you will reach for next summer, and the summer after that."
+          }
+        }
+      },
+      "block_order": [
+        "values-1",
+        "values-2",
+        "values-3"
+      ],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "boho-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "usp",
+    "categories",
+    "bestsellers",
+    "story",
+    "spotlight",
+    "look",
+    "arrivals",
+    "social",
+    "values",
+    "newsletter"
+  ]
+}

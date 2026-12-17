@@ -1,0 +1,238 @@
+{%- comment -%}
+  Sticky header: logo, mega menu (from a Shopify menu, up to three levels), search, account, cart.
+  Below 990px the menu becomes a drawer. Outputs Organization JSON-LD (and WebSite on the homepage);
+  the theme's original header, which also outputs them, is not rendered in this layout.
+{%- endcomment -%}
+{%- liquid
+  assign boho_menu = section.settings.menu
+  assign boho_logo = section.settings.logo | default: settings.logo
+-%}
+<boho-header class="boho-header color-{{ section.settings.color_scheme }} gradient">
+  <div class="boho-header__bar boho-container">
+    <div class="boho-header__start">
+      <button class="boho-icon-btn boho-header__burger" type="button" data-menu-open aria-haspopup="dialog" aria-label="{{ 'sections.header.menu' | t }}">
+        {%- render 'boho-icon', name: 'menu' -%}
+      </button>
+      <a class="boho-header__logo" href="{{ routes.root_url }}">
+        {%- if boho_logo != blank -%}
+          {{- boho_logo | image_url: width: 500 | image_tag: loading: 'eager', widths: '90,140,210,280,420', sizes: '140px', alt: shop.name, class: 'boho-header__logo-image' -}}
+        {%- else -%}
+          <span class="boho-header__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    {%- if boho_menu.links.size > 0 -%}
+      <nav class="boho-header__nav" aria-label="{{ 'sections.header.menu' | t }}">
+        <ul class="boho-nav" role="list">
+          {%- for link in boho_menu.links -%}
+            <li class="boho-nav__item">
+              {%- if link.links.size > 0 -%}
+                <details class="boho-nav__details" data-nav-details>
+                  <summary class="boho-nav__link{% if link.child_active or link.active %} boho-nav__link--active{% endif %}">
+                    {{ link.title | escape }}
+                    {%- render 'boho-icon', name: 'chevron-down', class: 'boho-nav__chevron' -%}
+                  </summary>
+                  <div class="boho-mega color-{{ section.settings.color_scheme }} gradient">
+                    <div class="boho-mega__inner boho-container">
+                      <ul class="boho-mega__columns" role="list">
+                        {%- for child in link.links -%}
+                          <li class="boho-mega__column">
+                            <a class="boho-mega__heading" href="{{ child.url }}" {% if child.current %}aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                            {%- if child.links.size > 0 -%}
+                              <ul class="boho-mega__list" role="list">
+                                {%- for grandchild in child.links -%}
+                                  <li><a class="boho-mega__link" href="{{ grandchild.url }}" {% if grandchild.current %}aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
+                                {%- endfor -%}
+                              </ul>
+                            {%- endif -%}
+                          </li>
+                        {%- endfor -%}
+                        {%- if link.url != '#' -%}
+                          <li class="boho-mega__column">
+                            <a class="boho-link" href="{{ link.url }}">{{ section.settings.view_all_label }} {{ link.title | escape }}</a>
+                          </li>
+                        {%- endif -%}
+                      </ul>
+                      {%- for block in section.blocks -%}
+                        {%- assign boho_for = block.settings.menu_item | handleize -%}
+                        {%- if boho_for == link.handle and block.settings.image != blank -%}
+                          <a class="boho-mega__promo" href="{{ block.settings.link | default: link.url }}" {{ block.shopify_attributes }}>
+                            <span class="boho-media boho-media--arch">
+                              {%- render 'boho-image', image: block.settings.image, sizes: '240px', decorative: true -%}
+                            </span>
+                            <span class="boho-mega__promo-label">{{ block.settings.label | escape }}</span>
+                          </a>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </details>
+              {%- else -%}
+                <a class="boho-nav__link{% if link.active %} boho-nav__link--active{% endif %}" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="boho-header__end">
+      <a class="boho-icon-btn" href="{{ routes.search_url }}" data-search-open aria-haspopup="dialog" aria-label="{{ 'general.search.search' | t }}">
+        {%- render 'boho-icon', name: 'search' -%}
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
+        {%- liquid
+          if customer
+            assign boho_account_label = 'customer.account_fallback' | t
+            assign boho_account_url = routes.account_url
+          else
+            assign boho_account_label = 'customer.log_in' | t
+            assign boho_account_url = routes.account_login_url
+          endif
+        -%}
+        <a class="boho-icon-btn boho-header__account" href="{{ boho_account_url }}" aria-label="{{ boho_account_label }}">
+          {%- render 'boho-icon', name: 'account' -%}
+        </a>
+      {%- endif -%}
+      <a class="boho-icon-btn boho-header__cart" href="{{ routes.cart_url }}" data-boho-cart-open>
+        {%- render 'boho-icon', name: 'bag' -%}
+        <span class="boho-visually-hidden">{{ 'sections.cart.title' | t }}: </span>
+        <span class="boho-header__count" data-boho-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <dialog class="boho-menu-drawer color-{{ section.settings.color_scheme }} gradient" data-menu-dialog aria-label="{{ 'sections.header.menu' | t }}">
+    <div class="boho-menu-drawer__head">
+      <button class="boho-icon-btn" type="button" data-dialog-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'boho-icon', name: 'close' -%}
+      </button>
+    </div>
+    <nav aria-label="{{ 'sections.header.menu' | t }}">
+      <ul class="boho-menu-drawer__list" role="list">
+        {%- for link in boho_menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details class="boho-menu-drawer__group">
+                <summary class="boho-menu-drawer__link">
+                  {{ link.title | escape }}
+                  {%- render 'boho-icon', name: 'chevron-down', class: 'boho-nav__chevron' -%}
+                </summary>
+                <ul class="boho-menu-drawer__sub" role="list">
+                  {%- if link.url != '#' -%}
+                    <li><a class="boho-menu-drawer__sublink" href="{{ link.url }}">{{ section.settings.view_all_label }} {{ link.title | escape }}</a></li>
+                  {%- endif -%}
+                  {%- for child in link.links -%}
+                    <li>
+                      <a class="boho-menu-drawer__sublink" href="{{ child.url }}">{{ child.title | escape }}</a>
+                      {%- if child.links.size > 0 -%}
+                        <ul class="boho-menu-drawer__sub" role="list">
+                          {%- for grandchild in child.links -%}
+                            <li><a class="boho-menu-drawer__sublink" href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a class="boho-menu-drawer__link" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- if shop.customer_accounts_enabled -%}
+          <li><a class="boho-menu-drawer__link" href="{{ boho_account_url }}">{{ boho_account_label }}</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  </dialog>
+
+  <dialog class="boho-search-dialog color-{{ section.settings.color_scheme }} gradient" data-search-dialog aria-label="{{ 'general.search.search' | t }}">
+    <form class="boho-search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="boho-visually-hidden" for="BohoSearch-{{ section.id }}">{{ 'general.search.search' | t }}</label>
+      <input class="boho-input" id="BohoSearch-{{ section.id }}" type="search" name="q" placeholder="{{ section.settings.search_placeholder | escape }}" autofocus>
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="boho-btn" type="submit">{{ 'general.search.search' | t }}</button>
+      <button class="boho-icon-btn" type="button" data-dialog-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'boho-icon', name: 'close' -%}
+      </button>
+    </form>
+  </dialog>
+</boho-header>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {%- if boho_logo != blank -%}
+      "logo": {{ boho_logo | image_url: width: 500 | prepend: 'https:' | json }},
+    {%- endif -%}
+    {%- liquid
+      assign boho_social = settings.social_facebook_link | append: '|' | append: settings.social_instagram_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_pinterest_link | append: '|' | append: settings.social_youtube_link | split: '|'
+      assign boho_first = true
+    -%}
+    "sameAs": [
+      {%- for url in boho_social -%}
+        {%- if url != blank -%}
+          {%- unless boho_first -%},{%- endunless -%}
+          {{ url | json }}
+          {%- assign boho_first = false -%}
+        {%- endif -%}
+      {%- endfor -%}
+    ],
+    "url": {{ request.origin | json }}
+  }
+</script>
+{%- if request.page_type == 'index' -%}
+  {%- assign boho_search_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ request.origin | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ boho_search_target | json }},
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
+{%- endif -%}
+
+{% comment %}
+  Settings: menu, logo override (defaults to the theme logo), color scheme, small labels.
+  Blocks: optional arch image shown inside the mega menu of one top-level item.
+{% endcomment %}
+{% schema %}
+{
+  "name": "Boho header",
+  "tag": "header",
+  "class": "boho-header-section",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave empty to use the logo from theme settings." },
+    { "type": "text", "id": "view_all_label", "label": "\"Shop all\" label", "default": "Shop all" },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "What are you dreaming of?" }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Mega menu image",
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Show under this menu item", "info": "Type the top-level item's name, for example Bags.", "default": "Bags" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "label", "label": "Caption", "default": "Find your bag" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Boho header" }]
+}
+{% endschema %}

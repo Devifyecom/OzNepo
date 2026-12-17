@@ -1,0 +1,64 @@
+{%- comment -%}
+  Product media gallery: native swipe track, thumbnails, zoom dialog, video / external video / 3D.
+  Usage: {% render 'boho-gallery', product: product, variant: variant, zoom_label: '...' %}
+{%- endcomment -%}
+{%- assign first_id = variant.featured_media.id | default: product.featured_media.id -%}
+<div class="boho-pdp-gallery" data-gallery data-initial="{{ first_id }}">
+  <ul class="boho-pdp-gallery__track" role="list" data-gallery-track>
+    {%- for media in product.media -%}
+      <li class="boho-pdp-gallery__slide" data-media-id="{{ media.id }}">
+        {%- case media.media_type -%}
+          {%- when 'image' -%}
+            {%- liquid
+              assign eager = false
+              if media.id == first_id
+                assign eager = true
+              endif
+            -%}
+            <button class="boho-media boho-pdp-gallery__zoom" type="button" data-zoom="{{ media.preview_image | image_url: width: 2000 }}" aria-haspopup="dialog">
+              {%- if eager -%}
+                {%- render 'boho-image', image: media.preview_image, sizes: '(min-width: 990px) 50vw, 100vw', eager: true, decorative: true -%}
+              {%- else -%}
+                {%- comment -%} Off-screen slides get their src from boho-product.js after the page has loaded, so they don't compete with the first photo. {%- endcomment -%}
+                {%- assign photo = media.preview_image -%}
+                <img alt="" width="{{ photo.width }}" height="{{ photo.height }}" sizes="(min-width: 990px) 50vw, 100vw" data-boho-src="{{ photo | image_url: width: 750 }}" data-boho-srcset="{{ photo | image_url: width: 360 }} 360w, {{ photo | image_url: width: 540 }} 540w, {{ photo | image_url: width: 750 }} 750w, {{ photo | image_url: width: 900 }} 900w, {{ photo | image_url: width: 1100 }} 1100w, {{ photo | image_url: width: 1400 }} 1400w, {{ photo | image_url: width: 1800 }} 1800w">
+                <noscript>{%- render 'boho-image', image: photo, sizes: '(min-width: 990px) 50vw, 100vw', decorative: true -%}</noscript>
+              {%- endif -%}
+              <span class="boho-visually-hidden">{{ zoom_label | escape }} ({{ forloop.index }}/{{ forloop.length }})</span>
+            </button>
+          {%- when 'video' -%}
+            <div class="boho-media boho-pdp-gallery__video">
+              {{- media | video_tag: controls: true, preload: 'none', playsinline: true, image_size: '1100x' -}}
+            </div>
+          {%- when 'external_video' -%}
+            <div class="boho-media boho-pdp-gallery__video">
+              {{- media | external_video_url | external_video_tag: loading: 'lazy' -}}
+            </div>
+          {%- else -%}
+            <div class="boho-media boho-pdp-gallery__video">
+              {{- media | media_tag -}}
+            </div>
+        {%- endcase -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- if product.media.size > 1 -%}
+    <ul class="boho-pdp-gallery__thumbs" role="list">
+      {%- for media in product.media -%}
+        <li>
+          <button class="boho-media boho-media--square boho-pdp-gallery__thumb" type="button" data-thumb="{{ media.id }}" aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}">
+            {%- render 'boho-image', image: media.preview_image, sizes: '80px', decorative: true -%}
+          </button>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+  <dialog class="boho-zoom" data-zoom-dialog aria-label="{{ zoom_label | escape }}">
+    <button class="boho-icon-btn boho-zoom__close" type="button" data-dialog-close aria-label="{{ 'accessibility.close' | t }}">
+      {%- render 'boho-icon', name: 'close' -%}
+    </button>
+    <div class="boho-zoom__scroll">
+      <img class="boho-zoom__image" alt="{{ product.title | escape }}" data-zoom-image width="2000" height="2000">
+    </div>
+  </dialog>
+</div>

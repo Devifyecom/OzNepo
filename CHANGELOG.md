@@ -1,0 +1,193 @@
+# Boho redesign changelog
+
+Original theme backup: `/Users/apple/Desktop/theme-backup/`
+
+## Phase 1: layout and shared styles
+
+New files:
+
+| File | Purpose |
+|---|---|
+| `layout/theme.boho.liquid` | Layout for boho templates. Reads the same color schemes and fonts as `theme.liquid` |
+| `assets/boho-base.css` | Shared styles: spacing, type scale, buttons, forms, arch masks, texture, focus states |
+| `sections/boho-header-group.json` | Header section group, empty until Phase 2 |
+| `sections/boho-footer-group.json` | Footer section group, empty until Phase 2 |
+
+Edits to existing files: **none**.
+
+Note: `theme.boho.liquid` contains a copy of the font and color-variable block from `theme.liquid`, with three changes: the hardcoded-hex rules are left out, the `body` selector is scoped to `.boho-body`, and `--font-button-weight` uses `var(--font-heading-weight-bold)` (see `EXISTING_ISSUES.md` #6).
+
+## Phase 2: global components
+
+New files:
+
+| File | Purpose |
+|---|---|
+| `sections/boho-announcement-bar.liquid` | Rotating, dismissible announcement bar |
+| `sections/boho-header.liquid` | Sticky header, mega menu, mobile drawer, search, account, cart count, Organization/WebSite JSON-LD |
+| `sections/boho-footer.liquid` | Menu columns, brand blurb, newsletter, social links, payment icons, country selector, policy links |
+| `sections/boho-cart-drawer.liquid` | Slide-out cart: shipping progress bar, upsell product, editable quantities, order note, trust line, empty state |
+| `snippets/boho-product-card.liquid` | Product card: hover image, badges, rating, price, color swatches, quick add |
+| `snippets/boho-badge.liquid` | Sold out / custom / Bestseller / New / Low stock, from real product data |
+| `snippets/boho-price.liquid` | Price, compare-at price, savings percentage |
+| `snippets/boho-rating.liquid` | Stars from `reviews.*` metafields, hidden without real reviews |
+| `snippets/boho-image.liquid` | Responsive lazy-loaded image |
+| `snippets/boho-icon.liquid` | Line icon set |
+| `snippets/boho-payment-icons.liquid` | Icons for payment methods enabled in Shopify |
+| `assets/boho-base.js` | Announcement bar and header behavior |
+| `assets/boho-cart.js`, `assets/boho-cart.css` | Cart drawer behavior and styles |
+
+Changes to files created in Phase 1: the two section groups now contain their sections, `theme.boho.liquid` loads `boho-base.js` and renders the cart drawer, and `boho-base.css` has the component styles.
+
+Edits to existing files: **none**.
+
+## Phase 3: homepage
+
+New files:
+
+| File | Purpose |
+|---|---|
+| `templates/index.boho.json` | New homepage. Preview with `?view=boho` |
+| `sections/boho-hero.liquid` | Hero with desktop/mobile image or video |
+| `sections/boho-usp-strip.liquid` | Four trust points |
+| `sections/boho-categories.liquid` | Arch category tiles, shown once their collections exist (`bags`, `home-decor`, `fashion`, `jewelry`) |
+| `sections/boho-bestsellers.liquid` | Product carousel |
+| `sections/boho-brand-story.liquid` | Image and text split |
+| `sections/boho-product-spotlight.liquid` | Signature product with add to cart |
+| `sections/boho-shop-the-look.liquid` | Lifestyle image with product hotspots |
+| `sections/boho-new-arrivals.liquid` | Newest products grid |
+| `sections/boho-social-proof.liquid` | Reviews, photo gallery, app blocks. Hidden until real content is added |
+| `sections/boho-values.liquid` | Brand values, optional stats |
+| `sections/boho-newsletter.liquid` | Email signup |
+| `snippets/boho-section-head.liquid` | Shared section heading |
+| `assets/boho-home.css` | Homepage styles, loaded only on the homepage template |
+
+Changes to files created earlier: `theme.boho.liquid` loads `boho-home.css` on index, `boho-base.js` has the carousel and hero video control.
+
+Edits to existing files: **none**.
+
+## Phase 4: collection page
+
+New files:
+
+| File | Purpose |
+|---|---|
+| `templates/collection.boho.json` | New collection template. Preview with `?view=boho` |
+| `sections/boho-collection-banner.liquid` | Title, description, optional arch image, breadcrumbs |
+| `sections/boho-collection-grid.liquid` | Filters, sorting, product count, 2/3/4 column toggle, promo tiles, load more or infinite scroll |
+| `sections/boho-product-card-render.liquid` | Quick view content, fetched on demand |
+| `sections/boho-seo-text.liquid` | Text below the grid, per collection via metafield `boho.seo_text`. Hidden while empty |
+| `snippets/boho-breadcrumbs.liquid` | Breadcrumbs with BreadcrumbList JSON-LD |
+| `assets/boho-collection.js`, `assets/boho-collection.css` | Collection behavior and styles |
+
+Changes to files created earlier: the product card has a quick view option and shows Add to cart for any one-variant product, `boho-cart.js` emits `boho:cart:added`, `theme.boho.liquid` loads `boho-collection.css` on collections, `boho-base.css` styles the quick view link.
+
+Edits to existing files: **none**. Uploaded to the OzNepo Boho Preview theme.
+
+## Phase 5: product page
+
+New files:
+
+| File | Purpose |
+|---|---|
+| `templates/product.boho.json` | New product template. Preview with `?view=boho` |
+| `sections/boho-main-product.liquid` | Product info as reorderable, hideable blocks: title, rating, price, subheadline, benefits, variants, stock, buy buttons, delivery, trust, payments, accordions, app blocks |
+| `sections/boho-pdp-features.liquid` | "Why you'll love it" |
+| `sections/boho-pdp-comparison.liquid` | Hemp vs synthetic table, shown on products whose title contains "Bag Pack" |
+| `sections/boho-pdp-reviews.liquid` | Slot for a reviews app. Hidden until an app block is added |
+| `sections/boho-pdp-faq.liquid` | FAQ accordion with FAQPage JSON-LD. Hidden while empty |
+| `sections/boho-complete-the-look.liquid` | Complementary products from Search & Discovery |
+| `sections/boho-related-products.liquid` | Related products |
+| `sections/boho-recently-viewed.liquid` | Recently viewed products, stored in the shopper's browser |
+| `snippets/boho-gallery.liquid` | Thumbnails, zoom, mobile swipe, video |
+| `snippets/boho-variant-picker.liquid` | Color swatches and option buttons, sold-out marking |
+| `snippets/boho-size-guide.liquid` | Size guide modal. Hidden while empty |
+| `snippets/boho-sticky-atc.liquid` | Mobile sticky add to cart |
+| `assets/boho-product.js`, `assets/boho-product.css` | Product page behavior and styles |
+| `METAFIELDS.md` | How to create and fill in the `boho.*` metafields (project document, not part of the theme) |
+
+Changes to files created earlier: `theme.boho.liquid` loads `boho-product.css` on products, `boho-product-card-render.liquid` also renders a product card for recently viewed.
+
+Edits to existing files: **none**. Uploaded to the OzNepo Boho Preview theme. Not tested against real data, because the store has none yet: product video and filled-in `boho.*` metafields.
+
+## Phase 6: About page, 404, newsletter popup, copy
+
+New files:
+
+| File | Purpose |
+|---|---|
+| `templates/page.boho-about.json` | About template. Preview: `/pages/our-story?view=boho-about`. Body text comes from the page in Shopify Admin |
+| `templates/404.boho.json` | New 404 page, ready for go-live (see below) |
+| `templates/page.boho-404.json` | Same 404 design as a page template, only so it can be previewed: `/pages/our-story?view=boho-404` |
+| `sections/boho-rich-page.liquid` | Story page layout |
+| `sections/boho-404.liquid` | 404 message, search and product row |
+| `sections/boho-newsletter-popup.liquid` | Signup popup: delayed, remembers being closed, never opens over the cart |
+| `assets/boho-popup.js`, `assets/boho-popup.css`, `assets/boho-pages.css` | Popup and page styles and behavior |
+| `COPY_DECK.md` | All store copy, SEO titles and descriptions, microcopy (project document, not part of the theme) |
+
+Changes to files created earlier: the footer group includes the popup, `theme.boho.liquid` loads page styles on pages and 404, `boho-values` and `boho-newsletter` can be used on pages.
+
+Edits to existing files: **none**. Uploaded to the OzNepo Boho Preview theme. The popup form was not submitted in testing, to avoid creating a test subscriber.
+
+## Phase 7: translations, accessibility, speed
+
+No new theme files. Changes to `boho-` files:
+
+- Badge, savings, quick view, breadcrumb and newsletter fallback labels read from the `boho.*` translation keys
+- Quick view photo strip is keyboard-scrollable; description images without alt text get the product title
+- Off-screen gallery photos load after the first photo, or as soon as the gallery is touched; hover photos are not downloaded on touch devices; the "Why you'll love it" photo waits until it is near the screen
+
+Results on the preview theme:
+
+- axe-core, WCAG 2.1 A and AA rules: 0 violations on all six pages at 375px and 1440px, and with cart, menu, search, quick view, zoom and popup open. Automated testing does not cover every WCAG criterion
+- Lighthouse accessibility: 100 on homepage, collection and both product pages tested (current live homepage 82, current live product page 81)
+- Lighthouse mobile performance, typical of 12 runs per page (single runs vary by 10-20 points): homepage about 88, collection about 88, Natural Bag Pack about 82, Wild West Boho about 75. Layout shift 0. Same-day reference, 3 runs each on the live theme: homepage 82, Natural Bag Pack 89
+- **Below the 85 target: both product pages tested.** To re-measure after go-live, since preview themes are not served exactly like the live theme
+
+## Phase 8: handover
+
+New project documents: `SETUP_GUIDE.md` (setup, go-live checklist, image sizes, A/B tests) and `DIFF_REPORT.md`. No theme files changed.
+
+Compared the live theme (`188161524025`) with the preview theme on 17 Dec 2026: identical except the `boho` files, the approved locale insertion and `templates/index.json`. The live `index.json` still equals our backup; the preview's is the 9-section version from `8377f5d`, without the product grid. **The preview must not be published before `index.json` is swapped** (step 2 of the go-live checklist).
+
+## Go-live preparation, 17 Dec 2026
+
+- Replaced `templates/index.json` and `templates/404.json` on the preview theme and in this folder, after approval (see "Approved edits to existing files"). Both notes below about swapping them are now done.
+- Fixed in `assets/boho-home.css`: the carousel track is now positioned, so screen-reader labels on off-screen cards no longer cause sideways scrolling on the homepage.
+- Tested on the preview at the normal homepage URL and a missing URL: new pages render, missing URLs still return status 404, add to cart works, no sideways scroll at 375, 768, 1024 or 1440px.
+- Not published. The store owner publishes.
+
+## Go-live note for the 404 page
+
+Shopify always serves `templates/404.json` for missing URLs and ignores `?view=`. Making the new 404 live means replacing the contents of `404.json` with those of `404.boho.json`. That is an edit to an existing file and needs separate approval.
+
+## Go-live note for the homepage
+
+`templates/index.json` was edited in Shopify admin on 17 Dec 2026, after our backup was taken (commit `8377f5d` on `origin/main`, 25 sections reduced to 9). At go-live:
+
+- Save a fresh copy of `index.json` immediately before the swap, and roll back to **that copy**.
+- Do **not** restore `index.json` from `theme-backup/`. That would undo the admin edit.
+
+## Preview theme
+
+Uploaded 17 Dec 2026 as **OzNepo Boho Preview** (unpublished, ID `193266614585`, store `tuivfn-j1.myshopify.com`), with `index.json` taken from `origin/main` at `8377f5d`. No other theme was changed. To remove it: Shopify Admin > Online Store > Themes > OzNepo Boho Preview > Delete.
+
+## Project documents
+
+`REDESIGN_PLAN.md`, `EXISTING_ISSUES.md`, `CHANGELOG.md`, `METAFIELDS.md`, `COPY_DECK.md`, `SETUP_GUIDE.md`, `DIFF_REPORT.md`. These sit in the project root and are not part of the Shopify theme.
+
+## Approved edits to existing files
+
+| Date | File | Change | How to undo |
+|---|---|---|---|
+| 17 Dec 2026 | `locales/en.default.json` | One insertion directly after the opening `{`: a `"boho":{...},` block with 7 labels. Diff shown and approved first. Verified that removing the block reproduces the backup byte for byte | Delete the `"boho":{...},` block, or copy `theme-backup/locales/en.default.json` back if nothing else has changed in the file since. Do this only after removing the `boho-` files, which use these labels |
+| 17 Dec 2026 | `templates/index.json` | Replaced with the contents of `index.boho.json`. Diff shown and approved first | Copy back from `../theme-backup-before-go-live/project-folder/templates/` (the preview theme's previous copy is in `preview-theme/templates/` next to it) |
+| 17 Dec 2026 | `templates/404.json` | Replaced with the contents of `404.boho.json`. Diff shown and approved first | Copy back from `../theme-backup-before-go-live/project-folder/templates/` |
+
+## Rollback
+
+1. In Shopify Admin, set any product, collection or page using a `boho` template back to its previous template.
+2. Delete every file with `boho` in its name from `assets/`, `layout/`, `sections/`, `snippets/` and `templates/`.
+3. Delete the project documents listed above if you don't want to keep them.
+4. Undo the approved edit to `locales/en.default.json` (see "Approved edits to existing files").
+5. Confirm: `diff -r /Users/apple/Desktop/OzNepo /Users/apple/Desktop/theme-backup` prints nothing for theme files (add `-x .git` to ignore git history; see the go-live note about `index.json`).

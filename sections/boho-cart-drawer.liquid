@@ -1,0 +1,219 @@
+{%- comment -%}
+  Slide-out cart. Rendered once by layout/theme.boho.liquid and re-rendered through the
+  Section Rendering API after every cart change, so all prices and totals come from Liquid.
+{%- endcomment -%}
+{{ 'boho-cart.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'boho-cart.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign boho_threshold = 0
+  assign boho_entries = section.settings.shipping_thresholds | upcase | remove: ' ' | split: ','
+  for entry in boho_entries
+    assign boho_pair = entry | split: ':'
+    if boho_pair[0] == cart.currency.iso_code
+      assign boho_threshold = boho_pair[1] | times: 100 | round
+    endif
+  endfor
+-%}
+
+<boho-cart-drawer
+  data-section-id="{{ section.id }}"
+  data-add-url="{{ routes.cart_add_url }}"
+  data-change-url="{{ routes.cart_change_url }}"
+  data-update-url="{{ routes.cart_update_url }}"
+  data-error="{{ 'sections.cart.cart_error' | t | escape }}"
+>
+  <dialog class="boho-cart color-{{ section.settings.color_scheme }} gradient" aria-labelledby="BohoCartTitle">
+    <div class="boho-cart__content" data-boho-cart-content data-count="{{ cart.item_count }}">
+      <div class="boho-cart__head">
+        <h2 class="boho-heading boho-heading--md" id="BohoCartTitle">
+          {{ 'sections.cart.title' | t }}
+          {%- if cart.item_count > 0 %} <span class="boho-cart__head-count">({{ cart.item_count }})</span>{% endif -%}
+        </h2>
+        <button class="boho-icon-btn" type="button" data-cart-close data-focus-key="close" aria-label="{{ 'accessibility.close' | t }}">
+          {%- render 'boho-icon', name: 'close' -%}
+        </button>
+      </div>
+
+      <p class="boho-message boho-cart__error" role="alert" data-cart-error hidden></p>
+
+      {%- if cart.item_count == 0 -%}
+        <div class="boho-cart__empty boho-stack boho-stack--center">
+          {%- render 'boho-icon', name: 'bag', class: 'boho-icon--lg' -%}
+          <p class="boho-heading boho-heading--md">{{ section.settings.empty_heading | escape }}</p>
+          <p class="boho-text">{{ section.settings.empty_text | escape }}</p>
+          <a class="boho-btn" href="{{ section.settings.empty_link | default: routes.all_products_collection_url }}">{{ section.settings.empty_button | escape }}</a>
+        </div>
+      {%- else -%}
+        <div class="boho-cart__scroll">
+          {%- if boho_threshold > 0 -%}
+            {%- assign boho_remaining = boho_threshold | minus: cart.total_price -%}
+            <div class="boho-cart__shipping">
+              {%- if boho_remaining > 0 -%}
+                {%- assign boho_amount = boho_remaining | money -%}
+                <p class="boho-cart__shipping-text">{{ section.settings.shipping_progress_text | escape | replace: '[amount]', boho_amount }}</p>
+              {%- else -%}
+                <p class="boho-cart__shipping-text">{{ section.settings.shipping_done_text | escape }}</p>
+              {%- endif -%}
+              <progress class="boho-cart__progress" max="{{ boho_threshold }}" value="{{ cart.total_price | at_most: boho_threshold }}" aria-label="{{ section.settings.shipping_label | escape }}"></progress>
+            </div>
+          {%- endif -%}
+
+          <ul class="boho-cart__items" role="list">
+            {%- for item in cart.items -%}
+              <li class="boho-cart__item">
+                <a class="boho-media boho-media--square boho-cart__thumb" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                  {%- render 'boho-image', image: item.image, sizes: '88px', decorative: true -%}
+                </a>
+                <div class="boho-cart__details">
+                  <a class="boho-cart__name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="boho-cart__meta">{{ item.variant.title | escape }}</p>
+                  {%- endunless -%}
+                  {%- if item.selling_plan_allocation -%}
+                    <p class="boho-cart__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                  {%- endif -%}
+                  {%- for property in item.properties -%}
+                    {%- assign boho_first_char = property.first | slice: 0 -%}
+                    {%- if property.last != blank and boho_first_char != '_' -%}
+                      <p class="boho-cart__meta">{{ property.first | escape }}: {{ property.last | escape }}</p>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {%- for discount in item.line_level_discount_allocations -%}
+                    <p class="boho-cart__meta">{{ discount.discount_application.title | escape }}</p>
+                  {%- endfor -%}
+
+                  <div class="boho-cart__row">
+                    <div class="boho-qty">
+                      <button class="boho-qty__btn" type="button" data-qty-step="-1" data-key="{{ item.key }}" data-focus-key="minus-{{ item.key }}" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}">
+                        {%- render 'boho-icon', name: 'minus' -%}
+                      </button>
+                      <input class="boho-qty__input" type="number" inputmode="numeric" min="0" value="{{ item.quantity }}" data-qty-input data-key="{{ item.key }}" data-focus-key="qty-{{ item.key }}" aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}">
+                      <button class="boho-qty__btn" type="button" data-qty-step="1" data-key="{{ item.key }}" data-focus-key="plus-{{ item.key }}" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}">
+                        {%- render 'boho-icon', name: 'plus' -%}
+                      </button>
+                    </div>
+                    <div class="boho-price">
+                      {%- if item.original_line_price > item.final_line_price -%}
+                        <s class="boho-price__compare">{{ item.original_line_price | money }}</s>
+                      {%- endif -%}
+                      <span class="boho-price__current">{{ item.final_line_price | money }}</span>
+                    </div>
+                  </div>
+                  <button class="boho-cart__remove" type="button" data-remove data-key="{{ item.key }}" data-focus-key="remove-{{ item.key }}" aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}">
+                    {{ section.settings.remove_label | escape }}
+                  </button>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- assign boho_upsell = section.settings.upsell_product -%}
+          {%- if boho_upsell != blank and boho_upsell.available -%}
+            {%- assign boho_in_cart = false -%}
+            {%- for item in cart.items -%}
+              {%- if item.product_id == boho_upsell.id -%}{%- assign boho_in_cart = true -%}{%- endif -%}
+            {%- endfor -%}
+            {%- unless boho_in_cart -%}
+              {%- assign boho_upsell_variant = boho_upsell.selected_or_first_available_variant -%}
+              <div class="boho-cart__upsell">
+                <p class="boho-eyebrow">{{ section.settings.upsell_heading | escape }}</p>
+                <div class="boho-cart__upsell-row">
+                  <span class="boho-media boho-media--square boho-media--arch boho-cart__upsell-media">
+                    {%- render 'boho-image', image: boho_upsell.featured_media.preview_image, sizes: '72px', decorative: true -%}
+                  </span>
+                  <div class="boho-cart__upsell-info">
+                    <a class="boho-cart__name" href="{{ boho_upsell.url }}">{{ boho_upsell.title | escape }}</a>
+                    {%- render 'boho-price', product: boho_upsell -%}
+                  </div>
+                  {%- if boho_upsell.has_only_default_variant and boho_upsell.requires_selling_plan == false -%}
+                    <form action="{{ routes.cart_add_url }}" method="post" data-boho-add-form>
+                      <input type="hidden" name="id" value="{{ boho_upsell_variant.id }}">
+                      <input type="hidden" name="quantity" value="1">
+                      <button class="boho-btn boho-btn--secondary boho-cart__upsell-btn" type="submit" data-focus-key="upsell">
+                        {{ section.settings.upsell_button | escape }}<span class="boho-visually-hidden">: {{ boho_upsell.title | escape }}</span>
+                      </button>
+                    </form>
+                  {%- else -%}
+                    <a class="boho-btn boho-btn--secondary boho-cart__upsell-btn" href="{{ boho_upsell.url }}">
+                      {{ 'products.product.choose_options' | t }}
+                    </a>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endunless -%}
+          {%- endif -%}
+        </div>
+
+        <form class="boho-cart__foot" action="{{ routes.cart_url }}" method="post">
+          {%- if section.settings.show_note -%}
+            <details class="boho-cart__note" {% if cart.note != blank %}open{% endif %}>
+              <summary data-focus-key="note-toggle">{{ 'sections.cart.note' | t }}</summary>
+              <label class="boho-visually-hidden" for="BohoCartNote">{{ 'sections.cart.note' | t }}</label>
+              <textarea class="boho-input" id="BohoCartNote" name="note" rows="2" data-cart-note data-focus-key="note" placeholder="{{ section.settings.note_placeholder | escape }}">{{ cart.note | escape }}</textarea>
+            </details>
+          {%- endif -%}
+
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div class="boho-cart__line">
+              <span>{{ discount.title | escape }}</span>
+              <span>-{{ discount.total_allocated_amount | money }}</span>
+            </div>
+          {%- endfor -%}
+          <div class="boho-cart__line boho-cart__line--total">
+            <span>{{ 'sections.cart.estimated_total' | t }}</span>
+            <span>{{ cart.total_price | money_with_currency }}</span>
+          </div>
+          <p class="boho-text boho-text--small">
+            {%- if cart.taxes_included -%}
+              {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
+            {%- else -%}
+              {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+            {%- endif -%}
+          </p>
+          <button class="boho-btn boho-btn--full" type="submit" name="checkout" data-focus-key="checkout">
+            {{ 'sections.cart.checkout' | t }}
+          </button>
+          {%- if section.settings.trust_text != blank -%}
+            <p class="boho-cart__trust">
+              {%- render 'boho-icon', name: 'lock' -%}
+              <span>{{ section.settings.trust_text | escape }}</span>
+            </p>
+          {%- endif -%}
+        </form>
+      {%- endif -%}
+    </div>
+  </dialog>
+</boho-cart-drawer>
+
+{% comment %}
+  Rendered statically from layout/theme.boho.liquid. Edit its settings in the theme editor
+  while viewing any page that uses a boho template.
+{% endcomment %}
+{% schema %}
+{
+  "name": "Boho cart drawer",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" },
+    { "type": "header", "content": "Free shipping progress bar" },
+    { "type": "text", "id": "shipping_thresholds", "label": "Threshold per currency", "info": "Example: AUD:150, USD:100, GBP:80. The bar stays hidden for any currency not listed, and while this is empty. Set the matching free shipping rate in Settings > Shipping." },
+    { "type": "text", "id": "shipping_progress_text", "label": "Message before the threshold", "default": "You're [amount] away from free shipping" },
+    { "type": "text", "id": "shipping_done_text", "label": "Message after the threshold", "default": "Your order ships free" },
+    { "type": "text", "id": "shipping_label", "label": "Screen reader label", "default": "Progress towards free shipping" },
+    { "type": "header", "content": "Upsell" },
+    { "type": "product", "id": "upsell_product", "label": "Product to suggest", "info": "Hidden when empty, sold out or already in the cart." },
+    { "type": "text", "id": "upsell_heading", "label": "Heading", "default": "Goes beautifully with" },
+    { "type": "text", "id": "upsell_button", "label": "Button", "default": "Add it" },
+    { "type": "header", "content": "Cart" },
+    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": true },
+    { "type": "text", "id": "note_placeholder", "label": "Order note placeholder", "default": "A gift message, or anything we should know" },
+    { "type": "text", "id": "remove_label", "label": "Remove link", "default": "Remove" },
+    { "type": "text", "id": "trust_text", "label": "Line under checkout", "default": "Secure checkout, powered by Shopify" },
+    { "type": "header", "content": "Empty cart" },
+    { "type": "text", "id": "empty_heading", "label": "Heading", "default": "Your bag is waiting for a story" },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Nothing in here yet. Wander through the collection and see what calls to you." },
+    { "type": "text", "id": "empty_button", "label": "Button", "default": "Start exploring" },
+    { "type": "url", "id": "empty_link", "label": "Button link" }
+  ]
+}
+{% endschema %}

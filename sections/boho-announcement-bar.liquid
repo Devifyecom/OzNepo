@@ -1,0 +1,81 @@
+{%- comment -%} Rotating, dismissible announcement bar. A dismissal lasts until the messages change. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  {%- capture boho_key -%}{%- for block in section.blocks -%}{{ block.settings.text }}|{%- endfor -%}{%- endcapture -%}
+  {%- assign boho_key = boho_key | md5 -%}
+  <boho-announcement
+    class="boho-announcement color-{{ section.settings.color_scheme }} gradient"
+    role="region"
+    aria-label="{{ 'sections.announcements.announcement_bar' | t }}"
+    data-key="{{ boho_key }}"
+    data-interval="{{ section.settings.interval }}"
+  >
+    <div class="boho-announcement__inner">
+      {%- if section.blocks.size > 1 -%}
+        <button class="boho-icon-btn boho-announcement__nav" type="button" data-prev aria-label="{{ 'sections.announcements.previous_announcement' | t }}">
+          {%- render 'boho-icon', name: 'chevron-left' -%}
+        </button>
+      {%- endif -%}
+      <div class="boho-announcement__messages">
+        {%- for block in section.blocks -%}
+          <div class="boho-announcement__message" data-message {% unless forloop.first %}hidden{% endunless %} {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a class="boho-announcement__link" href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+            {%- else -%}
+              <span>{{ block.settings.text }}</span>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if section.blocks.size > 1 -%}
+        <button class="boho-icon-btn boho-announcement__nav" type="button" data-next aria-label="{{ 'sections.announcements.next_announcement' | t }}">
+          {%- render 'boho-icon', name: 'chevron-right' -%}
+        </button>
+      {%- endif -%}
+      {%- if section.settings.dismissible -%}
+        <button class="boho-icon-btn boho-announcement__close" type="button" data-dismiss aria-label="{{ 'accessibility.close' | t }}">
+          {%- render 'boho-icon', name: 'close' -%}
+        </button>
+      {%- endif -%}
+    </div>
+  </boho-announcement>
+  {%- if section.settings.dismissible and request.design_mode == false -%}
+    <script>
+      (function () {
+        var bar = document.currentScript.previousElementSibling;
+        try { if (localStorage.getItem('boho-announcement') === bar.dataset.key) bar.hidden = true; } catch (e) {}
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% comment %}
+  Settings: color scheme (theme's existing schemes), rotation speed, dismiss button.
+  Blocks: one per message, with an optional link.
+{% endcomment %}
+{% schema %}
+{
+  "name": "Boho announcement",
+  "tag": "section",
+  "class": "boho-announcement-section",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-2" },
+    { "type": "range", "id": "interval", "label": "Seconds per message", "min": 3, "max": 15, "step": 1, "unit": "s", "default": 6 },
+    { "type": "checkbox", "id": "dismissible", "label": "Visitors can dismiss the bar", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Pieces with a story, for free spirits", "info": "Only announce a discount code, shipping offer or handmade promise that is true today." },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Boho announcement", "blocks": [{ "type": "message" }] }
+  ]
+}
+{% endschema %}

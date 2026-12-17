@@ -1,0 +1,26 @@
+{%- comment -%}
+  Responsive image with srcset, lazy by default. Renders nothing if image is blank.
+
+  Usage: {% render 'boho-image', image: product.featured_image, sizes: '50vw', alt: product.title %}
+  - image:   image object (required)
+  - sizes:   sizes attribute, default 100vw
+  - alt:     fallback alt text, used only when the image has none. Pass decorative: true for alt=""
+  - eager:   true for above-the-fold images
+  - class:   optional class on the <img>
+{%- endcomment -%}
+{%- if image != blank -%}
+  {%- liquid
+    assign boho_sizes = sizes | default: '100vw'
+    assign boho_loading = 'lazy'
+    assign boho_priority = 'auto'
+    if eager
+      assign boho_loading = 'eager'
+      assign boho_priority = 'high'
+    endif
+    assign boho_alt = image.alt | default: alt
+    if decorative
+      assign boho_alt = ''
+    endif
+  -%}
+  {{- image | image_url: width: 1800 | image_tag: loading: boho_loading, fetchpriority: boho_priority, sizes: boho_sizes, widths: '200,360,540,750,900,1100,1400,1800', alt: boho_alt, class: class -}}
+{%- endif -%}

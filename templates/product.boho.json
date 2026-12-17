@@ -1,0 +1,218 @@
+{
+  "layout": "theme.boho",
+  "sections": {
+    "main": {
+      "type": "boho-main-product",
+      "blocks": {
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "subheadline": {
+          "type": "subheadline",
+          "settings": {}
+        },
+        "benefits": {
+          "type": "benefits",
+          "settings": {}
+        },
+        "variants": {
+          "type": "variants",
+          "settings": {}
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy",
+          "settings": {}
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {}
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {}
+        },
+        "payments": {
+          "type": "payments",
+          "settings": {}
+        },
+        "description": {
+          "type": "accordion",
+          "settings": {
+            "source": "description",
+            "heading": "Description",
+            "open": true
+          }
+        },
+        "materials": {
+          "type": "accordion",
+          "settings": {
+            "source": "materials",
+            "heading": "Materials & care"
+          }
+        },
+        "dimensions": {
+          "type": "accordion",
+          "settings": {
+            "source": "dimensions",
+            "heading": "Size & dimensions"
+          }
+        },
+        "shipping": {
+          "type": "accordion",
+          "settings": {
+            "source": "shipping",
+            "heading": "Shipping & returns"
+          }
+        },
+        "artisan": {
+          "type": "accordion",
+          "settings": {
+            "source": "artisan",
+            "heading": "The artisan story"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "rating",
+        "price",
+        "subheadline",
+        "benefits",
+        "variants",
+        "inventory",
+        "buy",
+        "delivery",
+        "trust",
+        "payments",
+        "description",
+        "materials",
+        "dimensions",
+        "shipping",
+        "artisan"
+      ],
+      "settings": {}
+    },
+    "why": {
+      "type": "boho-pdp-features",
+      "blocks": {
+        "r1": {
+          "type": "reason",
+          "settings": {
+            "icon": "leaf",
+            "title": "Texture you want to touch",
+            "text": "Natural-looking surfaces, considered color and details that reward a closer look."
+          }
+        },
+        "r2": {
+          "type": "reason",
+          "settings": {
+            "icon": "bag",
+            "title": "Easy to live in",
+            "text": "Pairs with denim and linen, city days and slow weekends, without trying too hard."
+          }
+        },
+        "r3": {
+          "type": "reason",
+          "settings": {
+            "icon": "hand",
+            "title": "Feels like a find",
+            "text": "The kind of piece people ask you about, and you get to say where it came from."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {}
+    },
+    "compare": {
+      "type": "boho-pdp-comparison",
+      "blocks": {
+        "c1": {
+          "type": "row",
+          "settings": {
+            "label": "Fiber",
+            "value_a": "From a plant",
+            "value_b": "Usually from petroleum"
+          }
+        },
+        "c2": {
+          "type": "row",
+          "settings": {
+            "label": "Feel",
+            "value_a": "Textured, softens with use",
+            "value_b": "Smooth, stays much the same"
+          }
+        },
+        "c3": {
+          "type": "row",
+          "settings": {
+            "label": "Look",
+            "value_a": "Earthy, with natural variation",
+            "value_b": "Uniform"
+          }
+        },
+        "c4": {
+          "type": "row",
+          "settings": {
+            "label": "In heavy rain",
+            "value_a": "Best kept dry",
+            "value_b": "Often water resistant"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {}
+    },
+    "reviews": {
+      "type": "boho-pdp-reviews",
+      "settings": {}
+    },
+    "faq": {
+      "type": "boho-pdp-faq",
+      "settings": {}
+    },
+    "complementary": {
+      "type": "boho-complete-the-look",
+      "settings": {}
+    },
+    "related": {
+      "type": "boho-related-products",
+      "settings": {}
+    },
+    "recent": {
+      "type": "boho-recently-viewed",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "why",
+    "compare",
+    "reviews",
+    "faq",
+    "complementary",
+    "related",
+    "recent"
+  ]
+}

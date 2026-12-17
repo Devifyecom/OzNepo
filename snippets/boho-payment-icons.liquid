@@ -1,0 +1,14 @@
+{%- comment -%}
+  Icons for the payment methods actually enabled in Shopify.
+  Usage: {% render 'boho-payment-icons' %}
+{%- endcomment -%}
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <div class="boho-payments">
+    <span class="boho-visually-hidden">{{ 'sections.footer.payment' | t }}</span>
+    <ul class="boho-payments__list" role="list">
+      {%- for type in shop.enabled_payment_types -%}
+        <li class="boho-payments__item">{{ type | payment_type_svg_tag: class: 'boho-payments__icon' }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

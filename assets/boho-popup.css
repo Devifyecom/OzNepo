@@ -1,0 +1,16 @@
+/* OzNepo boho: newsletter popup. */
+.boho-popup { box-sizing: border-box; width: min(42rem, calc(100% - 2.4rem)); max-height: calc(100% - 2.4rem); padding: 0; border: 0; border-radius: var(--popup-corner-radius); background-color: rgb(var(--color-background)); color: rgb(var(--color-foreground)); }
+.boho-popup::backdrop { background-color: rgba(var(--color-shadow), 0.5); }
+.boho-popup__close { position: absolute; z-index: 1; top: 0.6rem; inset-inline-end: 0.6rem; }
+.boho-popup__media { display: none; }
+.boho-popup__body { padding: 3.6rem 2.4rem 2.8rem; text-align: center; }
+.boho-popup__form { display: grid; gap: 1.2rem; width: 100%; margin: 0; }
+.boho-popup__form .boho-input, .boho-popup__form .boho-btn { width: 100%; }
+.boho-popup__dismiss { min-height: 4.4rem; justify-self: center; padding: 0 1rem; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+@media screen and (min-width: 750px) {
+  .boho-popup:has(.boho-popup__media) { width: min(72rem, calc(100% - 4rem)); }
+  .boho-popup[open]:has(.boho-popup__media) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+  .boho-popup__media { display: block; position: relative; min-height: 42rem; }
+  .boho-popup__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .boho-popup__body { align-self: center; padding: 4.4rem 3.6rem; }
+}

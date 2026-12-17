@@ -1,0 +1,52 @@
+{%- comment -%} Brand values with optional stats. Stats are empty by default. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <div class="boho-section boho-texture color-{{ section.settings.color_scheme }} gradient">
+    <div class="boho-container">
+      {%- render 'boho-section-head', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text -%}
+      <ul class="boho-values" role="list">
+        {%- for block in section.blocks -%}
+          <li class="boho-values__item" {{ block.shopify_attributes }}>
+            {%- render 'boho-icon', name: block.settings.icon, class: 'boho-icon--lg' -%}
+            {%- if block.settings.stat != blank -%}<p class="boho-values__stat">{{ block.settings.stat | escape }}</p>{%- endif -%}
+            <h3 class="boho-heading boho-heading--md">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.text != blank -%}<p class="boho-text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% comment %} Blocks: one per value. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho values",
+  "tag": "section",
+  "enabled_on": { "templates": ["index", "page"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-2" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What we care about" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Less, but with more soul" },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "leaf", "options": [
+          { "value": "hand", "label": "Hand" },
+          { "value": "leaf", "label": "Leaf" },
+          { "value": "bag", "label": "Bag" },
+          { "value": "return", "label": "Return" }
+        ] },
+        { "type": "text", "id": "stat", "label": "Stat", "info": "Hidden while empty. Only publish a number or certification you can document." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Natural fibers" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Boho values", "blocks": [{ "type": "value" }, { "type": "value" }, { "type": "value" }] }]
+}
+{% endschema %}

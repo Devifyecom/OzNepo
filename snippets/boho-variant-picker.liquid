@@ -1,0 +1,41 @@
+{%- comment -%}
+  Option picker: image swatches for Color/Colour, pill buttons for everything else.
+  Sold-out combinations stay selectable and are marked; boho-product.js keeps the marks current.
+  Usage: {% render 'boho-variant-picker', product: product, section_id: section.id, block: block %}
+{%- endcomment -%}
+{%- unless product.has_only_default_variant or product.variants.size == 1 -%}
+  <div class="boho-variants" {{ block.shopify_attributes }}>
+    {%- for option in product.options_with_values -%}
+      {%- assign kind = option.name | downcase -%}
+      {%- assign option_index = forloop.index0 -%}
+      <fieldset class="boho-variants__group">
+        <legend class="boho-variants__legend">
+          {{ option.name | escape }}: <span data-option-label="{{ option_index }}">{{ option.selected_value | escape }}</span>
+        </legend>
+        <div class="boho-variants__values">
+          {%- for value in option.values -%}
+            {%- liquid
+              assign image = blank
+              if kind == 'color' or kind == 'colour'
+                assign image = value.swatch.image
+                if image == blank
+                  assign image = value.variant.image
+                endif
+              endif
+            -%}
+            <label class="boho-variants__value{% if image != blank %} boho-variants__value--swatch{% endif %}" title="{{ value.name | escape }}">
+              <input class="boho-visually-hidden" type="radio" name="boho-option-{{ section_id }}-{{ option_index }}" value="{{ value.name | escape }}" data-option-index="{{ option_index }}" {% if value.selected %}checked{% endif %}>
+              {%- if image != blank -%}
+                {{- image | image_url: width: 120, height: 120, crop: 'center' | image_tag: loading: 'lazy', widths: '60,120', sizes: '48px', alt: '', class: 'boho-variants__image' -}}
+                <span class="boho-visually-hidden">{{ value.name | escape }}</span>
+              {%- else -%}
+                <span>{{ value.name | escape }}</span>
+              {%- endif -%}
+              <span class="boho-visually-hidden" data-sold-out-text hidden> {{ 'products.product.sold_out' | t }}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+  </div>
+{%- endunless -%}

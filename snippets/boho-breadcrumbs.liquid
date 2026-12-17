@@ -1,0 +1,42 @@
+{%- comment -%}
+  Breadcrumb trail with BreadcrumbList JSON-LD. Render once per page.
+  Usage: {% render 'boho-breadcrumbs' %}
+         {% render 'boho-breadcrumbs', parent: some_collection %}
+{%- endcomment -%}
+{%- liquid
+  assign home_label = 'gempages.Breadcrumb.home' | t
+  assign here_title = page_title
+  assign here_url = canonical_url
+  if request.page_type == 'collection'
+    assign here_title = collection.title
+  elsif request.page_type == 'product'
+    assign here_title = product.title
+  elsif request.page_type == 'page'
+    assign here_title = page.title
+  endif
+  assign position = 2
+-%}
+<nav class="boho-crumbs" aria-label="{{ 'boho.breadcrumbs.label' | t }}">
+  <ol class="boho-crumbs__list" role="list">
+    <li><a class="boho-crumbs__link" href="{{ routes.root_url }}">{{ home_label }}</a></li>
+    {%- if parent != blank and parent.url != blank -%}
+      <li><a class="boho-crumbs__link" href="{{ parent.url }}">{{ parent.title | escape }}</a></li>
+    {%- endif -%}
+    <li><span class="boho-crumbs__current" aria-current="page">{{ here_title | escape }}</span></li>
+  </ol>
+</nav>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": {{ home_label | json }}, "item": {{ request.origin | json }} },
+      {%- if parent != blank and parent.url != blank -%}
+        {%- assign parent_url = request.origin | append: parent.url -%}
+        { "@type": "ListItem", "position": 2, "name": {{ parent.title | json }}, "item": {{ parent_url | json }} },
+        {%- assign position = 3 -%}
+      {%- endif -%}
+      { "@type": "ListItem", "position": {{ position }}, "name": {{ here_title | json }}, "item": {{ here_url | json }} }
+    ]
+  }
+</script>

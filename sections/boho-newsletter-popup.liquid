@@ -1,0 +1,66 @@
+{%- comment -%}
+  Newsletter popup. Opens once after a delay, stays away for the chosen number of days after it is closed,
+  and never opens over the cart or another open window.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if s.enabled -%}
+  {{ 'boho-popup.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'boho-popup.js' | asset_url }}" defer></script>
+  <boho-newsletter-popup data-delay="{{ s.delay }}" data-days="{{ s.days }}" data-section="{{ section.id }}">
+    <dialog class="boho-popup color-{{ s.color_scheme }} gradient" aria-labelledby="BohoPopupHeading">
+      <button class="boho-icon-btn boho-popup__close" type="button" data-popup-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'boho-icon', name: 'close' -%}
+      </button>
+      {%- if s.image != blank -%}
+        <div class="boho-popup__media">{%- render 'boho-image', image: s.image, sizes: '(min-width: 750px) 30rem, 1px', alt: '' -%}</div>
+      {%- endif -%}
+      <div class="boho-popup__body boho-stack boho-stack--center">
+        {%- render 'boho-icon', name: 'leaf', class: 'boho-icon--lg' -%}
+        <h2 class="boho-heading boho-heading--lg" id="BohoPopupHeading">{{ s.heading | escape }}</h2>
+        {%- form 'customer', id: 'BohoPopupForm', class: 'boho-popup__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="boho-text" role="status" data-popup-success>{{ s.success_text | escape }}</p>
+          {%- else -%}
+            {%- if s.text != blank -%}<p class="boho-text">{{ s.text | escape }}</p>{%- endif -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label class="boho-visually-hidden" for="BohoPopupEmail">{{ 'newsletter.label' | t }}</label>
+            <input
+              class="boho-input" id="BohoPopupEmail" type="email" name="contact[email]"
+              value="{{ form.email }}" placeholder="{{ 'newsletter.label' | t }}"
+              autocomplete="email" autocapitalize="off" autocorrect="off" required
+              {% if form.errors %}aria-invalid="true" aria-describedby="BohoPopupError"{% endif %}
+            >
+            {%- if form.errors -%}
+              <p class="boho-message" id="BohoPopupError" role="alert" data-popup-error>{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {%- endif -%}
+            <button class="boho-btn" type="submit" name="commit">{{ s.button_label | escape }}</button>
+            {%- if s.dismiss_label != blank -%}
+              <button class="boho-link boho-popup__dismiss" type="button" data-popup-close>{{ s.dismiss_label | escape }}</button>
+            {%- endif -%}
+            {%- if s.note != blank -%}<p class="boho-text boho-text--small">{{ s.note | escape }}</p>{%- endif -%}
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </dialog>
+  </boho-newsletter-popup>
+{%- endif -%}
+
+{% comment %} Settings: timing, copy, optional photo. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho signup popup",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show the popup", "default": true },
+    { "type": "range", "id": "delay", "label": "Open after", "min": 3, "max": 60, "step": 1, "unit": "s", "default": 15 },
+    { "type": "range", "id": "days", "label": "After closing, stay away for", "min": 1, "max": 90, "step": 1, "unit": "d", "default": 14 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Optional, desktop only. Recommended 800 x 1000 (4:5)." },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Only promise a discount once new subscribers actually receive the code.", "default": "Letters from the long way home" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "New pieces before anyone else, stories from the road and the occasional treat." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Count me in" },
+    { "type": "text", "id": "dismiss_label", "label": "Dismiss link", "default": "Maybe later" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "You're in. It's lovely to have you with us." },
+    { "type": "text", "id": "note", "label": "Small print", "default": "No spam. Unsubscribe whenever you like." }
+  ]
+}
+{% endschema %}

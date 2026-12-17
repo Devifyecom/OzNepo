@@ -1,0 +1,99 @@
+{%- comment -%}
+  FAQ accordion with FAQPage JSON-LD. Questions come from the product metafield boho.faq
+  (one "Question | Answer" per list item), followed by this section's blocks.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign valid = 0
+  assign items = product.metafields.boho.faq.value
+  for item in items
+    assign parts = item | split: '|'
+    if parts.size > 1
+      assign valid = valid | plus: 1
+    endif
+  endfor
+  for block in section.blocks
+    if block.settings.question != blank and block.settings.answer != blank
+      assign valid = valid | plus: 1
+    endif
+  endfor
+-%}
+{%- if valid > 0 -%}
+  <div class="boho-section color-{{ s.color_scheme }} gradient">
+    <div class="boho-container boho-container--narrow">
+      {%- render 'boho-section-head', eyebrow: s.eyebrow, heading: s.heading -%}
+      {%- for item in items -%}
+        {%- assign parts = item | split: '|' -%}
+        {%- if parts.size > 1 -%}
+          <details class="boho-accordion">
+            <summary class="boho-accordion__summary">
+              {{ parts[0] | strip | escape }}
+              {%- render 'boho-icon', name: 'chevron-down', class: 'boho-nav__chevron' -%}
+            </summary>
+            <div class="boho-accordion__body boho-text"><p>{{ parts[1] | strip | escape }}</p></div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.question != blank and block.settings.answer != blank -%}
+          <details class="boho-accordion" {{ block.shopify_attributes }}>
+            <summary class="boho-accordion__summary">
+              {{ block.settings.question | escape }}
+              {%- render 'boho-icon', name: 'chevron-down', class: 'boho-nav__chevron' -%}
+            </summary>
+            <div class="boho-accordion__body boho-text"><p>{{ block.settings.answer | escape }}</p></div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- assign printed = 0 -%}
+        {%- for item in items -%}
+          {%- assign parts = item | split: '|' -%}
+          {%- if parts.size > 1 -%}
+            {%- if printed > 0 -%},{%- endif -%}
+            {%- assign q = parts[0] | strip -%}
+            {%- assign a = parts[1] | strip -%}
+            { "@type": "Question", "name": {{ q | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ a | json }} } }
+            {%- assign printed = printed | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.question != blank and block.settings.answer != blank -%}
+            {%- if printed > 0 -%},{%- endif -%}
+            { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | json }} } }
+            {%- assign printed = printed | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- elsif request.design_mode -%}
+  <div class="boho-section boho-section--compact"><div class="boho-container"><p class="boho-message">{{ s.editor_hint }}</p></div></div>
+{%- endif -%}
+
+{% comment %} Blocks: questions shown on every product using this template. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho FAQ",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "max_blocks": 12,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Good to know" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions, answered" },
+    { "type": "text", "id": "editor_hint", "label": "Empty-state note (editor only)", "default": "Add questions here, or to a product's boho.faq metafield. Hidden on your store while empty." }
+  ],
+  "blocks": [{ "type": "question", "name": "Question", "settings": [
+    { "type": "text", "id": "question", "label": "Question" },
+    { "type": "textarea", "id": "answer", "label": "Answer" }
+  ] }],
+  "presets": [{ "name": "Boho FAQ" }]
+}
+{% endschema %}

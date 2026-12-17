@@ -1,0 +1,52 @@
+{%- comment -%} Collection title, description and optional arch image, with breadcrumbs. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign image = s.image
+  if image == blank and s.use_collection_image
+    assign image = collection.image
+  endif
+  assign description = collection.description | default: s.fallback_text
+-%}
+<div class="boho-section boho-section--compact boho-texture color-{{ s.color_scheme }} gradient">
+  <div class="boho-container">
+    {%- if s.show_breadcrumbs -%}
+      {%- render 'boho-breadcrumbs' -%}
+    {%- endif -%}
+    <div class="boho-banner{% if image != blank %} boho-banner--image{% endif %}">
+      <div class="boho-stack{% if image == blank %} boho-stack--center{% endif %}">
+        {%- if s.eyebrow != blank -%}<p class="boho-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h1 class="boho-heading boho-heading--xl">{{ collection.title | escape }}</h1>
+        {%- if description != blank -%}
+          <div class="boho-text boho-measure boho-rte">{{ description }}</div>
+        {%- endif -%}
+      </div>
+      {%- if image != blank -%}
+        <div class="boho-banner__media">
+          <div class="boho-arch-frame">
+            <div class="boho-media boho-media--arch">
+              {%- render 'boho-image', image: image, sizes: '(min-width: 750px) 32vw, 70vw', eager: true, decorative: true -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% comment %} Title and description come from the collection in Shopify Admin. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho collection banner",
+  "tag": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "checkbox", "id": "use_collection_image", "label": "Show the collection's image", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Image override", "info": "Recommended 1200 x 1500 (4:5)." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The collection" },
+    { "type": "richtext", "id": "fallback_text", "label": "Description when the collection has none", "default": "<p>Pieces with texture, color and a bit of a story. Take your time, and see what feels like you.</p>" }
+  ],
+  "presets": [{ "name": "Boho collection banner" }]
+}
+{% endschema %}

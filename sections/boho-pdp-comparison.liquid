@@ -1,0 +1,66 @@
+{%- comment -%} Two-column comparison. Can be limited to products whose title contains a phrase. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign show = true
+  if s.title_contains != blank
+    assign haystack = product.title | downcase
+    assign needle = s.title_contains | downcase
+    unless haystack contains needle
+      assign show = false
+    endunless
+  endif
+  if section.blocks.size == 0
+    assign show = false
+  endif
+-%}
+{%- if show -%}
+  <div class="boho-section color-{{ s.color_scheme }} gradient">
+    <div class="boho-container boho-container--narrow">
+      {%- render 'boho-section-head', eyebrow: s.eyebrow, heading: s.heading, text: s.text -%}
+      <table class="boho-compare">
+        <caption class="boho-visually-hidden">{{ s.heading | escape }}</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="boho-compare__ours">{{ s.column_a | escape }}</th>
+            <th scope="col">{{ s.column_b | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.label | escape }}</th>
+              <td class="boho-compare__ours">{{ block.settings.value_a | escape }}</td>
+              <td>{{ block.settings.value_b | escape }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{%- endif -%}
+
+{% comment %} Blocks: one per table row. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho comparison",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" },
+    { "type": "text", "id": "title_contains", "label": "Only show on products whose title contains", "info": "Leave empty to show on every product using this template.", "default": "Bag Pack" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Why hemp" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Hemp or synthetic?" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "column_a", "label": "First column", "default": "Hemp" },
+    { "type": "text", "id": "column_b", "label": "Second column", "default": "Synthetic" }
+  ],
+  "blocks": [{ "type": "row", "name": "Row", "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Fiber" },
+    { "type": "text", "id": "value_a", "label": "First column", "default": "From a plant" },
+    { "type": "text", "id": "value_b", "label": "Second column", "default": "Usually from petroleum" }
+  ] }],
+  "presets": [{ "name": "Boho comparison", "blocks": [{ "type": "row" }] }]
+}
+{% endschema %}

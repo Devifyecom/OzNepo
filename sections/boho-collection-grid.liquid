@@ -1,0 +1,276 @@
+{%- comment -%}
+  Product grid with filters, sorting, column toggle, promo tiles, quick view and load more.
+  Works without JavaScript (GET form + normal pagination links); boho-collection.js upgrades it
+  to in-place updates through the Section Rendering API.
+{%- endcomment -%}
+<script src="{{ 'boho-collection.js' | asset_url }}" defer></script>
+{%- assign s = section.settings -%}
+<boho-collection
+  class="boho-collection boho-section boho-section--compact color-{{ s.color_scheme }} gradient"
+  data-section-id="{{ section.id }}"
+  data-cols="{{ s.columns }}"
+  data-infinite="{{ s.infinite_scroll }}"
+  data-error="{{ s.error_text | escape }}"
+>
+  <div class="boho-container">
+    <p class="boho-visually-hidden" role="status" data-announce></p>
+    <p class="boho-message boho-collection__error" role="alert" data-error-box hidden></p>
+    {%- paginate collection.products by s.per_page -%}
+      {%- liquid
+        assign active_count = 0
+        for filter in collection.filters
+          if filter.type == 'price_range'
+            if filter.min_value.value != nil or filter.max_value.value != nil
+              assign active_count = active_count | plus: 1
+            endif
+          else
+            assign active_count = active_count | plus: filter.active_values.size
+          endif
+        endfor
+        assign sort_by = collection.sort_by | default: collection.default_sort_by
+        assign form_id = 'BohoFilters-' | append: section.id
+      -%}
+      <div data-results data-count="{{ collection.products_count }}" data-count-text="{{ 'products.facets.product_count_simple' | t: count: collection.products_count }}">
+        <h2 class="boho-visually-hidden">{{ s.products_heading | escape }}</h2>
+
+        <div class="boho-toolbar">
+          {%- if collection.filters.size > 0 -%}
+            <button class="boho-btn boho-btn--secondary boho-toolbar__filter" type="button" data-filters-open aria-haspopup="dialog">
+              {{ 'products.facets.filter_button' | t }}{% if active_count > 0 %} ({{ active_count }}){% endif %}
+            </button>
+          {%- endif -%}
+          <p class="boho-toolbar__count">{{ 'products.facets.product_count_simple' | t: count: collection.products_count }}</p>
+          <div class="boho-toolbar__cols" role="group" aria-label="{{ s.columns_label | escape }}">
+            {%- for n in (2..4) -%}
+              <button class="boho-icon-btn boho-toolbar__col" type="button" data-set-cols="{{ n }}" aria-label="{{ s.columns_label | escape }}: {{ n }}">
+                <svg class="boho-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  {%- assign step = 18 | divided_by: n -%}
+                  {%- for i in (1..n) -%}
+                    {%- assign x = i | times: step | minus: step | plus: 4 -%}
+                    <rect x="{{ x }}" y="5" width="{{ step | minus: 2 }}" height="14" rx="1.5"/>
+                  {%- endfor -%}
+                </svg>
+              </button>
+            {%- endfor -%}
+          </div>
+          <label class="boho-toolbar__sort">
+            <span class="boho-visually-hidden">{{ 'products.facets.sort_by_label' | t }}</span>
+            <select class="boho-input boho-toolbar__select" name="sort_by" form="{{ form_id }}" data-sort>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+          <noscript><button class="boho-btn boho-btn--secondary" type="submit" form="{{ form_id }}">{{ 'products.facets.apply' | t }}</button></noscript>
+        </div>
+
+        {%- if active_count > 0 -%}
+          <ul class="boho-chips" role="list">
+            {%- for filter in collection.filters -%}
+              {%- if filter.type == 'price_range' -%}
+                {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                  <li>
+                    <a class="boho-chips__chip" href="{{ filter.url_to_remove }}" data-nav>
+                      {%- assign low = filter.min_value.value | default: 0 -%}
+                      {%- assign high = filter.max_value.value | default: filter.range_max -%}
+                      <span>{{ low | money }} - {{ high | money }}</span>
+                      {%- render 'boho-icon', name: 'close' -%}
+                      <span class="boho-visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- else -%}
+                {%- for value in filter.active_values -%}
+                  <li>
+                    <a class="boho-chips__chip" href="{{ value.url_to_remove }}" data-nav>
+                      <span>{{ filter.label | escape }}: {{ value.label | escape }}</span>
+                      {%- render 'boho-icon', name: 'close' -%}
+                      <span class="boho-visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <li><a class="boho-link" href="{{ collection.url }}?sort_by={{ sort_by | url_encode }}" data-nav>{{ 'products.facets.clear_all' | t }}</a></li>
+          </ul>
+        {%- endif -%}
+
+        <dialog class="boho-filters color-{{ s.color_scheme }} gradient" data-filters aria-labelledby="BohoFiltersTitle-{{ section.id }}">
+          <div class="boho-filters__head">
+            <h3 class="boho-heading boho-heading--md" id="BohoFiltersTitle-{{ section.id }}">{{ 'products.facets.filter_button' | t }}</h3>
+            <button class="boho-icon-btn" type="button" data-dialog-close aria-label="{{ 'accessibility.close' | t }}">
+              {%- render 'boho-icon', name: 'close' -%}
+            </button>
+          </div>
+          <form class="boho-filters__form" id="{{ form_id }}" action="{{ collection.url }}" method="get" data-filter-form>
+            {%- if template.suffix != blank -%}
+              <input type="hidden" name="view" value="{{ template.suffix }}">
+            {%- endif -%}
+            <div class="boho-filters__groups">
+              {%- for filter in collection.filters -%}
+                <details class="boho-filters__group" {% if forloop.first or filter.active_values.size > 0 %}open{% endif %}>
+                  <summary class="boho-filters__summary">
+                    {{ filter.label | escape }}
+                    {%- render 'boho-icon', name: 'chevron-down', class: 'boho-nav__chevron' -%}
+                  </summary>
+                  {%- if filter.type == 'price_range' -%}
+                    <div class="boho-filters__price">
+                      <label>
+                        <span class="boho-label">{{ 'products.facets.from' | t }} ({{ cart.currency.symbol }})</span>
+                        <input class="boho-input" type="number" inputmode="decimal" min="0" step="any" name="{{ filter.min_value.param_name }}" {% if filter.min_value.value != nil %}value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %} placeholder="0">
+                      </label>
+                      <label>
+                        <span class="boho-label">{{ 'products.facets.to' | t }} ({{ cart.currency.symbol }})</span>
+                        <input class="boho-input" type="number" inputmode="decimal" min="0" step="any" name="{{ filter.max_value.param_name }}" {% if filter.max_value.value != nil %}value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %} placeholder="{{ filter.range_max | divided_by: 100.0 | ceil }}">
+                      </label>
+                    </div>
+                  {%- else -%}
+                    <ul class="boho-filters__values" role="list">
+                      {%- for value in filter.values -%}
+                        <li>
+                          <label class="boho-filters__value">
+                            <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                            {%- if value.swatch.image -%}
+                              {{- value.swatch.image | image_url: width: 48 | image_tag: loading: 'lazy', widths: '24,48', sizes: '24px', alt: '', class: 'boho-filters__swatch' -}}
+                            {%- endif -%}
+                            <span>{{ value.label | escape }}</span>
+                            <span class="boho-filters__count">({{ value.count }})</span>
+                          </label>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </details>
+              {%- endfor -%}
+            </div>
+            <div class="boho-filters__foot">
+              <a class="boho-btn boho-btn--secondary" href="{{ collection.url }}" data-nav>{{ 'products.facets.clear' | t }}</a>
+              <button class="boho-btn" type="submit">{{ s.apply_label | escape }}</button>
+            </div>
+          </form>
+        </dialog>
+
+        {%- if collection.products.size == 0 -%}
+          <div class="boho-collection__empty boho-stack boho-stack--center">
+            {%- render 'boho-icon', name: 'leaf', class: 'boho-icon--lg' -%}
+            <p class="boho-heading boho-heading--md">{{ s.empty_heading | escape }}</p>
+            <p class="boho-text">{{ s.empty_text | escape }}</p>
+            {%- if active_count > 0 -%}
+              <a class="boho-btn" href="{{ collection.url }}" data-nav>{{ 'products.facets.clear_all' | t }}</a>
+            {%- else -%}
+              <a class="boho-btn" href="{{ routes.all_products_collection_url }}">{{ s.empty_button | escape }}</a>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          {%- if paginate.previous -%}
+            <div class="boho-section-more boho-section-more--previous">
+              <a class="boho-link" href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a>
+            </div>
+          {%- endif -%}
+          <ul class="boho-collection__grid" role="list" data-grid>
+            {%- for product in collection.products -%}
+              <li>
+                {%- liquid
+                  assign eager = false
+                  if forloop.index <= 4 and paginate.current_page == 1
+                    assign eager = true
+                  endif
+                -%}
+                {%- render 'boho-product-card', product: product, eager: eager, quick_view: s.quick_view, quick_view_label: s.quick_view_label, sizes: '(min-width: 990px) 33vw, 50vw' -%}
+              </li>
+              {%- assign absolute = paginate.current_offset | plus: forloop.index -%}
+              {%- assign is_last = false -%}
+              {%- if forloop.last and paginate.current_page == paginate.pages -%}{%- assign is_last = true -%}{%- endif -%}
+              {%- for block in section.blocks -%}
+                {%- assign show_tile = false -%}
+                {%- if block.settings.position == absolute -%}{%- assign show_tile = true -%}{%- endif -%}
+                {%- if is_last and block.settings.position > absolute -%}{%- assign show_tile = true -%}{%- endif -%}
+                {%- if show_tile and block.settings.heading != blank -%}
+                  <li class="boho-promo" {{ block.shopify_attributes }}>
+                    <div class="boho-promo__tile color-{{ block.settings.color_scheme }} gradient">
+                      {%- if block.settings.image != blank -%}
+                        <span class="boho-media boho-media--arch boho-media--square boho-promo__media">
+                          {%- render 'boho-image', image: block.settings.image, sizes: '(min-width: 990px) 25vw, 45vw', decorative: true -%}
+                        </span>
+                      {%- endif -%}
+                      <p class="boho-heading boho-heading--md">{{ block.settings.heading | escape }}</p>
+                      {%- if block.settings.text != blank -%}
+                        <p class="boho-text boho-text--small">{{ block.settings.text | escape }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.button_label != blank and block.settings.button_link != blank -%}
+                        <a class="boho-btn boho-promo__btn" href="{{ block.settings.button_link }}">{{ block.settings.button_label | escape }}</a>
+                      {%- endif -%}
+                    </div>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.next -%}
+            <div class="boho-section-more" data-more>
+              <a class="boho-btn boho-btn--secondary" href="{{ paginate.next.url }}" data-load-more>{{ s.load_more_label | escape }}</a>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    {%- endpaginate -%}
+  </div>
+
+  <dialog class="boho-quick color-{{ s.color_scheme }} gradient" data-quick aria-label="{{ s.quick_view_label | escape }}">
+    <button class="boho-icon-btn boho-quick__close" type="button" data-dialog-close aria-label="{{ 'accessibility.close' | t }}">
+      {%- render 'boho-icon', name: 'close' -%}
+    </button>
+    <div data-quick-content></div>
+  </dialog>
+</boho-collection>
+
+{% comment %}
+  Which filters appear is controlled in the Shopify Search & Discovery app.
+  Blocks: promo tiles inserted into the grid after the chosen product number.
+{% endcomment %}
+{% schema %}
+{
+  "name": "Boho collection grid",
+  "tag": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" },
+    { "type": "range", "id": "per_page", "label": "Products per load", "min": 4, "max": 48, "step": 4, "default": 12 },
+    { "type": "select", "id": "columns", "label": "Default desktop columns", "default": "3", "options": [
+      { "value": "2", "label": "2" },
+      { "value": "3", "label": "3" },
+      { "value": "4", "label": "4" }
+    ] },
+    { "type": "checkbox", "id": "infinite_scroll", "label": "Load more automatically while scrolling", "default": false },
+    { "type": "checkbox", "id": "quick_view", "label": "Show quick view", "default": true },
+    { "type": "header", "content": "Labels" },
+    { "type": "text", "id": "products_heading", "label": "Screen reader heading", "default": "Products" },
+    { "type": "text", "id": "columns_label", "label": "Column toggle label", "default": "Products per row" },
+    { "type": "text", "id": "apply_label", "label": "Apply filters button", "default": "Show results" },
+    { "type": "text", "id": "load_more_label", "label": "Load more button", "default": "Show me more" },
+    { "type": "text", "id": "quick_view_label", "label": "Quick view button", "default": "Quick view" },
+    { "type": "text", "id": "error_text", "label": "Loading error", "default": "That didn't load. Check your connection and try again." },
+    { "type": "header", "content": "Empty state" },
+    { "type": "text", "id": "empty_heading", "label": "Heading", "default": "Nothing here just yet" },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Try fewer filters, or wander through everything we have." },
+    { "type": "text", "id": "empty_button", "label": "Button", "default": "See everything" }
+  ],
+  "blocks": [
+    {
+      "type": "promo",
+      "name": "Promo tile",
+      "settings": [
+        { "type": "range", "id": "position", "label": "Show after product number", "min": 1, "max": 48, "step": 1, "default": 4 },
+        { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-2" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Find your everyday bag" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Hemp backpacks for market mornings and long weekends." },
+        { "type": "text", "id": "button_label", "label": "Button", "default": "Find your bag" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Boho collection grid" }]
+}
+{% endschema %}

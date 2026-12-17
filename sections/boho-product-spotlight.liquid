@@ -1,0 +1,111 @@
+{%- comment -%} Signature product with benefits and direct add to cart (opens the boho cart drawer). {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign product = s.product
+  assign variant = product.selected_or_first_available_variant
+-%}
+{%- if product != blank or request.design_mode -%}
+  <div class="boho-section color-{{ s.color_scheme }} gradient">
+    <div class="boho-container">
+      {%- if product != blank -%}
+        <div class="boho-split boho-spotlight">
+          <div class="boho-spotlight__gallery">
+            <a class="boho-media boho-media--arch" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+              {%- render 'boho-image', image: product.featured_media.preview_image, sizes: '(min-width: 990px) 45vw, 90vw', decorative: true -%}
+            </a>
+            {%- if product.images.size > 1 -%}
+              <div class="boho-spotlight__more">
+                {%- for image in product.images offset: 1 limit: 3 -%}
+                  <span class="boho-media boho-media--square">
+                    {%- render 'boho-image', image: image, sizes: '(min-width: 990px) 15vw, 30vw', alt: product.title -%}
+                  </span>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+          <div class="boho-stack">
+            {%- if s.eyebrow != blank -%}<p class="boho-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+            <h2 class="boho-heading boho-heading--xl">{{ s.heading | default: product.title | escape }}</h2>
+            {%- render 'boho-rating', product: product -%}
+            {%- render 'boho-price', product: product, show_savings: true, savings_label: s.savings_label -%}
+            {%- if s.text != blank -%}<p class="boho-text boho-text--lead boho-measure">{{ s.text | escape }}</p>{%- endif -%}
+            {%- if section.blocks.size > 0 -%}
+              <ul class="boho-benefits" role="list">
+                {%- for block in section.blocks -%}
+                  <li class="boho-benefits__item" {{ block.shopify_attributes }}>
+                    {%- render 'boho-icon', name: block.settings.icon -%}
+                    <span>{{ block.settings.text | escape }}</span>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if product.requires_selling_plan -%}
+              <a class="boho-btn boho-btn--full" href="{{ product.url }}">{{ 'products.product.choose_options' | t }}</a>
+            {%- else -%}
+              <form class="boho-spotlight__form" action="{{ routes.cart_add_url }}" method="post" data-boho-add-form>
+                {%- if product.has_only_default_variant -%}
+                  <input type="hidden" name="id" value="{{ variant.id }}">
+                {%- else -%}
+                  <label class="boho-label" for="BohoSpotlight-{{ section.id }}">{{ product.options | join: ' / ' | escape }}</label>
+                  <select class="boho-input boho-spotlight__select" id="BohoSpotlight-{{ section.id }}" name="id">
+                    {%- for v in product.variants -%}
+                      <option value="{{ v.id }}" {% if v.id == variant.id %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }} - {{ v.price | money }}{% unless v.available %} - {{ 'products.product.sold_out' | t }}{% endunless %}</option>
+                    {%- endfor -%}
+                  </select>
+                {%- endif -%}
+                <input type="hidden" name="quantity" value="1">
+                <button class="boho-btn boho-btn--full" type="submit" name="add" {% unless product.available %}disabled{% endunless %}>
+                  {%- if product.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+                </button>
+                <p class="boho-card__error" role="alert" data-boho-form-error hidden></p>
+              </form>
+            {%- endif -%}
+            {%- if s.link_label != blank -%}
+              <a class="boho-link" href="{{ product.url }}">{{ s.link_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- else -%}
+        <p class="boho-message">{{ s.editor_hint }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% comment %} Settings: product and copy. Blocks: benefit bullets with icons. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho product spotlight",
+  "tag": "section",
+  "enabled_on": { "templates": ["index"] },
+  "max_blocks": 5,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The one that started it" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the product title.", "default": "The OzNepo hemp backpack" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Throw in a book, a scarf, a day's worth of plans. This is the bag for market mornings and last-minute trains, and it only gets more yours with time." },
+    { "type": "text", "id": "savings_label", "label": "Savings label", "default": "You save" },
+    { "type": "text", "id": "link_label", "label": "Link to product page", "default": "See every detail" },
+    { "type": "text", "id": "editor_hint", "label": "Empty-state note (editor only)", "default": "Choose a product to feature here." }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "leaf", "options": [
+          { "value": "hand", "label": "Hand" },
+          { "value": "leaf", "label": "Leaf" },
+          { "value": "bag", "label": "Bag" },
+          { "value": "truck", "label": "Truck" },
+          { "value": "return", "label": "Return" },
+          { "value": "lock", "label": "Lock" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Earthy hemp texture that softens with use" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Boho product spotlight", "blocks": [{ "type": "benefit" }] }]
+}
+{% endschema %}

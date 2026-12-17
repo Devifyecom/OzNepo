@@ -1,0 +1,46 @@
+{%- comment -%} Newsletter signup on an arched card. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="boho-section color-{{ s.color_scheme }} gradient">
+  <div class="boho-container boho-container--narrow">
+    <div class="boho-news boho-stack boho-stack--center boho-texture">
+      {%- render 'boho-icon', name: 'leaf', class: 'boho-icon--lg' -%}
+      {%- if s.heading != blank -%}<h2 class="boho-heading boho-heading--lg">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<p class="boho-text boho-measure">{{ s.text | escape }}</p>{%- endif -%}
+      {%- form 'customer', id: 'BohoNewsletter', class: 'boho-news__form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="boho-visually-hidden" for="BohoNewsletterEmail">{{ 'newsletter.label' | t }}</label>
+        <input
+          class="boho-input" id="BohoNewsletterEmail" type="email" name="contact[email]"
+          value="{{ form.email }}" placeholder="{{ 'newsletter.label' | t }}"
+          autocomplete="email" autocapitalize="off" autocorrect="off" required
+          {% if form.errors %}aria-invalid="true" aria-describedby="BohoNewsletterError"{% endif %}
+        >
+        <button class="boho-btn" type="submit" name="commit">{{ s.button_label | escape }}</button>
+        {%- if form.errors -%}
+          <p class="boho-message" id="BohoNewsletterError" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- elsif form.posted_successfully? -%}
+          <p class="boho-message" role="status">{%- assign boho_success = 'boho.newsletter.success' | t -%}{{ s.success_text | default: boho_success | escape }}</p>
+        {%- endif -%}
+      {%- endform -%}
+      {%- if s.note != blank -%}<p class="boho-text boho-text--small">{{ s.note | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% comment %} Settings: copy. Change the heading to a discount offer only once the code is sent to subscribers. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho newsletter",
+  "tag": "section",
+  "enabled_on": { "templates": ["index", "page"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "For a lead magnet such as \"Get 10% off your first order\", first make sure new subscribers actually receive the code.", "default": "Come wander with us" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "First look at new pieces, the stories behind them and the occasional treat for your inbox." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Count me in" },
+    { "type": "text", "id": "success_text", "label": "Success message", "default": "You're in. Watch your inbox for a little something from us." },
+    { "type": "text", "id": "note", "label": "Small print", "default": "No spam. Unsubscribe whenever you like." }
+  ],
+  "presets": [{ "name": "Boho newsletter" }]
+}
+{% endschema %}

@@ -1,0 +1,32 @@
+{
+  "type": "footer",
+  "name": "Boho footer",
+  "sections": {
+    "footer": {
+      "type": "boho-footer",
+      "blocks": {
+        "menu-1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Explore",
+            "menu": "footer"
+          }
+        }
+      },
+      "block_order": [
+        "menu-1"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d"
+      }
+    },
+    "popup": {
+      "type": "boho-newsletter-popup",
+      "settings": {}
+    }
+  },
+  "order": [
+    "footer",
+    "popup"
+  ]
+}

@@ -1,0 +1,37 @@
+{%- comment -%}
+  Related products. Loaded after the page renders, from Shopify product recommendations (intent: related).
+  Stays hidden when Shopify returns no products.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<boho-recommendations
+  class="boho-recs"
+  data-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&section_id={{ section.id }}&limit={{ s.limit }}&intent=related"
+>
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="boho-section color-{{ s.color_scheme }} gradient" data-recs-content>
+      <div class="boho-container">
+        {%- render 'boho-section-head', eyebrow: s.eyebrow, heading: s.heading -%}
+        <ul class="boho-grid boho-pdp-grid" role="list">
+          {%- for item in recommendations.products -%}
+            <li>{%- render 'boho-product-card', product: item -%}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
+</boho-recommendations>
+
+{% schema %}
+{
+  "name": "Boho related products",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Keep wandering" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also love" }
+  ],
+  "presets": [{ "name": "Boho related products" }]
+}
+{% endschema %}

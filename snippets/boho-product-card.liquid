@@ -1,0 +1,108 @@
+{%- comment -%}
+  Product card for carousels and grids.
+
+  Usage: {% render 'boho-product-card', product: product, sizes: '(min-width: 990px) 25vw, 50vw' %}
+  - product:       product object (required)
+  - sizes:         sizes attribute for the images
+  - eager:         true for cards visible without scrolling
+  - quick_add:     false to hide the add / choose-options control (default on)
+  - show_swatches: false to hide color swatches (default on)
+  - heading_tag:   h2, h3 (default) or h4, to fit the page's heading hierarchy
+  - quick_view:    true to add a quick view button (needs boho-collection.js on the page)
+  - quick_view_label: text for that button
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- liquid
+    assign boho_tag_name = heading_tag | default: 'h3'
+    assign boho_sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+    assign boho_second = product.images[1]
+    assign boho_variant = product.selected_or_first_available_variant
+    assign boho_quick = true
+    if quick_add == false
+      assign boho_quick = false
+    endif
+    assign boho_swatches = true
+    if show_swatches == false
+      assign boho_swatches = false
+    endif
+  -%}
+  <article class="boho-card">
+    <div class="boho-card__figure">
+      <a class="boho-media boho-card__media{% if boho_second %} boho-card__media--swap{% endif %}" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+        {%- render 'boho-image', image: product.featured_media.preview_image, sizes: boho_sizes, eager: eager, decorative: true, class: 'boho-card__image' -%}
+        {%- if boho_second -%}
+          {%- render 'boho-image', image: boho_second, sizes: boho_sizes, decorative: true, class: 'boho-card__image boho-card__image--second' -%}
+        {%- endif -%}
+      </a>
+      {%- render 'boho-badge', product: product -%}
+    </div>
+
+    <div class="boho-card__info">
+      <{{ boho_tag_name }} class="boho-card__title">
+        <a class="boho-card__link" href="{{ product.url }}">{{ product.title | escape }}</a>
+      </{{ boho_tag_name }}>
+      {%- render 'boho-rating', product: product -%}
+      {%- render 'boho-price', product: product -%}
+
+      {%- if boho_swatches -%}
+        {%- for option in product.options_with_values -%}
+          {%- assign boho_option = option.name | downcase -%}
+          {%- if boho_option == 'color' or boho_option == 'colour' -%}
+            {%- if option.values.size > 1 -%}
+              <ul class="boho-card__swatches" role="list">
+                {%- for value in option.values limit: 5 -%}
+                  {%- liquid
+                    assign boho_swatch_image = value.swatch.image
+                    if boho_swatch_image == blank
+                      assign boho_swatch_image = value.variant.image
+                    endif
+                  -%}
+                  <li>
+                    <a class="boho-card__swatch" href="{{ value.variant.url | default: product.url }}" title="{{ value.name | escape }}">
+                      {%- if boho_swatch_image != blank -%}
+                        {{- boho_swatch_image | image_url: width: 96, height: 96, crop: 'center' | image_tag: loading: 'lazy', widths: '48,96', sizes: '28px', alt: value.name, class: 'boho-card__swatch-image' -}}
+                      {%- else -%}
+                        <span class="boho-card__swatch-text" aria-hidden="true">{{ value.name | slice: 0 | upcase }}</span>
+                        <span class="boho-visually-hidden">{{ value.name | escape }}</span>
+                      {%- endif -%}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if boho_quick -%}
+      <div class="boho-card__action">
+        {%- if product.available == false -%}
+          <button class="boho-btn boho-btn--secondary boho-btn--full boho-card__btn" type="button" disabled>
+            {{ 'products.product.sold_out' | t }}
+          </button>
+        {%- elsif product.variants.size == 1 and product.requires_selling_plan == false and boho_variant.quantity_rule.min == 1 -%}
+          <form class="boho-card__form" action="{{ routes.cart_add_url }}" method="post" data-boho-add-form>
+            <input type="hidden" name="id" value="{{ boho_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button class="boho-btn boho-btn--secondary boho-btn--full boho-card__btn" type="submit" name="add">
+              {{ 'products.product.add_to_cart' | t }}<span class="boho-visually-hidden">: {{ product.title | escape }}</span>
+            </button>
+            <p class="boho-card__error" role="alert" data-boho-form-error hidden></p>
+          </form>
+        {%- else -%}
+          <a class="boho-btn boho-btn--secondary boho-btn--full boho-card__btn" href="{{ product.url }}">
+            {{ 'products.product.choose_options' | t }}<span class="boho-visually-hidden">: {{ product.title | escape }}</span>
+          </a>
+        {%- endif -%}
+        {%- if quick_view and product.available and product.requires_selling_plan == false -%}
+          <button class="boho-link boho-card__quick" type="button" data-boho-quick-view="{{ product.url }}" aria-haspopup="dialog">
+            {%- assign boho_quick = 'boho.product_card.quick_view' | t -%}
+            {{ quick_view_label | default: boho_quick | escape }}<span class="boho-visually-hidden">: {{ product.title | escape }}</span>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </article>
+{%- endif -%}

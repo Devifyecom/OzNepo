@@ -1,0 +1,56 @@
+{
+  "layout": "theme.boho",
+  "sections": {
+    "story": {
+      "type": "boho-rich-page",
+      "settings": {
+        "eyebrow": "Rooted in Nepal",
+        "button_label": "Shop the collection"
+      }
+    },
+    "values": {
+      "type": "boho-values",
+      "blocks": {
+        "v1": {
+          "type": "value",
+          "settings": {
+            "icon": "leaf",
+            "title": "Natural where it counts",
+            "text": "We are drawn to fibers like hemp, and we tell you what each piece is made of."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "icon": "hand",
+            "title": "Room for the maker",
+            "text": "We love pieces with texture, irregularity and the feeling that someone cared."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "icon": "return",
+            "title": "Made to be kept",
+            "text": "Buy the one you will reach for next summer, and the summer after that."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "boho-newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "story",
+    "values",
+    "newsletter"
+  ]
+}

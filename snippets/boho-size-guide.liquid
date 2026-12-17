@@ -1,0 +1,23 @@
+{%- comment -%}
+  Size guide button and modal. Uses metafield boho.size_guide, else the fallback text. Renders nothing if both are empty.
+  Usage: {% render 'boho-size-guide', product: product, label: '...', fallback: block.settings.size_guide %}
+{%- endcomment -%}
+{%- assign field = product.metafields.boho.size_guide -%}
+{%- if field.value != blank or fallback != blank -%}
+  <button class="boho-link boho-size-guide__open" type="button" data-size-guide-open aria-haspopup="dialog">{{ label | escape }}</button>
+  <dialog class="boho-modal" data-size-guide aria-label="{{ label | escape }}">
+    <div class="boho-modal__head">
+      <h3 class="boho-heading boho-heading--md">{{ label | escape }}</h3>
+      <button class="boho-icon-btn" type="button" data-dialog-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'boho-icon', name: 'close' -%}
+      </button>
+    </div>
+    <div class="boho-modal__body boho-text boho-rte">
+      {%- if field.value != blank -%}
+        {%- if field.type == 'rich_text_field' -%}{{ field | metafield_tag }}{%- else -%}{{ field.value | escape | newline_to_br }}{%- endif -%}
+      {%- else -%}
+        {{ fallback }}
+      {%- endif -%}
+    </div>
+  </dialog>
+{%- endif -%}

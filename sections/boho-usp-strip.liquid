@@ -1,0 +1,46 @@
+{%- comment -%} Four short trust points with line icons. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <div class="boho-section boho-section--compact color-{{ section.settings.color_scheme }} gradient">
+    <div class="boho-container">
+      <ul class="boho-usp" role="list">
+        {%- for block in section.blocks -%}
+          <li class="boho-usp__item" {{ block.shopify_attributes }}>
+            {%- render 'boho-icon', name: block.settings.icon, class: 'boho-icon--lg' -%}
+            <span class="boho-usp__title">{{ block.settings.title | escape }}</span>
+            {%- if block.settings.text != blank -%}<span class="boho-text boho-text--small">{{ block.settings.text | escape }}</span>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% comment %} Blocks: one per trust point. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho trust strip",
+  "tag": "section",
+  "enabled_on": { "templates": ["index"] },
+  "max_blocks": 6,
+  "settings": [ { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" } ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust point",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "leaf", "options": [
+          { "value": "hand", "label": "Hand" },
+          { "value": "leaf", "label": "Leaf" },
+          { "value": "truck", "label": "Truck" },
+          { "value": "return", "label": "Return" },
+          { "value": "lock", "label": "Lock" },
+          { "value": "bag", "label": "Bag" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Natural materials" },
+        { "type": "text", "id": "text", "label": "Text", "info": "State free shipping, a returns window or a handmade promise only if it is true today." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Boho trust strip", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

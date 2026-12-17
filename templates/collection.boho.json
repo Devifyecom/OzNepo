@@ -1,0 +1,37 @@
+{
+  "layout": "theme.boho",
+  "sections": {
+    "banner": {
+      "type": "boho-collection-banner",
+      "settings": {}
+    },
+    "grid": {
+      "type": "boho-collection-grid",
+      "blocks": {
+        "promo-1": {
+          "type": "promo",
+          "settings": {
+            "position": 4,
+            "heading": "Find your everyday bag",
+            "text": "Hemp backpacks for market mornings and long weekends.",
+            "button_label": "Find your bag",
+            "button_link": "shopify://products/natural-bag-pack-oznepo"
+          }
+        }
+      },
+      "block_order": [
+        "promo-1"
+      ],
+      "settings": {}
+    },
+    "seo": {
+      "type": "boho-seo-text",
+      "settings": {}
+    }
+  },
+  "order": [
+    "banner",
+    "grid",
+    "seo"
+  ]
+}

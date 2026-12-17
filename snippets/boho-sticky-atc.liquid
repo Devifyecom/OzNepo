@@ -1,0 +1,18 @@
+{%- comment -%}
+  Mobile bar that appears once the main add to cart button has scrolled out of view.
+  It submits the main product form, so quantity and variant always match.
+{%- endcomment -%}
+<div class="boho-sticky color-{{ color_scheme }} gradient" data-sticky hidden>
+  <div class="boho-sticky__info">
+    <span class="boho-sticky__title">{{ product.title | escape }}</span>
+    {%- for v in product.variants -%}
+      <span class="boho-sticky__variant" data-for-variant="{{ v.id }}" {% unless v.id == variant.id %}hidden{% endunless %}>
+        {%- if product.variants.size > 1 -%}{{ v.title | escape }} &middot; {% endif -%}
+        {{ v.price | money }}
+      </span>
+    {%- endfor -%}
+  </div>
+  <button class="boho-btn boho-sticky__btn" type="button" data-sticky-add {% unless variant.available %}disabled{% endunless %}>
+    <span data-add-label>{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+  </button>
+</div>

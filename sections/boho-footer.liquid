@@ -1,0 +1,163 @@
+{%- comment -%} Footer: brand blurb, menu columns, newsletter, social links, payment icons, country selector. {%- endcomment -%}
+<div class="boho-footer boho-section boho-section--compact boho-texture color-{{ section.settings.color_scheme }} gradient">
+  <svg class="boho-divider boho-footer__wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M0 20C100 0 200 0 300 20S500 40 600 20 800 0 900 20s200 20 300 0"/>
+  </svg>
+
+  <div class="boho-container">
+    <div class="boho-footer__grid">
+      <div class="boho-footer__brand boho-stack">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="boho-heading boho-heading--md">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="boho-text boho-measure">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- liquid
+          assign boho_networks = 'instagram,facebook,tiktok,pinterest,youtube' | split: ','
+          assign boho_has_social = false
+          for network in boho_networks
+            assign boho_key = 'social_' | append: network | append: '_link'
+            if settings[boho_key] != blank
+              assign boho_has_social = true
+            endif
+          endfor
+        -%}
+        {%- if boho_has_social -%}
+          <ul class="boho-footer__social" role="list">
+            {%- for network in boho_networks -%}
+              {%- assign boho_key = 'social_' | append: network | append: '_link' -%}
+              {%- if settings[boho_key] != blank -%}
+                {%- liquid
+                  case network
+                    when 'instagram'
+                      assign boho_label = 'general.social.links.instagram' | t
+                    when 'facebook'
+                      assign boho_label = 'general.social.links.facebook' | t
+                    when 'tiktok'
+                      assign boho_label = 'general.social.links.tiktok' | t
+                    when 'pinterest'
+                      assign boho_label = 'general.social.links.pinterest' | t
+                    when 'youtube'
+                      assign boho_label = 'general.social.links.youtube' | t
+                  endcase
+                -%}
+                <li>
+                  <a class="boho-icon-btn" href="{{ settings[boho_key] }}" target="_blank" rel="noopener" aria-label="{{ boho_label }}">
+                    {%- render 'boho-icon', name: network -%}
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.settings.menu.links.size > 0 -%}
+          <nav class="boho-footer__column" aria-labelledby="BohoFooterNav-{{ block.id }}" {{ block.shopify_attributes }}>
+            <h3 class="boho-eyebrow" id="BohoFooterNav-{{ block.id }}">{{ block.settings.heading | default: block.settings.menu.title | escape }}</h3>
+            <ul class="boho-footer__links" role="list">
+              {%- for link in block.settings.menu.links -%}
+                <li><a class="boho-footer__link" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if section.settings.show_newsletter -%}
+        <div class="boho-footer__newsletter">
+          <h3 class="boho-eyebrow">{{ section.settings.newsletter_heading | escape }}</h3>
+          {%- if section.settings.newsletter_text != blank -%}
+            <p class="boho-text boho-text--small">{{ section.settings.newsletter_text | escape }}</p>
+          {%- endif -%}
+          {%- form 'customer', id: 'BohoFooterNewsletter', class: 'boho-footer__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label class="boho-visually-hidden" for="BohoFooterEmail">{{ 'newsletter.label' | t }}</label>
+            <input
+              class="boho-input" id="BohoFooterEmail" type="email" name="contact[email]"
+              value="{{ form.email }}" placeholder="{{ 'newsletter.label' | t }}"
+              autocomplete="email" autocapitalize="off" autocorrect="off" required
+              {% if form.errors %}aria-invalid="true" aria-describedby="BohoFooterError"{% endif %}
+            >
+            <button class="boho-btn" type="submit" name="commit">{{ section.settings.newsletter_button | escape }}</button>
+            {%- if form.errors -%}
+              <p class="boho-message" id="BohoFooterError" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+            {%- elsif form.posted_successfully? -%}
+              <p class="boho-message" role="status">{{ 'newsletter.success' | t }}</p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="boho-footer__bottom">
+      {%- if section.settings.show_country and localization.available_countries.size > 1 -%}
+        {%- form 'localization', id: 'BohoLocalization', class: 'boho-footer__localization' -%}
+          <label class="boho-visually-hidden" for="BohoCountry">{{ 'localization.country_label' | t }}</label>
+          <select class="boho-input boho-footer__select" id="BohoCountry" name="country_code">
+            {%- for country in localization.available_countries -%}
+              <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }})</option>
+            {%- endfor -%}
+          </select>
+          <button class="boho-btn boho-btn--secondary" type="submit">{{ 'localization.update_country' | t }}</button>
+        {%- endform -%}
+      {%- endif -%}
+      {%- if section.settings.show_payments -%}
+        {%- render 'boho-payment-icons' -%}
+      {%- endif -%}
+      <p class="boho-text boho-text--small">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+      {%- if shop.policies.size > 0 -%}
+        <ul class="boho-footer__policies" role="list">
+          {%- for policy in shop.policies -%}
+            {%- if policy != blank -%}
+              <li><a class="boho-footer__link" href="{{ policy.url }}">{{ policy.title }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% comment %}
+  Settings: color scheme, brand blurb, newsletter, payment icons, country selector.
+  Social links come from the theme settings. Blocks: one per menu column.
+{% endcomment %}
+{% schema %}
+{
+  "name": "Boho footer",
+  "tag": "footer",
+  "class": "boho-footer-section",
+  "enabled_on": { "groups": ["footer"] },
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "header", "content": "Brand" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "OzNepo" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Hemp bags, boho fashion and jewelry for people who travel light and live in color. Find the piece that feels like you, and take it everywhere.</p>" },
+    { "type": "header", "content": "Newsletter" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show signup form", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Letters from the road" },
+    { "type": "text", "id": "newsletter_text", "label": "Text", "default": "New arrivals, the stories behind them and the occasional treat. Unsubscribe any time." },
+    { "type": "text", "id": "newsletter_button", "label": "Button", "default": "Join us" },
+    { "type": "header", "content": "Bottom row" },
+    { "type": "checkbox", "id": "show_payments", "label": "Show payment icons", "default": true },
+    { "type": "checkbox", "id": "show_country", "label": "Show country and currency selector", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the menu's name." },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Boho footer", "blocks": [{ "type": "menu" }] }
+  ]
+}
+{% endschema %}

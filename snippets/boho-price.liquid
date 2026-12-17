@@ -1,0 +1,55 @@
+{%- comment -%}
+  Price with optional compare-at price.
+
+  Usage: {% render 'boho-price', product: product %}
+         {% render 'boho-price', product: product, variant: variant, show_savings: true, savings_label: 'You save' %}
+  - product:       product object (required)
+  - variant:       optional. Without it, the lowest price is shown, with "From" if prices vary
+  - show_savings:  optional. Adds a percentage badge when there is a real compare-at price
+  - savings_label: optional text before the percentage
+{%- endcomment -%}
+{%- liquid
+  if variant
+    assign boho_price = variant.price
+    assign boho_compare = variant.compare_at_price
+    assign boho_varies = false
+  else
+    assign boho_price = product.price_min
+    assign boho_compare = product.compare_at_price_min
+    assign boho_varies = product.price_varies
+  endif
+  assign boho_on_sale = false
+  if boho_compare > boho_price
+    assign boho_on_sale = true
+  endif
+  capture boho_money
+    if settings.currency_code_enabled
+      echo boho_price | money_with_currency
+    else
+      echo boho_price | money
+    endif
+  endcapture
+-%}
+<div class="boho-price{% if boho_on_sale %} boho-price--sale{% endif %}">
+  {%- if boho_on_sale -%}
+    <span class="boho-visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+  {%- endif -%}
+  <span class="boho-price__current">
+    {%- if boho_varies -%}
+      {{ 'products.product.price.from_price_html' | t: price: boho_money }}
+    {%- else -%}
+      {{ boho_money }}
+    {%- endif -%}
+  </span>
+  {%- if boho_on_sale -%}
+    <span class="boho-visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+    <s class="boho-price__compare">{{ boho_compare | money }}</s>
+    {%- if show_savings -%}
+      {%- assign boho_percent = boho_compare | minus: boho_price | times: 100 | divided_by: boho_compare -%}
+      {%- if boho_percent > 0 -%}
+        {%- assign boho_save = 'boho.price.you_save' | t -%}
+        <span class="boho-price__savings">{{ savings_label | default: boho_save }} {{ boho_percent }}%</span>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+</div>

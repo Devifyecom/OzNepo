@@ -1,0 +1,57 @@
+{%- comment -%}
+  Quick view content. Fetched on demand as {product url}?section_id=boho-product-card-render
+  and not meant to be added to a template.
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- assign variant = product.selected_or_first_available_variant -%}
+  <div class="boho-quick__body" data-quick-body>
+    <div class="boho-quick__media" tabindex="0" role="group" aria-label="{{ product.title | escape }}">
+      {%- for image in product.images limit: 6 -%}
+        <span class="boho-media boho-quick__slide">
+          {%- render 'boho-image', image: image, sizes: '(min-width: 750px) 40vw, 80vw', alt: product.title -%}
+        </span>
+      {%- endfor -%}
+    </div>
+    <div class="boho-quick__info boho-stack">
+      <h2 class="boho-heading boho-heading--lg">{{ product.title | escape }}</h2>
+      {%- render 'boho-rating', product: product -%}
+      {%- for v in product.variants -%}
+        <div data-variant-price="{{ v.id }}" {% unless v.id == variant.id %}hidden{% endunless %}>
+          {%- render 'boho-price', product: product, variant: v, show_savings: true -%}
+        </div>
+      {%- endfor -%}
+      {%- if product.requires_selling_plan == false -%}
+        <form class="boho-quick__form" action="{{ routes.cart_add_url }}" method="post" data-boho-add-form>
+          {%- if product.variants.size == 1 -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+          {%- else -%}
+            <label>
+              <span class="boho-label">{{ product.options | join: ' / ' | escape }}</span>
+              <select class="boho-input boho-quick__select" name="id" data-variant-select>
+                {%- for v in product.variants -%}
+                  <option value="{{ v.id }}" {% if v.id == variant.id %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }}{% unless v.available %} - {{ 'products.product.sold_out' | t }}{% endunless %}</option>
+                {%- endfor -%}
+              </select>
+            </label>
+          {%- endif -%}
+          <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min | default: 1 }}">
+          <button class="boho-btn boho-btn--full" type="submit" name="add" {% unless product.available %}disabled{% endunless %}>
+            {%- if product.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+          </button>
+          <p class="boho-card__error" role="alert" data-boho-form-error hidden></p>
+        </form>
+      {%- endif -%}
+      <a class="boho-link" href="{{ product.url }}">{{ 'products.product.view_full_details' | t }}</a>
+    </div>
+  </div>
+  <template data-card>
+    {%- render 'boho-product-card', product: product -%}
+  </template>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Boho quick view",
+  "settings": []
+}
+{% endschema %}

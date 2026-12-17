@@ -1,0 +1,30 @@
+{%- comment -%} Container for a reviews app block. Hidden until a block is added. Anchor: #boho-reviews {%- endcomment -%}
+{%- if section.blocks.size > 0 or request.design_mode -%}
+  <div id="boho-reviews" class="boho-section boho-anchor color-{{ section.settings.color_scheme }} gradient">
+    <div class="boho-container">
+      {%- render 'boho-section-head', heading: section.settings.heading -%}
+      {%- if section.blocks.size == 0 -%}
+        <p class="boho-message">{{ section.settings.editor_hint }}</p>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {% render block %}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% comment %} Add the block provided by your reviews app (Judge.me, Loox, etc). {% endcomment %}
+{% schema %}
+{
+  "name": "Boho reviews",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "accent-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "In their words" },
+    { "type": "text", "id": "editor_hint", "label": "Empty-state note (editor only)", "default": "Add your reviews app's block here. This section stays hidden on your store until you do." }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Boho reviews" }]
+}
+{% endschema %}

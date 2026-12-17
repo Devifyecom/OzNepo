@@ -1,0 +1,331 @@
+{%- comment -%}
+  Product page. Every element in the info column is a block that can be reordered or removed.
+  Outputs Product JSON-LD once, via Shopify's structured_data filter.
+{%- endcomment -%}
+<script src="{{ 'boho-product.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = section.settings
+  assign variant = product.selected_or_first_available_variant
+  assign form_id = 'BohoProductForm-' | append: section.id
+  assign parent = collection
+  if parent == blank
+    assign parent = product.collections.first
+  endif
+-%}
+<boho-product
+  class="boho-pdp color-{{ s.color_scheme }} gradient"
+  data-add-text="{{ 'products.product.add_to_cart' | t | escape }}"
+  data-sold-out-text="{{ 'products.product.sold_out' | t | escape }}"
+  data-unavailable-text="{{ 'products.product.unavailable' | t | escape }}"
+>
+  <div class="boho-container boho-pdp__container">
+    {%- if s.show_breadcrumbs -%}
+      {%- render 'boho-breadcrumbs', parent: parent -%}
+    {%- endif -%}
+    <div class="boho-pdp__grid">
+      <div class="boho-pdp__media">
+        {%- if product.media.size > 0 -%}
+          {%- render 'boho-gallery', product: product, variant: variant, zoom_label: s.zoom_label -%}
+        {%- else -%}
+          <div class="boho-media boho-media--arch"></div>
+        {%- endif -%}
+      </div>
+
+      <div class="boho-pdp__info">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+
+            {%- when 'title' -%}
+              <h1 class="boho-heading boho-heading--lg" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+
+            {%- when 'rating' -%}
+              {%- render 'boho-rating', product: product, href: '#boho-reviews' -%}
+
+            {%- when 'price' -%}
+              <div class="boho-pdp__price" {{ block.shopify_attributes }}>
+                {%- for v in product.variants -%}
+                  <div data-for-variant="{{ v.id }}" {% unless v.id == variant.id %}hidden{% endunless %}>
+                    {%- render 'boho-price', product: product, variant: v, show_savings: true, savings_label: block.settings.savings_label -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+
+            {%- when 'subheadline' -%}
+              {%- assign sub = product.metafields.boho.subheadline.value | default: block.settings.fallback -%}
+              {%- if sub != blank -%}
+                <p class="boho-text boho-text--lead" {{ block.shopify_attributes }}>{{ sub | escape }}</p>
+              {%- endif -%}
+
+            {%- when 'benefits' -%}
+              {%- liquid
+                assign items = product.metafields.boho.benefits.value
+                if items == blank
+                  assign items = block.settings.fallback | newline_to_br | split: '<br />'
+                endif
+                assign icons = 'leaf,hand,bag,leaf' | split: ','
+              -%}
+              {%- if items.size > 0 -%}
+                <ul class="boho-pdp__benefits" role="list" {{ block.shopify_attributes }}>
+                  {%- for item in items limit: 4 -%}
+                    {%- assign text = item | strip -%}
+                    {%- if text != blank -%}
+                      <li>
+                        {%- render 'boho-icon', name: icons[forloop.index0] -%}
+                        <span>{{ text | escape }}</span>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+            {%- when 'variants' -%}
+              {%- render 'boho-variant-picker', product: product, section_id: section.id, block: block -%}
+              {%- render 'boho-size-guide', product: product, label: block.settings.size_guide_label, fallback: block.settings.size_guide -%}
+
+            {%- when 'inventory' -%}
+              {%- for v in product.variants -%}
+                {%- if v.available and v.inventory_management == 'shopify' and v.inventory_policy == 'deny' and v.inventory_quantity > 0 and v.inventory_quantity <= block.settings.threshold -%}
+                  <p class="boho-pdp__stock" data-for-variant="{{ v.id }}" {% unless v.id == variant.id %}hidden{% endunless %}>
+                    {{ block.settings.text | escape | replace: '[count]', v.inventory_quantity }}
+                  </p>
+                {%- endif -%}
+              {%- endfor -%}
+
+            {%- when 'buy' -%}
+              <div class="boho-pdp__buy" data-buy {{ block.shopify_attributes }}>
+                {%- form 'product', product, id: form_id, class: 'boho-pdp__form', data-boho-add-form: 'true' -%}
+                  <input type="hidden" name="id" value="{{ variant.id }}" data-variant-id>
+                  {%- if product.has_only_default_variant == false and product.variants.size > 1 -%}
+                    <noscript>
+                      <select class="boho-input" name="id">
+                        {%- for v in product.variants -%}
+                          <option value="{{ v.id }}" {% if v.id == variant.id %}selected{% endif %} {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }} - {{ v.price | money }}</option>
+                        {%- endfor -%}
+                      </select>
+                    </noscript>
+                  {%- endif -%}
+                  {%- if product.selling_plan_groups.size > 0 -%}
+                    <label>
+                      <span class="boho-label">{{ product.selling_plan_groups.first.name | escape }}</span>
+                      <select class="boho-input boho-pdp__select" name="selling_plan">
+                        {%- unless product.requires_selling_plan -%}
+                          <option value="">{{ block.settings.one_time_label | escape }}</option>
+                        {%- endunless -%}
+                        {%- for group in product.selling_plan_groups -%}
+                          {%- for plan in group.selling_plans -%}
+                            <option value="{{ plan.id }}">{{ plan.name | escape }}</option>
+                          {%- endfor -%}
+                        {%- endfor -%}
+                      </select>
+                    </label>
+                  {%- endif -%}
+                  <div class="boho-pdp__actions">
+                    {%- assign min_qty = variant.quantity_rule.min | default: 1 -%}
+                    <div class="boho-pdp__qty">
+                      <button class="boho-pdp__qty-btn" type="button" data-qty="-1" aria-label="{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}">
+                        {%- render 'boho-icon', name: 'minus' -%}
+                      </button>
+                      <input class="boho-pdp__qty-input" type="number" name="quantity" inputmode="numeric" value="{{ min_qty }}" min="{{ min_qty }}" step="{{ variant.quantity_rule.increment | default: 1 }}" aria-label="{{ 'products.product.quantity.input_label' | t: product: product.title | escape }}" data-qty-input>
+                      <button class="boho-pdp__qty-btn" type="button" data-qty="1" aria-label="{{ 'products.product.quantity.increase' | t: product: product.title | escape }}">
+                        {%- render 'boho-icon', name: 'plus' -%}
+                      </button>
+                    </div>
+                    <button class="boho-btn boho-pdp__add" type="submit" name="add" data-add {% unless variant.available %}disabled{% endunless %}>
+                      <span data-add-label>{% if variant.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+                    </button>
+                  </div>
+                  {%- if block.settings.show_buy_now -%}
+                    <div class="boho-pdp__dynamic">{{ form | payment_button }}</div>
+                  {%- endif -%}
+                  <p class="boho-message" role="alert" data-boho-form-error hidden></p>
+                {%- endform -%}
+              </div>
+              <script type="application/json" data-variants>
+                [{%- for v in product.variants -%}
+                  {"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available }},"media":{{ v.featured_media.id | default: 'null' }},"min":{{ v.quantity_rule.min | default: 1 }},"step":{{ v.quantity_rule.increment | default: 1 }}}{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}]
+              </script>
+
+            {%- when 'delivery' -%}
+              {%- if block.settings.max_days > 0 -%}
+                <p class="boho-pdp__delivery" data-delivery data-min="{{ block.settings.min_days }}" data-max="{{ block.settings.max_days }}" data-template="{{ block.settings.text | escape }}" hidden {{ block.shopify_attributes }}>
+                  {%- render 'boho-icon', name: 'truck' -%}
+                  <span data-delivery-text></span>
+                </p>
+              {%- endif -%}
+
+            {%- when 'trust' -%}
+              {%- assign handmade = product.metafields.boho.handmade.value -%}
+              <ul class="boho-pdp__trust" role="list" {{ block.shopify_attributes }}>
+                {%- if block.settings.secure_text != blank -%}
+                  <li>{% render 'boho-icon', name: 'lock' %}<span>{{ block.settings.secure_text | escape }}</span></li>
+                {%- endif -%}
+                {%- if block.settings.shipping_text != blank -%}
+                  <li>{% render 'boho-icon', name: 'truck' %}<span>{{ block.settings.shipping_text | escape }}</span></li>
+                {%- endif -%}
+                {%- if block.settings.returns_text != blank -%}
+                  <li>{% render 'boho-icon', name: 'return' %}<span>{{ block.settings.returns_text | escape }}</span></li>
+                {%- endif -%}
+                {%- if handmade == true and block.settings.handmade_text != blank -%}
+                  <li>{% render 'boho-icon', name: 'hand' %}<span>{{ block.settings.handmade_text | escape }}</span></li>
+                {%- endif -%}
+              </ul>
+
+            {%- when 'payments' -%}
+              <div class="boho-pdp__payments" {{ block.shopify_attributes }}>
+                {%- render 'boho-payment-icons' -%}
+              </div>
+
+            {%- when 'accordion' -%}
+              {%- liquid
+                assign src = block.settings.source
+                assign mf = product.metafields.boho
+                assign show = false
+                case src
+                  when 'description'
+                    assign description_text = product.description | strip_html | replace: '&nbsp;', ' ' | strip
+                    if description_text != blank or product.description contains '<img' or product.description contains '<iframe'
+                      assign show = true
+                    endif
+                  when 'materials'
+                    if mf.materials.value != blank or mf.care.value != blank or block.settings.fallback != blank
+                      assign show = true
+                    endif
+                  when 'dimensions'
+                    if mf.dimensions.value != blank or block.settings.fallback != blank
+                      assign show = true
+                    endif
+                  when 'shipping'
+                    if block.settings.fallback != blank or shop.shipping_policy.body != blank or shop.refund_policy.body != blank
+                      assign show = true
+                    endif
+                  when 'artisan'
+                    if mf.artisan_story.value != blank or block.settings.fallback != blank
+                      assign show = true
+                    endif
+                endcase
+              -%}
+              {%- if show -%}
+                <details class="boho-accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                  <summary class="boho-accordion__summary">
+                    {{ block.settings.heading | escape }}
+                    {%- render 'boho-icon', name: 'chevron-down', class: 'boho-nav__chevron' -%}
+                  </summary>
+                  <div class="boho-accordion__body boho-text boho-rte">
+                    {%- case src -%}
+                      {%- when 'description' -%}
+                        {{ product.description }}
+                      {%- when 'materials' -%}
+                        {%- if mf.materials.value != blank -%}
+                          {%- if mf.materials.type == 'rich_text_field' -%}{{ mf.materials | metafield_tag }}{%- else -%}<p>{{ mf.materials.value | escape | newline_to_br }}</p>{%- endif -%}
+                        {%- endif -%}
+                        {%- if mf.care.value != blank -%}
+                          {%- if mf.care.type == 'rich_text_field' -%}{{ mf.care | metafield_tag }}{%- else -%}<p>{{ mf.care.value | escape | newline_to_br }}</p>{%- endif -%}
+                        {%- endif -%}
+                        {%- if mf.materials.value == blank and mf.care.value == blank -%}{{ block.settings.fallback }}{%- endif -%}
+                      {%- when 'dimensions' -%}
+                        {%- if mf.dimensions.value != blank -%}
+                          {%- if mf.dimensions.type == 'rich_text_field' -%}{{ mf.dimensions | metafield_tag }}{%- else -%}<p>{{ mf.dimensions.value | escape | newline_to_br }}</p>{%- endif -%}
+                        {%- else -%}
+                          {{ block.settings.fallback }}
+                        {%- endif -%}
+                      {%- when 'shipping' -%}
+                        {{ block.settings.fallback }}
+                        {%- if shop.shipping_policy.body != blank -%}
+                          <p><a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title }}</a></p>
+                        {%- endif -%}
+                        {%- if shop.refund_policy.body != blank -%}
+                          <p><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title }}</a></p>
+                        {%- endif -%}
+                      {%- when 'artisan' -%}
+                        {%- if mf.artisan_story.value != blank -%}
+                          {%- if mf.artisan_story.type == 'rich_text_field' -%}{{ mf.artisan_story | metafield_tag }}{%- else -%}<p>{{ mf.artisan_story.value | escape | newline_to_br }}</p>{%- endif -%}
+                        {%- else -%}
+                          {{ block.settings.fallback }}
+                        {%- endif -%}
+                    {%- endcase -%}
+                  </div>
+                </details>
+              {%- endif -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  {%- render 'boho-sticky-atc', product: product, variant: variant, color_scheme: s.color_scheme -%}
+</boho-product>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% comment %}
+  Info-column blocks can be reordered or removed in the theme editor.
+  Per-product content comes from metafields in the "boho" namespace (see METAFIELDS.md);
+  anything empty is hidden or falls back to the block's own text.
+{% endcomment %}
+{% schema %}
+{
+  "name": "Boho product",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "background-1" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "zoom_label", "label": "Zoom button label", "default": "View larger image" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "title", "name": "Title", "limit": 1, "settings": [] },
+    { "type": "rating", "name": "Star rating", "limit": 1, "settings": [] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [
+      { "type": "text", "id": "savings_label", "label": "Savings label", "default": "You save" }
+    ] },
+    { "type": "subheadline", "name": "Subheadline", "limit": 1, "settings": [
+      { "type": "text", "id": "fallback", "label": "Text when the product has none", "info": "Per product: metafield boho.subheadline." }
+    ] },
+    { "type": "benefits", "name": "Benefit bullets", "limit": 1, "settings": [
+      { "type": "textarea", "id": "fallback", "label": "Bullets when the product has none", "info": "One per line, up to four. Per product: metafield boho.benefits." }
+    ] },
+    { "type": "variants", "name": "Variant picker", "limit": 1, "settings": [
+      { "type": "text", "id": "size_guide_label", "label": "Size guide link", "default": "Size guide" },
+      { "type": "richtext", "id": "size_guide", "label": "Size guide when the product has none", "info": "Per product: metafield boho.size_guide. The link is hidden when both are empty." }
+    ] },
+    { "type": "inventory", "name": "Low stock notice", "limit": 1, "settings": [
+      { "type": "range", "id": "threshold", "label": "Show at or below", "min": 1, "max": 20, "step": 1, "default": 5 },
+      { "type": "text", "id": "text", "label": "Message", "default": "Only [count] left", "info": "Shows only when Shopify tracks this variant's stock and overselling is off." }
+    ] },
+    { "type": "buy", "name": "Quantity and buy buttons", "limit": 1, "settings": [
+      { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy now button", "default": true },
+      { "type": "text", "id": "one_time_label", "label": "One-time purchase label", "default": "One-time purchase" }
+    ] },
+    { "type": "delivery", "name": "Estimated delivery", "limit": 1, "settings": [
+      { "type": "range", "id": "min_days", "label": "Fastest delivery (days)", "min": 0, "max": 60, "step": 1, "default": 0 },
+      { "type": "range", "id": "max_days", "label": "Slowest delivery (days)", "min": 0, "max": 90, "step": 1, "default": 0, "info": "Hidden at 0. Enter your real handling plus shipping time." },
+      { "type": "text", "id": "text", "label": "Message", "default": "Estimated delivery: [from] to [to]" }
+    ] },
+    { "type": "trust", "name": "Trust badges", "limit": 1, "settings": [
+      { "type": "text", "id": "secure_text", "label": "Secure checkout", "default": "Secure checkout" },
+      { "type": "text", "id": "shipping_text", "label": "Free shipping", "info": "Hidden while empty. Example: Free shipping over $150." },
+      { "type": "text", "id": "returns_text", "label": "Returns", "info": "Hidden while empty. State your real returns window." },
+      { "type": "text", "id": "handmade_text", "label": "Handmade guarantee", "default": "Handmade", "info": "Shows only on products whose boho.handmade metafield is true." }
+    ] },
+    { "type": "payments", "name": "Payment icons", "limit": 1, "settings": [] },
+    { "type": "accordion", "name": "Accordion row", "settings": [
+      { "type": "select", "id": "source", "label": "Content", "default": "description", "options": [
+        { "value": "description", "label": "Product description" },
+        { "value": "materials", "label": "Materials and care" },
+        { "value": "dimensions", "label": "Size and dimensions" },
+        { "value": "shipping", "label": "Shipping and returns" },
+        { "value": "artisan", "label": "The artisan story" }
+      ] },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Description" },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false },
+      { "type": "richtext", "id": "fallback", "label": "Text when the product has none" }
+    ] }
+  ],
+  "presets": [{ "name": "Boho product", "blocks": [{ "type": "title" }, { "type": "price" }, { "type": "variants" }, { "type": "buy" }] }]
+}
+{% endschema %}

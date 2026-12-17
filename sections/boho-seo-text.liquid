@@ -1,0 +1,43 @@
+{%- comment -%}
+  Longer text below the product grid. Uses the collection metafield boho.seo_text when set,
+  otherwise the section's own text. Hidden when both are empty.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign field = collection.metafields.boho.seo_text
+-%}
+{%- if field.value != blank or s.text != blank -%}
+  <div class="boho-section boho-texture color-{{ s.color_scheme }} gradient">
+    <div class="boho-container boho-container--narrow">
+      <div class="boho-stack">
+        {%- if s.heading != blank -%}<h2 class="boho-heading boho-heading--lg">{{ s.heading | escape }}</h2>{%- endif -%}
+        <div class="boho-text boho-rte">
+          {%- if field.value != blank -%}
+            {%- if field.type == 'rich_text_field' -%}
+              {{ field | metafield_tag }}
+            {%- else -%}
+              {{ field.value | escape | newline_to_br }}
+            {%- endif -%}
+          {%- else -%}
+            {{ s.text }}
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% comment %} Per-collection text goes in the collection metafield boho.seo_text. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho SEO text",
+  "tag": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text for collections without their own", "info": "To write different text for each collection, use the collection metafield boho.seo_text." }
+  ],
+  "presets": [{ "name": "Boho SEO text" }]
+}
+{% endschema %}

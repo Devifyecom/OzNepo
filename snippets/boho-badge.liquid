@@ -1,0 +1,68 @@
+{%- comment -%}
+  Product badges. Every badge is driven by real product data:
+  - Sold out:    product.available is false
+  - Custom text: metafield boho.badge_text
+  - Bestseller:  the product has the tag "bestseller"
+  - New:         the product was created within new_days (default 30)
+  - Low stock:   inventory is tracked, overselling is off, and total quantity <= low_stock_at (default 5)
+  At most two badges are shown.
+
+  Usage: {% render 'boho-badge', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign boho_new_days = new_days | default: 30
+  assign boho_low_at = low_stock_at | default: 5
+  assign boho_badges = ''
+
+  unless product.available
+    assign boho_sold = 'products.product.sold_out' | t
+    assign boho_badges = boho_sold | append: '|'
+  else
+    assign boho_custom = product.metafields.boho.badge_text.value
+    if boho_custom != blank
+      assign boho_badges = boho_badges | append: boho_custom | append: '|'
+    endif
+
+    for tag in product.tags
+      assign boho_tag = tag | downcase
+      if boho_tag == 'bestseller'
+        assign boho_label = 'boho.badges.bestseller' | t
+        assign boho_badges = boho_badges | append: boho_label | append: '|'
+        break
+      endif
+    endfor
+
+    assign boho_now = 'now' | date: '%s' | plus: 0
+    assign boho_created = product.created_at | date: '%s' | plus: 0
+    assign boho_age = boho_now | minus: boho_created | divided_by: 86400
+    if boho_new_days > 0 and boho_age < boho_new_days
+      assign boho_label = 'boho.badges.new' | t
+      assign boho_badges = boho_badges | append: boho_label | append: '|'
+    endif
+
+    assign boho_tracked = true
+    assign boho_qty = 0
+    for v in product.variants
+      if v.inventory_management != 'shopify' or v.inventory_policy == 'continue'
+        assign boho_tracked = false
+        break
+      endif
+      if v.inventory_quantity > 0
+        assign boho_qty = boho_qty | plus: v.inventory_quantity
+      endif
+    endfor
+    if boho_tracked and boho_qty > 0 and boho_qty <= boho_low_at
+      assign boho_label = 'boho.badges.low_stock' | t
+      assign boho_badges = boho_badges | append: boho_label | append: '|'
+    endif
+  endunless
+
+  assign boho_list = boho_badges | split: '|'
+-%}
+{%- if boho_list.size > 0 -%}
+  <ul class="boho-badges" role="list">
+    {%- for badge in boho_list limit: 2 -%}
+      <li class="boho-badges__item">{{ badge | escape }}</li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

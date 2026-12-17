@@ -1,0 +1,69 @@
+{%- comment -%} Homepage hero. Copy sits on a solid scheme-colored card, so contrast never depends on the photo. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign desktop = s.image
+  assign mobile = s.image_mobile | default: s.image
+-%}
+<div class="boho-hero{% if desktop == blank and s.video == blank %} boho-hero--empty{% endif %} color-{{ s.color_scheme }} gradient">
+  <div class="boho-hero__media">
+    {%- if s.video != blank -%}
+      {{- s.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'metadata', image_size: '1400x', class: 'boho-hero__video' -}}
+      <button class="boho-icon-btn boho-hero__pause" type="button" data-boho-video-toggle aria-pressed="false" aria-label="{{ s.pause_label | escape }}">
+        {%- render 'boho-icon', name: 'minus' -%}
+      </button>
+    {%- elsif desktop != blank -%}
+      <picture>
+        <source media="(max-width: 749px)" srcset="{{ mobile | image_url: width: 450 }} 450w, {{ mobile | image_url: width: 750 }} 750w, {{ mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+        {%- render 'boho-image', image: desktop, sizes: '100vw', eager: true, alt: s.heading, class: 'boho-hero__image' -%}
+      </picture>
+    {%- else -%}
+      <svg class="boho-hero__placeholder" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <path fill="none" stroke="currentColor" d="M40 190V95a60 60 0 0 1 120 0v95M58 190V99a42 42 0 0 1 84 0v91M76 190v-87a24 24 0 0 1 48 0v87"/>
+      </svg>
+    {%- endif -%}
+  </div>
+  <div class="boho-container boho-hero__container">
+    <div class="boho-hero__card boho-stack color-{{ s.color_scheme }} gradient">
+      {%- if s.eyebrow != blank -%}<p class="boho-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h1 class="boho-heading boho-heading--display">{{ s.heading | escape }}</h1>{%- endif -%}
+      {%- if s.text != blank -%}<p class="boho-text boho-text--lead">{{ s.text | escape }}</p>{%- endif -%}
+      <div class="boho-btn-row">
+        {%- if s.button_label != blank -%}
+          <a class="boho-btn" href="{{ s.button_link | default: routes.all_products_collection_url }}">{{ s.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if s.button2_label != blank and s.button2_link != blank -%}
+          <a class="boho-btn boho-btn--secondary" href="{{ s.button2_link }}">{{ s.button2_label | escape }}</a>
+        {%- endif -%}
+      </div>
+      {%- if s.trust_text != blank -%}<p class="boho-text boho-text--small">{{ s.trust_text | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% comment %} Settings: media (image, mobile image or video), copy, two buttons, optional trust line. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho hero",
+  "tag": "section",
+  "class": "boho-hero-section",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "header", "content": "Media" },
+    { "type": "image_picker", "id": "image", "label": "Desktop image", "info": "Recommended 2400 x 1350 (16:9)." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "Recommended 1080 x 1350 (4:5). Falls back to the desktop image." },
+    { "type": "video", "id": "video", "label": "Video", "info": "Replaces both images. Plays muted, with a pause button." },
+    { "type": "text", "id": "pause_label", "label": "Pause button label", "default": "Pause or play video" },
+    { "type": "header", "content": "Copy" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "OzNepo" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made for the long way home" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Hemp bags, flowing layers and jewelry with a little history to it. Pieces for slow mornings, open roads and the person you are on both." },
+    { "type": "text", "id": "button_label", "label": "Primary button", "default": "Shop the collection" },
+    { "type": "url", "id": "button_link", "label": "Primary button link" },
+    { "type": "text", "id": "button2_label", "label": "Secondary button", "default": "Our story" },
+    { "type": "text", "id": "button2_link", "label": "Secondary button link", "info": "A page URL, or #boho-story to scroll to the story section. Hidden while empty.", "default": "#boho-story" },
+    { "type": "text", "id": "trust_text", "label": "Trust line", "info": "Hidden while empty. Only add a rating or customer count you can back up." }
+  ],
+  "presets": [{ "name": "Boho hero" }]
+}
+{% endschema %}

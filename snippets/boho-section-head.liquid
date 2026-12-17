@@ -1,0 +1,11 @@
+{%- comment -%}
+  Centered section heading group. Renders nothing if all three values are blank.
+  Usage: {% render 'boho-section-head', eyebrow: '...', heading: '...', text: '...' %}
+{%- endcomment -%}
+{%- if eyebrow != blank or heading != blank or text != blank -%}
+  <div class="boho-section-head boho-stack boho-stack--center">
+    {%- if eyebrow != blank -%}<p class="boho-eyebrow">{{ eyebrow | escape }}</p>{%- endif -%}
+    {%- if heading != blank -%}<h2 class="boho-heading boho-heading--lg">{{ heading | escape }}</h2>{%- endif -%}
+    {%- if text != blank -%}<p class="boho-text boho-measure">{{ text | escape }}</p>{%- endif -%}
+  </div>
+{%- endif -%}

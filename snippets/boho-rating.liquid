@@ -1,0 +1,46 @@
+{%- comment -%}
+  Star rating from Shopify's standard reviews.rating / reviews.rating_count metafields,
+  which review apps such as Judge.me and Loox fill in. Renders nothing without real reviews.
+
+  Usage: {% render 'boho-rating', product: product %}
+         {% render 'boho-rating', product: product, href: '#boho-reviews' %}
+{%- endcomment -%}
+{%- liquid
+  assign boho_rating = product.metafields.reviews.rating.value
+  assign boho_count = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
+-%}
+{%- if boho_rating != blank and boho_count > 0 -%}
+  {%- liquid
+    assign boho_value = boho_rating.rating | times: 1.0
+    assign boho_max = boho_rating.scale_max | default: 5 | times: 1.0
+    assign boho_fill = boho_value | divided_by: boho_max | times: 120 | round
+    assign boho_label = 'accessibility.star_reviews_info' | t: rating_value: boho_value, rating_max: boho_rating.scale_max
+    assign boho_star = 'M12 2.6l2.8 6 6.500.8-4.800 4.500 1.300 6.500-5.800-3.200-5.800 3.200 1.300-6.500L2.700 9.400l6.500-.8L12 2.600Z'
+  -%}
+  {%- if href != blank -%}
+    <a class="boho-rating boho-rating--link" href="{{ href }}">
+  {%- else -%}
+    <div class="boho-rating">
+  {%- endif -%}
+    <span class="boho-visually-hidden">{{ boho_label }}</span>
+    <svg class="boho-rating__stars" viewBox="0 0 120 24" aria-hidden="true" focusable="false">
+      <g class="boho-rating__empty">
+        {%- for i in (0..4) -%}
+          <path transform="translate({{ i | times: 24 }} 0)" d="{{ boho_star }}"/>
+        {%- endfor -%}
+      </g>
+      <svg x="0" y="0" width="{{ boho_fill }}" height="24" viewBox="0 0 {{ boho_fill }} 24">
+        <g class="boho-rating__full">
+          {%- for i in (0..4) -%}
+            <path transform="translate({{ i | times: 24 }} 0)" d="{{ boho_star }}"/>
+          {%- endfor -%}
+        </g>
+      </svg>
+    </svg>
+    <span class="boho-rating__count">({{ boho_count }}<span class="boho-visually-hidden"> {{ 'accessibility.total_reviews' | t }}</span>)</span>
+  {%- if href != blank -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

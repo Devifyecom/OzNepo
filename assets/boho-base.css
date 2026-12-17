@@ -1,0 +1,1229 @@
+/* ==========================================================================
+   OzNepo boho: shared foundation
+   Loaded only by layout/theme.boho.liquid.
+
+   - Every selector is scoped under a .boho- class. BEM naming.
+   - Colors come only from the theme's color-scheme variables (RGB triplets).
+     Put `color-{{ scheme }} gradient` on a section to switch its palette.
+   - Fonts come only from the theme's font variables.
+   - Mobile first. Breakpoints: 750px (theme's tablet), 990px (theme's desktop).
+
+   1. Document    2. Layout    3. Typography    4. Buttons    5. Forms
+   6. Media and arch masks    7. Motifs    8. Utilities    9. Motion
+   ========================================================================== */
+
+/* 1. Document
+   -------------------------------------------------------------------------- */
+.boho-html {
+  box-sizing: border-box;
+  font-size: calc(var(--font-body-scale) * 62.5%);
+  height: 100%;
+}
+
+.boho-html *,
+.boho-html *::before,
+.boho-html *::after {
+  box-sizing: inherit;
+}
+
+.boho-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin: 0;
+  font-family: var(--font-body-family);
+  font-style: var(--font-body-style);
+  font-weight: var(--font-body-weight);
+  font-size: 1.5rem;
+  letter-spacing: var(--font-body-spacing);
+  line-height: calc(1 + var(--font-body-height) / var(--font-body-scale));
+}
+
+.boho-main {
+  flex: 1 0 auto;
+}
+
+/* 2. Layout
+   -------------------------------------------------------------------------- */
+.boho-section {
+  --boho-gutter: 2rem;
+  --boho-space: 5.6rem;
+  --boho-gap: 1.6rem;
+  position: relative;
+  padding-block: var(--boho-space);
+}
+
+.boho-section--compact {
+  --boho-space: 3.2rem;
+}
+
+.boho-section--flush {
+  --boho-space: 0rem;
+}
+
+.boho-container {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--boho-gutter, 2rem);
+}
+
+.boho-container--narrow {
+  max-width: 78rem;
+}
+
+.boho-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--boho-cols, 2), minmax(0, 1fr));
+  gap: var(--boho-gap, 1.6rem);
+}
+
+.boho-split {
+  display: grid;
+  gap: 3.2rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 750px) {
+  .boho-section {
+    --boho-gutter: 4rem;
+    --boho-space: 8rem;
+    --boho-gap: 2.4rem;
+  }
+
+  .boho-section--compact {
+    --boho-space: 4.8rem;
+  }
+
+  .boho-section--flush {
+    --boho-space: 0rem;
+  }
+
+  .boho-body {
+    font-size: 1.6rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .boho-section {
+    --boho-gutter: 5.6rem;
+    --boho-space: 10.4rem;
+    --boho-gap: 3.2rem;
+  }
+
+  .boho-section--compact {
+    --boho-space: 6.4rem;
+  }
+
+  .boho-section--flush {
+    --boho-space: 0rem;
+  }
+
+  .boho-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6.4rem;
+  }
+}
+
+/* 3. Typography
+   -------------------------------------------------------------------------- */
+.boho-heading {
+  margin: 0;
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.boho-heading--display {
+  font-size: calc(var(--font-heading-scale) * clamp(3.6rem, 2.2rem + 5.4vw, 7.2rem));
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.boho-heading--xl {
+  font-size: calc(var(--font-heading-scale) * clamp(2.8rem, 2rem + 2.8vw, 4.8rem));
+}
+
+.boho-heading--lg {
+  font-size: calc(var(--font-heading-scale) * clamp(2.3rem, 1.9rem + 1.5vw, 3.4rem));
+}
+
+.boho-heading--md {
+  font-size: calc(var(--font-heading-scale) * clamp(1.9rem, 1.7rem + 0.7vw, 2.4rem));
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.boho-eyebrow {
+  margin: 0;
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.boho-text {
+  margin: 0;
+  color: rgba(var(--color-foreground), 0.82);
+  font-size: 1.6rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.boho-text--lead {
+  font-size: clamp(1.7rem, 1.5rem + 0.6vw, 2rem);
+  line-height: 1.6;
+}
+
+.boho-text--small {
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.boho-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--boho-stack-gap, 1.6rem);
+}
+
+.boho-stack--center {
+  align-items: center;
+  text-align: center;
+}
+
+.boho-measure {
+  max-width: 60ch;
+}
+
+/* 4. Buttons
+   -------------------------------------------------------------------------- */
+.boho-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 4.8rem;
+  min-width: 4.4rem;
+  padding: 1rem 2.8rem;
+  border: var(--buttons-border-width) solid rgba(var(--color-button), var(--buttons-border-opacity));
+  border-radius: var(--buttons-radius);
+  background-color: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  box-shadow: var(--buttons-shadow-horizontal-offset) var(--buttons-shadow-vertical-offset)
+    var(--buttons-shadow-blur-radius) rgba(var(--color-shadow), var(--buttons-shadow-opacity));
+  font-family: var(--font-button-family);
+  font-weight: var(--font-button-weight);
+  font-size: var(--button-text-size_mobile);
+  line-height: 1.2;
+  letter-spacing: var(--button-text-space);
+  text-transform: var(--font-button-style);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.boho-btn:hover {
+  color: rgb(var(--color-button-text));
+  opacity: 0.88;
+}
+
+.boho-btn:active {
+  transform: translateY(1px);
+}
+
+.boho-btn--secondary {
+  background-color: transparent;
+  border-color: rgb(var(--color-secondary-button-text));
+  color: rgb(var(--color-secondary-button-text));
+  box-shadow: none;
+}
+
+.boho-btn--secondary:hover {
+  color: rgb(var(--color-secondary-button-text));
+  background-color: rgba(var(--color-secondary-button-text), 0.08);
+  opacity: 1;
+}
+
+.boho-btn--full {
+  width: 100%;
+}
+
+.boho-btn:disabled,
+.boho-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.boho-btn[aria-busy="true"] {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+@media screen and (min-width: 750px) {
+  .boho-btn {
+    font-size: var(--button-text-size);
+  }
+}
+
+.boho-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.boho-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 4.4rem;
+  color: rgb(var(--color-link));
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+.boho-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.boho-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.boho-icon-btn:hover {
+  background-color: rgba(var(--color-foreground), 0.06);
+}
+
+/* 5. Forms
+   -------------------------------------------------------------------------- */
+.boho-input {
+  /* explicit: inherited box-sizing does not reach inputs inside <details> */
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 4.8rem;
+  padding: 1rem 1.4rem;
+  border: var(--inputs-border-width) solid rgba(var(--color-foreground), var(--inputs-border-opacity));
+  border-radius: var(--inputs-radius);
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-body-family);
+  /* 16px minimum stops iOS zooming the page on focus */
+  font-size: max(16px, 1.6rem);
+  appearance: none;
+}
+
+.boho-input::placeholder {
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+textarea.boho-input {
+  min-height: 9.6rem;
+  resize: vertical;
+}
+
+.boho-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: rgb(var(--color-foreground));
+  font-size: 1.3rem;
+  font-weight: var(--font-body-weight-bold);
+}
+
+.boho-message {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid rgba(var(--color-foreground), 0.2);
+  border-radius: var(--text-boxes-radius);
+  background-color: rgba(var(--color-foreground), 0.04);
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  line-height: 1.5;
+}
+
+/* 6. Media and arch masks
+   -------------------------------------------------------------------------- */
+.boho-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: var(--boho-ratio, 4 / 5);
+  border-radius: var(--media-radius);
+  background-color: rgba(var(--color-foreground), 0.05);
+  isolation: isolate;
+}
+
+.boho-media > img,
+.boho-media > picture > img,
+.boho-media > video,
+.boho-media > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.boho-media > picture {
+  display: contents;
+}
+
+.boho-media--square { --boho-ratio: 1; }
+.boho-media--portrait { --boho-ratio: 3 / 4; }
+.boho-media--landscape { --boho-ratio: 4 / 3; }
+
+.boho-media--arch {
+  border-radius: 999px 999px var(--media-radius) var(--media-radius);
+}
+
+.boho-media--arch-inverse {
+  border-radius: var(--media-radius) var(--media-radius) 999px 999px;
+}
+
+/* Thin outline arch offset behind an image. Wrap the .boho-media in it. */
+.boho-arch-frame {
+  position: relative;
+  padding: 1.2rem;
+}
+
+.boho-arch-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(var(--color-foreground), 0.28);
+  border-radius: 999px 999px var(--media-radius) var(--media-radius);
+  pointer-events: none;
+}
+
+/* 7. Motifs
+   -------------------------------------------------------------------------- */
+
+/* Woven texture: two faint crossing hatch patterns in the scheme's text color. */
+.boho-texture {
+  position: relative;
+  isolation: isolate;
+}
+
+.boho-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(var(--color-foreground), 0.025) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, rgba(var(--color-foreground), 0.025) 0 1px, transparent 1px 6px);
+}
+
+/* Inline SVG wave or organic shape. The SVG itself uses fill="currentColor". */
+.boho-divider {
+  display: block;
+  width: 100%;
+  height: 2.4rem;
+  color: rgba(var(--color-foreground), 0.16);
+  pointer-events: none;
+}
+
+@media screen and (min-width: 750px) {
+  .boho-divider {
+    height: 4rem;
+  }
+}
+
+.boho-divider--flip {
+  transform: scaleY(-1);
+}
+
+.boho-shape {
+  position: absolute;
+  width: min(42%, 42rem);
+  height: auto;
+  color: rgba(var(--color-foreground), 0.05);
+  pointer-events: none;
+}
+
+.boho-shape--top-end {
+  top: 0;
+  inset-inline-end: 0;
+}
+
+.boho-shape--bottom-start {
+  bottom: 0;
+  inset-inline-start: 0;
+}
+
+/* Hand-drawn style line icons */
+.boho-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.boho-icon--lg {
+  width: 4rem;
+  height: 4rem;
+}
+
+/* 8. Utilities
+   -------------------------------------------------------------------------- */
+.boho-body :where([class*="boho-"]):focus-visible {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgb(var(--color-background));
+}
+
+.boho-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.boho-body [class*="boho-"][hidden] {
+  display: none !important;
+}
+
+@media screen and (max-width: 749px) {
+  .boho-hide-mobile {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .boho-hide-desktop {
+    display: none !important;
+  }
+}
+
+/* 9. Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .boho-body [class*="boho-"],
+  .boho-body [class*="boho-"]::before,
+  .boho-body [class*="boho-"]::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 10. Announcement bar
+   -------------------------------------------------------------------------- */
+.boho-announcement {
+  display: block;
+  color: rgb(var(--color-foreground));
+}
+
+.boho-announcement__inner {
+  display: flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding-inline: 0.4rem;
+}
+
+.boho-announcement__messages {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.boho-announcement__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+
+.boho-announcement .boho-icon-btn {
+  color: inherit;
+}
+
+.boho-announcement .boho-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* 11. Header, mega menu, menu drawer, search
+   -------------------------------------------------------------------------- */
+.boho-header-section {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.boho-header {
+  display: block;
+  position: relative;
+  color: rgb(var(--color-foreground));
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.1);
+}
+
+.boho-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 6.4rem;
+  --boho-gutter: 0.8rem;
+}
+
+.boho-header__start,
+.boho-header__end {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.boho-header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.boho-header__logo-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 5.6rem;
+  max-width: 12rem;
+}
+
+.boho-header__logo-text {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: 2rem;
+}
+
+.boho-header__nav {
+  display: none;
+}
+
+.boho-header__account {
+  display: none;
+}
+
+.boho-header__cart {
+  position: relative;
+}
+
+.boho-header__count {
+  position: absolute;
+  top: 0.3rem;
+  inset-inline-end: 0.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding-inline: 0.4rem;
+  border-radius: 999px;
+  background-color: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font-size: 1.1rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.boho-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.boho-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 4.4rem;
+  padding-inline: 1.2rem;
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-menu-family);
+  font-size: var(--menu-text-size);
+  text-decoration: none;
+  text-underline-offset: 0.5em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.boho-nav__link::-webkit-details-marker,
+.boho-menu-drawer__link::-webkit-details-marker {
+  display: none;
+}
+
+.boho-nav__link:hover,
+.boho-nav__link--active,
+.boho-nav__details[open] > .boho-nav__link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.boho-nav__chevron {
+  width: 1.4rem;
+  height: 1.4rem;
+  transition: transform 0.2s ease;
+}
+
+details[open] > summary .boho-nav__chevron {
+  transform: rotate(180deg);
+}
+
+.boho-mega {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  max-height: 75vh;
+  overflow-y: auto;
+  border-block: 1px solid rgba(var(--color-foreground), 0.1);
+  color: rgb(var(--color-foreground));
+}
+
+.boho-mega__inner {
+  display: flex;
+  gap: 3.2rem;
+  justify-content: space-between;
+  padding-block: 3.2rem;
+  --boho-gutter: 4rem;
+}
+
+.boho-mega__columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 2.4rem;
+  align-content: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.boho-mega__heading,
+.boho-mega__link {
+  display: flex;
+  align-items: center;
+  min-height: 4.4rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+  text-underline-offset: 0.3em;
+}
+
+.boho-mega__heading {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: 1.7rem;
+}
+
+.boho-mega__link {
+  font-size: 1.4rem;
+}
+
+.boho-mega__heading:hover,
+.boho-mega__link:hover {
+  text-decoration: underline;
+}
+
+.boho-mega__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.boho-mega__promo {
+  display: grid;
+  gap: 0.8rem;
+  width: 20rem;
+  flex-shrink: 0;
+  color: rgb(var(--color-foreground));
+  text-align: center;
+  text-decoration: none;
+  font-size: 1.4rem;
+}
+
+.boho-menu-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  width: min(36rem, calc(100% - 4rem));
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+  border: 0;
+  color: rgb(var(--color-foreground));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.boho-menu-drawer::backdrop,
+.boho-search-dialog::backdrop {
+  background-color: rgba(var(--color-shadow), 0.4);
+}
+
+.boho-menu-drawer__head {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+
+.boho-menu-drawer__list,
+.boho-menu-drawer__sub {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.boho-menu-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5.2rem;
+  padding-inline: 2rem;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: 1.8rem;
+  text-decoration: none;
+  list-style: none;
+  cursor: pointer;
+}
+
+.boho-menu-drawer__sub {
+  padding-inline-start: 1.6rem;
+}
+
+.boho-menu-drawer__sublink {
+  display: flex;
+  align-items: center;
+  min-height: 4.4rem;
+  padding-inline: 2rem;
+  color: rgb(var(--color-foreground));
+  font-size: var(--menu-text-size_mobile);
+  text-decoration: none;
+}
+
+.boho-search-dialog {
+  width: min(72rem, calc(100% - 2.4rem));
+  margin: 8rem auto auto;
+  padding: 1.2rem;
+  border: 0;
+  border-radius: var(--popup-corner-radius);
+  color: rgb(var(--color-foreground));
+}
+
+.boho-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem;
+}
+
+.boho-search .boho-btn {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+@media screen and (min-width: 750px) {
+  .boho-header__account {
+    display: inline-flex;
+  }
+
+  .boho-search {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+
+  .boho-search .boho-btn {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .boho-header__bar {
+    --boho-gutter: 2.4rem;
+    min-height: 7.6rem;
+  }
+
+  .boho-header__burger {
+    display: none;
+  }
+
+  .boho-header__nav {
+    display: block;
+  }
+}
+
+/* 12. Footer
+   -------------------------------------------------------------------------- */
+.boho-footer {
+  color: rgb(var(--color-foreground));
+}
+
+.boho-footer__wave {
+  margin-bottom: 3.2rem;
+}
+
+.boho-footer__grid {
+  display: grid;
+  gap: 3.2rem;
+}
+
+.boho-footer__social,
+.boho-footer__links,
+.boho-footer__policies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.boho-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.boho-footer__links {
+  margin-top: 0.8rem;
+}
+
+.boho-footer__link {
+  display: flex;
+  align-items: center;
+  min-height: 4.4rem;
+  color: rgb(var(--color-foreground));
+  font-size: 1.4rem;
+  text-decoration: none;
+  text-underline-offset: 0.3em;
+}
+
+.boho-footer__link:hover {
+  text-decoration: underline;
+}
+
+.boho-footer__newsletter {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+}
+
+.boho-footer__form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.boho-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  align-items: center;
+  margin-top: 4rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid rgba(var(--color-foreground), 0.12);
+  text-align: center;
+}
+
+.boho-footer__localization {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+.boho-footer__select {
+  width: auto;
+  max-width: 100%;
+  appearance: auto;
+}
+
+.boho-footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 2rem;
+}
+
+.boho-footer__policies .boho-footer__link {
+  font-size: 1.2rem;
+}
+
+.boho-payments__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.boho-payments__icon {
+  display: block;
+  width: 3.8rem;
+  height: 2.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .boho-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .boho-footer__grid {
+    grid-template-columns: 1.4fr repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 4.8rem;
+  }
+}
+
+/* 13. Product card, price, rating, badges
+   -------------------------------------------------------------------------- */
+.boho-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  color: rgb(var(--color-foreground));
+}
+
+.boho-card__figure {
+  position: relative;
+}
+
+.boho-card__media {
+  border-radius: var(--product-card-corner-radius);
+}
+
+.boho-card__image {
+  transition: opacity 0.35s ease;
+}
+
+.boho-card__image--second {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .boho-card:hover .boho-card__media--swap .boho-card__image--second {
+    opacity: 1;
+  }
+
+  .boho-card:hover .boho-card__media--swap .boho-card__image:not(.boho-card__image--second) {
+    opacity: 0;
+  }
+}
+
+.boho-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  flex: 1;
+  padding: 1.2rem 0.2rem;
+}
+
+.boho-card__title {
+  margin: 0;
+  font-family: var(--font-product-card-family);
+  font-weight: var(--font-product-card-weight);
+  font-size: var(--product-card-font-size-mb);
+  line-height: var(--product-card-line-height);
+  letter-spacing: 0;
+  text-transform: var(--product-card-transformation);
+}
+
+.boho-card__link {
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+  text-underline-offset: 0.25em;
+}
+
+.boho-card__link:hover {
+  text-decoration: underline;
+}
+
+.boho-card__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0 0 0 -0.8rem;
+  padding: 0;
+}
+
+.boho-card__swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.boho-card__swatch-image,
+.boho-card__swatch-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--color-foreground), 0.28);
+  object-fit: cover;
+  font-size: 1.1rem;
+}
+
+.boho-card__error {
+  margin: 0.8rem 0 0;
+  color: rgb(var(--color-foreground));
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.boho-card__btn {
+  min-height: 4.4rem;
+  padding: 0.8rem 1rem;
+  font-size: 1.2rem;
+}
+
+.boho-card__quick {
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-body-family);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.boho-card__quick[aria-busy="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.boho-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.8rem;
+  font-size: 1.5rem;
+}
+
+.boho-price__compare {
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.boho-price__savings {
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--badge-corner-radius);
+  background-color: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  font-size: 1.2rem;
+}
+
+.boho-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgb(var(--color-foreground));
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.boho-rating--link {
+  min-height: 4.4rem;
+}
+
+.boho-rating__stars {
+  display: block;
+  width: 8.5rem;
+  height: 1.7rem;
+  fill: currentColor;
+}
+
+.boho-rating__empty {
+  opacity: 0.2;
+}
+
+.boho-badges {
+  position: absolute;
+  top: 0.8rem;
+  inset-inline-start: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.boho-badges__item {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--badge-corner-radius);
+  border: 1px solid rgba(var(--color-foreground), 0.16);
+  background-color: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+  font-size: 1.1rem;
+  font-weight: var(--font-body-weight-bold);
+  line-height: 1.2;
+}
+
+@media screen and (min-width: 750px) {
+  .boho-card__title {
+    font-size: var(--product-card-font-size);
+  }
+}
+
+/* Touch screens never show the hover photo, so don't download it. */
+@media (hover: none) {
+  .boho-card__image--second { display: none; }
+}
