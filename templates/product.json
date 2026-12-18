@@ -53,6 +53,12 @@
             "text": "Only [count] left"
           }
         },
+        "smart_discounts_smart_bundle_builder_CmWAfg": {
+          "type": "shopify://apps/smart-discounts/blocks/smart-bundle-builder/019d1c1c-2c4b-704e-be88-ea7fd20c9afb",
+          "settings": {
+            "bundle_id": ""
+          }
+        },
         "buy": {
           "type": "buy",
           "settings": {
@@ -135,6 +141,7 @@
         "benefits",
         "variants",
         "inventory",
+        "smart_discounts_smart_bundle_builder_CmWAfg",
         "buy",
         "delivery",
         "trust",
