@@ -79,13 +79,13 @@
           "type": "category",
           "settings": {
             "collection": "shop",
-            "label": "Bags"
+            "label": "Yellow Bagpack"
           }
         },
         "categories-2": {
           "type": "category",
           "settings": {
-            "collection": "boho",
+            "collection": "shop",
             "label": "Ring",
             "image": "shopify://shop_images/990711470430.jpg"
           }
