@@ -101,3 +101,15 @@ boho-cart-page { display: block; }
 @media screen and (min-width: 990px) { .boho-listcol__grid > li { flex-basis: calc(25% - 1.8rem); } }
 .boho-listcol__head { margin-bottom: 3.2rem; }
 .boho-listcol__count { font-size: 1.3rem; color: rgba(var(--color-foreground), 0.7); text-align: center; margin-top: -0.4rem; }
+
+/* Long text pages (legal, about copy): headings, lists, links and tables inside page content */
+.boho-page__content h2, .boho-page__content h3, .boho-page__content h4 { font-family: var(--font-heading-family); font-weight: var(--font-heading-weight); line-height: 1.25; margin-top: 2.8rem; }
+.boho-page__content h2 { font-size: 2.4rem; }
+.boho-page__content h3 { font-size: 2rem; }
+.boho-page__content h4 { font-size: 1.7rem; }
+.boho-page__content ul, .boho-page__content ol { padding-inline-start: 2.2rem; }
+.boho-page__content li + li { margin-top: 0.6rem; }
+.boho-page__content a { color: inherit; text-underline-offset: 0.25em; }
+.boho-page__content table { display: block; max-width: 100%; overflow-x: auto; }
+.boho-page__content img { display: block; margin-block: 1.6rem; }
+.boho-page__content { overflow-wrap: anywhere; }

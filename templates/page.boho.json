@@ -1,0 +1,10 @@
+{
+  "layout": "theme.boho",
+  "sections": {
+    "main": {
+      "type": "boho-rich-page",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

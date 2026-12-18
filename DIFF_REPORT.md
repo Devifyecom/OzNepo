@@ -7,11 +7,11 @@ Theme files in this project compared, byte for byte, with the backup taken befor
 | | Files |
 |---|---|
 | Existing files, unchanged | 618 |
-| Existing files, changed by this project | 9 (each approved first, shown below) |
+| Existing files, changed by this project | 10 (each approved first, shown below) |
 | Existing files, deleted or renamed | 0 |
 | New files, all with `boho` in the name | 71 |
 
-## The nine changed files
+## The ten changed files
 
 The two template changes were made at go-live preparation, after approval. Originals are saved in `../theme-backup-before-go-live/`.
 
@@ -21,6 +21,7 @@ The two template changes were made at go-live preparation, after approval. Origi
 - `templates/cart.json`, `templates/search.json`, `templates/page.contact.json` (18 Dec 2026): contents replaced with those of `cart.boho.json`, `search.boho.json` and `page.boho-contact.json`. Originals saved in `../theme-backup-before-go-live/cart-search-contact/`
 - `templates/collection.json` (18 Dec 2026): contents replaced with those of `collection.boho.json`. Original saved in `../theme-backup-before-go-live/collection/`
 - `templates/list-collections.json` (18 Dec 2026): contents replaced with those of `list-collections.boho.json`. Original saved in `../theme-backup-before-go-live/list-collections/`
+- `templates/page.json` (18 Dec 2026): contents replaced with those of `page.boho.json`. Original saved in `../theme-backup-before-go-live/page-json/`
 
 Files edited by other people in the Shopify theme editor after this project's first push (`templates/index.json` section visibility, `sections/header-group.json`) are theirs and are not counted here.
 
