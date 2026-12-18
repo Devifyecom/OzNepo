@@ -183,6 +183,7 @@ Uploaded 17 Dec 2026 as **OzNepo Boho Preview** (unpublished, ID `193266614585`,
 | 17 Dec 2026 | `locales/en.default.json` | One insertion directly after the opening `{`: a `"boho":{...},` block with 7 labels. Diff shown and approved first. Verified that removing the block reproduces the backup byte for byte | Delete the `"boho":{...},` block, or copy `theme-backup/locales/en.default.json` back if nothing else has changed in the file since. Do this only after removing the `boho-` files, which use these labels |
 | 17 Dec 2026 | `templates/index.json` | Replaced with the contents of `index.boho.json`. Diff shown and approved first | Copy back from `../theme-backup-before-go-live/project-folder/templates/` (the preview theme's previous copy is in `preview-theme/templates/` next to it) |
 | 17 Dec 2026 | `templates/404.json` | Replaced with the contents of `404.boho.json`. Diff shown and approved first | Copy back from `../theme-backup-before-go-live/project-folder/templates/` |
+| 18 Dec 2026 | `templates/product.json` | Replaced with the contents of `product.boho.json`, so every product on the default template gets the new design. Diff shown and approved first. Removes the old product box blocks (quantity breaks, cross-sells, order timeline, hardcoded review blocks), and the old editorial story, testimonials and app sections | Copy back `../theme-backup-before-go-live/product-json/product.json.live-from-github` (the version on GitHub just before the change), or `git revert` the commit |
 
 ## Rollback
 
