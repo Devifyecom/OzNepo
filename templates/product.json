@@ -1,48 +1,81 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "theme.boho",
   "sections": {
     "main": {
       "type": "boho-main-product",
       "blocks": {
-        "rating": {
-          "type": "rating",
-          "settings": {}
-        },
         "title": {
           "type": "title",
           "settings": {}
         },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
         "price": {
           "type": "price",
-          "settings": {}
+          "settings": {
+            "savings_label": "You save"
+          }
         },
         "subheadline": {
           "type": "subheadline",
-          "settings": {}
+          "settings": {
+            "fallback": ""
+          }
         },
         "benefits": {
           "type": "benefits",
-          "settings": {}
+          "settings": {
+            "fallback": ""
+          }
         },
         "variants": {
           "type": "variants",
-          "settings": {}
+          "settings": {
+            "size_guide_label": "Size guide",
+            "size_guide": ""
+          }
         },
         "inventory": {
           "type": "inventory",
-          "settings": {}
+          "settings": {
+            "threshold": 5,
+            "text": "Only [count] left"
+          }
         },
         "buy": {
           "type": "buy",
-          "settings": {}
+          "settings": {
+            "show_buy_now": true,
+            "one_time_label": "One-time purchase"
+          }
         },
         "delivery": {
           "type": "delivery",
-          "settings": {}
+          "settings": {
+            "min_days": 0,
+            "max_days": 0,
+            "text": "Estimated delivery: [from] to [to]"
+          }
         },
         "trust": {
           "type": "trust",
-          "settings": {}
+          "settings": {
+            "secure_text": "Secure checkout",
+            "shipping_text": "",
+            "returns_text": "",
+            "handmade_text": "Handmade"
+          }
         },
         "payments": {
           "type": "payments",
@@ -53,35 +86,44 @@
           "settings": {
             "source": "description",
             "heading": "Description",
-            "open": true
+            "open": true,
+            "fallback": ""
           }
         },
         "materials": {
           "type": "accordion",
           "settings": {
             "source": "materials",
-            "heading": "Materials & care"
+            "heading": "Materials & care",
+            "open": false,
+            "fallback": ""
           }
         },
         "dimensions": {
           "type": "accordion",
           "settings": {
             "source": "dimensions",
-            "heading": "Size & dimensions"
+            "heading": "Size & dimensions",
+            "open": false,
+            "fallback": ""
           }
         },
         "shipping": {
           "type": "accordion",
           "settings": {
             "source": "shipping",
-            "heading": "Shipping & returns"
+            "heading": "Shipping & returns",
+            "open": false,
+            "fallback": ""
           }
         },
         "artisan": {
           "type": "accordion",
           "settings": {
             "source": "artisan",
-            "heading": "The artisan story"
+            "heading": "The artisan story",
+            "open": false,
+            "fallback": ""
           }
         }
       },
@@ -103,7 +145,11 @@
         "shipping",
         "artisan"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "show_breadcrumbs": true,
+        "zoom_label": "View larger image"
+      }
     },
     "why": {
       "type": "boho-pdp-features",
@@ -138,7 +184,11 @@
         "r2",
         "r3"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "eyebrow": "Why you'll love it",
+        "heading": "The kind of piece that becomes yours"
+      }
     },
     "compare": {
       "type": "boho-pdp-comparison",
@@ -182,27 +232,59 @@
         "c3",
         "c4"
       ],
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "title_contains": "Bag Pack",
+        "eyebrow": "Why hemp",
+        "heading": "Hemp or synthetic?",
+        "text": "",
+        "column_a": "Hemp",
+        "column_b": "Synthetic"
+      }
     },
     "reviews": {
       "type": "boho-pdp-reviews",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "heading": "In their words",
+        "editor_hint": "Add your reviews app's block here. This section stays hidden on your store until you do."
+      }
     },
     "faq": {
       "type": "boho-pdp-faq",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "eyebrow": "Good to know",
+        "heading": "Questions, answered",
+        "editor_hint": "Add questions here, or to a product's boho.faq metafield. Hidden on your store while empty."
+      }
     },
     "complementary": {
       "type": "boho-complete-the-look",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "limit": 4,
+        "eyebrow": "Better together",
+        "heading": "Complete the look"
+      }
     },
     "related": {
       "type": "boho-related-products",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "limit": 3,
+        "eyebrow": "Keep wandering",
+        "heading": "You may also love"
+      }
     },
     "recent": {
       "type": "boho-recently-viewed",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "limit": 4,
+        "eyebrow": "Still thinking it over?",
+        "heading": "Recently viewed"
+      }
     }
   },
   "order": [
