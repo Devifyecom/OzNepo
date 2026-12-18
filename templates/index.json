@@ -113,6 +113,7 @@
         "categories-4",
         "categories-3"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "eyebrow": "Shop by category",
