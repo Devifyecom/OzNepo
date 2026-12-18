@@ -253,6 +253,7 @@
     },
     "reviews": {
       "type": "boho-pdp-reviews",
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "heading": "In their words",
@@ -261,6 +262,19 @@
     },
     "faq": {
       "type": "boho-pdp-faq",
+      "blocks": {
+        "question_dUkKCK": {
+          "type": "question",
+          "settings": {
+            "question": "k",
+            "answer": "k"
+          }
+        }
+      },
+      "block_order": [
+        "question_dUkKCK"
+      ],
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "eyebrow": "Good to know",
