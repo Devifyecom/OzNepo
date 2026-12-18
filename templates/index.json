@@ -209,15 +209,15 @@
         "hotspot_wXzDYH": {
           "type": "hotspot",
           "settings": {
-            "product": "natural-bag-pack-oznepo",
-            "x": 50,
-            "y": 50
+            "product": "yellow-green-bag-pack-oznepo-copy",
+            "x": 55,
+            "y": 80
           }
         },
         "hotspot_JAyHzJ": {
           "type": "hotspot",
           "settings": {
-            "product": "yellow-green-bag-pack-oznepo-copy",
+            "product": "natural-bag-pack-oznepo",
             "x": 75,
             "y": 55
           }
