@@ -1,0 +1,10 @@
+{
+  "layout": "theme.boho",
+  "sections": {
+    "main": {
+      "type": "boho-list-collections",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

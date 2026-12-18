@@ -374,7 +374,7 @@
         {{ 'boho-collection.css' | asset_url | stylesheet_tag }}
       {%- when 'product' -%}
         {{ 'boho-product.css' | asset_url | stylesheet_tag }}
-      {%- when 'page', '404' -%}
+      {%- when 'page', '404', 'list-collections' -%}
         {{ 'boho-home.css' | asset_url | stylesheet_tag }}
         {{ 'boho-pages.css' | asset_url | stylesheet_tag }}
       {%- when 'cart', 'search' -%}

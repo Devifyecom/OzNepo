@@ -94,3 +94,10 @@ boho-cart-page[data-busy] .boho-cartpage__grid { opacity: 0.6; transition: opaci
 boho-cart-page { display: block; }
 .boho-contact__field .boho-input, .boho-cartpage__note .boho-input, .boho-search__form .boho-input, .boho-404__search .boho-input { width: 100%; }
 .boho-contact__fields, .boho-contact__form > div, .boho-cartpage__note { width: 100%; }
+
+/* Collection list page */
+.boho-listcol__grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.boho-listcol__grid > li { flex: 0 1 calc(50% - 0.6rem); min-width: 0; }
+@media screen and (min-width: 990px) { .boho-listcol__grid > li { flex-basis: calc(25% - 1.8rem); } }
+.boho-listcol__head { margin-bottom: 3.2rem; }
+.boho-listcol__count { font-size: 1.3rem; color: rgba(var(--color-foreground), 0.7); text-align: center; margin-top: -0.4rem; }

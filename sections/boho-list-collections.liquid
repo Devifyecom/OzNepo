@@ -1,0 +1,82 @@
+{%- comment -%} All collections as arch tiles, like the homepage categories. Empty collections are skipped. {%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign hidden = s.hidden_handles | downcase | remove: ' '
+  assign hidden_list = hidden | split: ','
+-%}
+<div class="boho-section boho-section--compact boho-texture color-{{ s.color_scheme }} gradient">
+  <div class="boho-container">
+    {%- if s.show_breadcrumbs -%}
+      {%- render 'boho-breadcrumbs' -%}
+    {%- endif -%}
+    <div class="boho-stack boho-stack--center boho-listcol__head">
+      {%- if s.eyebrow != blank -%}<p class="boho-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="boho-heading boho-heading--xl">{{ s.heading | escape }}</h1>
+      {%- if s.text != blank -%}<p class="boho-text boho-measure">{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+
+    {%- paginate collections by 24 -%}
+      <ul class="boho-cats boho-listcol__grid" role="list">
+        {%- for col in collections -%}
+          {%- unless col.products_count == 0 or hidden_list contains col.handle -%}
+            {%- assign img = col.image | default: col.products.first.featured_media.preview_image -%}
+            <li>
+              <a class="boho-cats__tile" href="{{ col.url }}">
+                <span class="boho-arch-frame">
+                  <span class="boho-media boho-media--arch boho-media--portrait">
+                    {%- render 'boho-image', image: img, sizes: '(min-width: 990px) 25vw, 50vw', decorative: true, eager: forloop.first -%}
+                  </span>
+                </span>
+                <span class="boho-cats__label">{{ col.title | escape }}</span>
+                {%- if s.show_count -%}
+                  <span class="boho-listcol__count">{{ col.products_count }} {% if col.products_count == 1 %}{{ s.item_label | escape }}{% else %}{{ s.items_label | escape }}{% endif %}</span>
+                {%- endif -%}
+              </a>
+            </li>
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="boho-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+          {%- if paginate.previous -%}
+            <a class="boho-pagination__link" href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">{%- render 'boho-icon', name: 'chevron-down', class: 'boho-pagination__prev' -%}</a>
+          {%- endif -%}
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}
+              <a class="boho-pagination__link" href="{{ part.url }}">{{ part.title }}</a>
+            {%- elsif part.title == paginate.current_page -%}
+              <span class="boho-pagination__link boho-pagination__link--current" aria-current="page">{{ part.title }}</span>
+            {%- else -%}
+              <span class="boho-pagination__gap">{{ part.title }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if paginate.next -%}
+            <a class="boho-pagination__link" href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">{%- render 'boho-icon', name: 'chevron-down', class: 'boho-pagination__next' -%}</a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% comment %} Image comes from the collection, then its first product. Hide a collection by its handle in the section settings. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho collection list",
+  "tag": "section",
+  "enabled_on": { "templates": ["list-collections"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Browse" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Collections" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Pick a corner of the shop and take your time." },
+    { "type": "checkbox", "id": "show_count", "label": "Show product count", "default": true },
+    { "type": "text", "id": "item_label", "label": "Label for one product", "default": "product" },
+    { "type": "text", "id": "items_label", "label": "Label for several products", "default": "products" },
+    { "type": "text", "id": "hidden_handles", "label": "Hide these collections", "info": "Collection handles, separated by commas. Empty collections are always hidden." }
+  ],
+  "presets": [{ "name": "Boho collection list" }]
+}
+{% endschema %}
