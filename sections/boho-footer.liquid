@@ -59,7 +59,7 @@
             <h3 class="boho-eyebrow" id="BohoFooterNav-{{ block.id }}">{{ block.settings.heading | default: block.settings.menu.title | escape }}</h3>
             <ul class="boho-footer__links" role="list">
               {%- for link in block.settings.menu.links -%}
-                <li><a class="boho-footer__link" href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+                <li><a class="boho-footer__link" href="{%- render 'boho-policy-url', url: link.url -%}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
               {%- endfor -%}
             </ul>
           </nav>
@@ -112,7 +112,7 @@
         <ul class="boho-footer__policies" role="list">
           {%- for policy in shop.policies -%}
             {%- if policy != blank -%}
-              <li><a class="boho-footer__link" href="{{ policy.url }}">{{ policy.title }}</a></li>
+              <li><a class="boho-footer__link" href="{%- render 'boho-policy-url', url: policy.url -%}">{{ policy.title }}</a></li>
             {%- endif -%}
           {%- endfor -%}
         </ul>

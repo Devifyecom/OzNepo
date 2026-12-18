@@ -234,10 +234,10 @@
                       {%- when 'shipping' -%}
                         {{ block.settings.fallback }}
                         {%- if shop.shipping_policy.body != blank -%}
-                          <p><a href="{{ shop.shipping_policy.url }}">{{ shop.shipping_policy.title }}</a></p>
+                          <p><a href="{%- render 'boho-policy-url', url: shop.shipping_policy.url -%}">{{ shop.shipping_policy.title }}</a></p>
                         {%- endif -%}
                         {%- if shop.refund_policy.body != blank -%}
-                          <p><a href="{{ shop.refund_policy.url }}">{{ shop.refund_policy.title }}</a></p>
+                          <p><a href="{%- render 'boho-policy-url', url: shop.refund_policy.url -%}">{{ shop.refund_policy.title }}</a></p>
                         {%- endif -%}
                       {%- when 'artisan' -%}
                         {%- if mf.artisan_story.value != blank -%}

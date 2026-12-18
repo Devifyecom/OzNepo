@@ -1,0 +1,19 @@
+{%- comment -%}
+  Prints the address for a policy link. If a regular Page with the same handle as the policy exists
+  (for example /pages/privacy-policy), that Page is used, because it gets the Boho layout.
+  Otherwise the normal /policies/ address is printed, so nothing breaks while the Pages are missing.
+  Usage: {% render 'boho-policy-url', url: policy.url %}
+{%- endcomment -%}
+{%- liquid
+  assign boho_out = url
+  if url contains '/policies/'
+    assign boho_handle = url | split: '/policies/' | last | split: '?' | first | split: '#' | first
+    if boho_handle != blank
+      assign boho_page = pages[boho_handle]
+      if boho_page != blank and boho_page.content != blank
+        assign boho_out = boho_page.url
+      endif
+    endif
+  endif
+-%}
+{{- boho_out -}}

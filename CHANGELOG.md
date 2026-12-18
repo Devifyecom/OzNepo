@@ -206,3 +206,13 @@ Uploaded 17 Dec 2026 as **OzNepo Boho Preview** (unpublished, ID `193266614585`,
 3. Delete the project documents listed above if you don't want to keep them.
 4. Undo the approved edit to `locales/en.default.json` (see "Approved edits to existing files").
 5. Confirm: `diff -r /Users/apple/Desktop/OzNepo /Users/apple/Desktop/theme-backup` prints nothing for theme files (add `-x .git` to ignore git history; see the go-live note about `index.json`).
+
+## Policy pages (18 Dec 2026)
+
+Shopify renders `/policies/...` itself with `layout/theme.liquid`, and a theme cannot change that, so those five pages keep the old header and footer. Option A: each policy becomes a regular Page that uses the Boho page template.
+
+- New `snippets/boho-policy-url.liquid`: prints the Page address (`/pages/<policy handle>`) when a Page with that handle exists and has content, otherwise the normal `/policies/` address.
+- `sections/boho-footer.liquid` (menu links and the bottom policy row) and `sections/boho-main-product.liquid` (shipping and returns links) use it. Both are Boho files created by this project. No existing theme file changed.
+- Until the Pages exist nothing changes for shoppers (checked on the preview theme: all links stay on `/policies/`).
+- Paste-ready policy text and steps are in `~/Desktop/OzNepo-policy-pages/` (outside this public repository).
+- To undo: delete the Pages in Admin, or restore the four lines in the two sections to `{{ policy.url }}` style links.
