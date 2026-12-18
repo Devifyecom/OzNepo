@@ -63,7 +63,7 @@
         "buy": {
           "type": "buy",
           "settings": {
-            "show_buy_now": true,
+            "show_buy_now": false,
             "one_time_label": "One-time purchase"
           }
         },
