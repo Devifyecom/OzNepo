@@ -206,10 +206,18 @@
             "y": 45
           }
         },
-        "look-3": {
+        "hotspot_wXzDYH": {
           "type": "hotspot",
           "settings": {
             "product": "natural-bag-pack-oznepo",
+            "x": 50,
+            "y": 50
+          }
+        },
+        "hotspot_JAyHzJ": {
+          "type": "hotspot",
+          "settings": {
+            "product": "yellow-green-bag-pack-oznepo-copy",
             "x": 75,
             "y": 55
           }
@@ -218,7 +226,8 @@
       "block_order": [
         "look-1",
         "look-2",
-        "look-3"
+        "hotspot_wXzDYH",
+        "hotspot_JAyHzJ"
       ],
       "settings": {
         "color_scheme": "",
