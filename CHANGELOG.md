@@ -157,6 +157,14 @@ Compared the live theme (`188161524025`) with the preview theme on 17 Dec 2026: 
 - Tested on the preview at the normal homepage URL and a missing URL: new pages render, missing URLs still return status 404, add to cart works, no sideways scroll at 375, 768, 1024 or 1440px.
 - Not published. The store owner publishes.
 
+## Phase 9: cart, search and contact pages (18 Dec 2026)
+
+New files: `sections/boho-main-cart.liquid`, `sections/boho-search.liquid`, `sections/boho-contact.liquid`, `assets/boho-cart-page.js`, `templates/cart.boho.json`, `templates/search.boho.json`, `templates/page.boho-contact.json`. Changed boho files: `assets/boho-pages.css` (page styles), `layout/theme.boho.liquid` (loads them on cart and search).
+
+Tested on the preview theme: cart quantities, remove, note and drawer sync; search results, no results, blank and escaped markup; contact form fields identical to the old page (not submitted, to avoid emailing the store); no sideways scroll at 375, 768, 1024 and 1440px; axe-core 0 violations. The contact form was not submitted.
+
+Known difference: the new search page has no filters or sorting.
+
 ## Go-live note for the 404 page
 
 Shopify always serves `templates/404.json` for missing URLs and ignores `?view=`. Making the new 404 live means replacing the contents of `404.json` with those of `404.boho.json`. That is an edit to an existing file and needs separate approval.
@@ -184,6 +192,9 @@ Uploaded 17 Dec 2026 as **OzNepo Boho Preview** (unpublished, ID `193266614585`,
 | 17 Dec 2026 | `templates/index.json` | Replaced with the contents of `index.boho.json`. Diff shown and approved first | Copy back from `../theme-backup-before-go-live/project-folder/templates/` (the preview theme's previous copy is in `preview-theme/templates/` next to it) |
 | 17 Dec 2026 | `templates/404.json` | Replaced with the contents of `404.boho.json`. Diff shown and approved first | Copy back from `../theme-backup-before-go-live/project-folder/templates/` |
 | 18 Dec 2026 | `templates/product.json` | Replaced with the contents of `product.boho.json`, so every product on the default template gets the new design. Diff shown and approved first. Removes the old product box blocks (quantity breaks, cross-sells, order timeline, hardcoded review blocks), and the old editorial story, testimonials and app sections | Copy back `../theme-backup-before-go-live/product-json/product.json.live-from-github` (the version on GitHub just before the change), or `git revert` the commit |
+| 18 Dec 2026 | `templates/cart.json` | Replaced with the contents of `cart.boho.json`. Removes the old cart items and footer sections and the hardcoded green checkout button color. Diff shown and approved first | Copy back `../theme-backup-before-go-live/cart-search-contact/cart.json.live-from-github` |
+| 18 Dec 2026 | `templates/search.json` | Replaced with the contents of `search.boho.json`. The new search page has no filters or sort | Copy back `.../search.json.live-from-github` |
+| 18 Dec 2026 | `templates/page.contact.json` | Replaced with the contents of `page.boho-contact.json` | Copy back `.../page.contact.json.live-from-github` |
 
 ## Rollback
 

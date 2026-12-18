@@ -1,0 +1,34 @@
+{
+  "layout": "theme.boho",
+  "sections": {
+    "main": {
+      "type": "boho-contact",
+      "blocks": {
+        "reply": {
+          "type": "info",
+          "settings": {
+            "icon": "hand",
+            "title": "How fast we reply",
+            "text": "We generally respond within 24–48 hours. If you don't hear from us in that time, please write again, as your message may have landed in your spam folder."
+          }
+        },
+        "order": {
+          "type": "info",
+          "settings": {
+            "icon": "bag",
+            "title": "About an order?",
+            "text": "Include your order number and the email you used at checkout, and we'll find it faster."
+          }
+        }
+      },
+      "block_order": [
+        "reply",
+        "order"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,204 @@
+{%- comment -%}
+  Cart page. Works without JavaScript (a normal cart form). boho-cart-page.js updates it in place
+  through the Section Rendering API, and keeps the header count and the cart drawer in step.
+{%- endcomment -%}
+{{ 'boho-cart.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'boho-cart-page.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = section.settings
+  assign boho_threshold = 0
+  assign boho_entries = s.shipping_thresholds | upcase | remove: ' ' | split: ','
+  for entry in boho_entries
+    assign boho_pair = entry | split: ':'
+    if boho_pair[0] == cart.currency.iso_code
+      assign boho_threshold = boho_pair[1] | times: 100 | round
+    endif
+  endfor
+-%}
+<boho-cart-page
+  class="boho-section boho-texture color-{{ s.color_scheme }} gradient"
+  data-section-id="{{ section.id }}"
+  data-drawer-id="boho-cart-drawer"
+  data-change-url="{{ routes.cart_change_url }}"
+  data-update-url="{{ routes.cart_update_url }}"
+  data-error="{{ 'sections.cart.cart_error' | t | escape }}"
+>
+  <div class="boho-container">
+    <form class="boho-cartpage" action="{{ routes.cart_url }}" method="post" novalidate>
+      <div data-cart-page-content data-count="{{ cart.item_count }}">
+        <div class="boho-cartpage__head">
+          <h1 class="boho-heading boho-heading--xl">
+            {{ s.heading | escape }}
+            {%- if cart.item_count > 0 %} <span class="boho-cart__head-count">({{ cart.item_count }})</span>{% endif -%}
+          </h1>
+          {%- if cart.item_count > 0 -%}
+            <a class="boho-link" href="{{ s.continue_link | default: routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+          {%- endif -%}
+        </div>
+
+        <p class="boho-message boho-cart__error" role="alert" data-cart-error hidden></p>
+
+        {%- if cart.item_count == 0 -%}
+          <div class="boho-cart__empty boho-stack boho-stack--center boho-cartpage__empty">
+            {%- render 'boho-icon', name: 'bag', class: 'boho-icon--lg' -%}
+            <p class="boho-heading boho-heading--md">{{ s.empty_heading | escape }}</p>
+            <p class="boho-text">{{ s.empty_text | escape }}</p>
+            <a class="boho-btn" href="{{ s.continue_link | default: routes.all_products_collection_url }}">{{ s.empty_button | escape }}</a>
+          </div>
+          {%- assign boho_more = s.empty_collection.products -%}
+          {%- if boho_more.size > 0 -%}
+            <div class="boho-cartpage__more">
+              <h2 class="boho-heading boho-heading--md">{{ s.empty_collection_heading | escape }}</h2>
+              <ul class="boho-cartpage__products" role="list">
+                {%- for product in boho_more limit: 4 -%}
+                  <li>{%- render 'boho-product-card', product: product -%}</li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="boho-cartpage__grid">
+            <div class="boho-cartpage__main">
+              {%- if boho_threshold > 0 -%}
+                {%- assign boho_remaining = boho_threshold | minus: cart.total_price -%}
+                <div class="boho-cart__shipping">
+                  {%- if boho_remaining > 0 -%}
+                    {%- assign boho_amount = boho_remaining | money -%}
+                    <p class="boho-cart__shipping-text">{{ s.shipping_progress_text | escape | replace: '[amount]', boho_amount }}</p>
+                  {%- else -%}
+                    <p class="boho-cart__shipping-text">{{ s.shipping_done_text | escape }}</p>
+                  {%- endif -%}
+                  <progress class="boho-cart__progress" max="{{ boho_threshold }}" value="{{ cart.total_price | at_most: boho_threshold }}" aria-label="{{ s.shipping_label | escape }}"></progress>
+                </div>
+              {%- endif -%}
+
+              <ul class="boho-cartpage__items" role="list">
+                {%- for item in cart.items -%}
+                  <li class="boho-cartpage__item">
+                    <a class="boho-media boho-media--square boho-cartpage__thumb" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                      {%- render 'boho-image', image: item.image, sizes: '(min-width: 750px) 120px, 88px', decorative: true -%}
+                    </a>
+                    <div class="boho-cartpage__details">
+                      <a class="boho-cart__name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                      {%- unless item.product.has_only_default_variant -%}
+                        <p class="boho-cart__meta">{{ item.variant.title | escape }}</p>
+                      {%- endunless -%}
+                      {%- if item.selling_plan_allocation -%}
+                        <p class="boho-cart__meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                      {%- endif -%}
+                      {%- for property in item.properties -%}
+                        {%- assign boho_first_char = property.first | slice: 0 -%}
+                        {%- if property.last != blank and boho_first_char != '_' -%}
+                          <p class="boho-cart__meta">{{ property.first | escape }}: {{ property.last | escape }}</p>
+                        {%- endif -%}
+                      {%- endfor -%}
+                      {%- for discount in item.line_level_discount_allocations -%}
+                        <p class="boho-cart__meta">{{ discount.discount_application.title | escape }}</p>
+                      {%- endfor -%}
+                      <div class="boho-price boho-cartpage__unit">
+                        {%- if item.original_price > item.final_price -%}
+                          <s class="boho-price__compare">{{ item.original_price | money }}</s>
+                        {%- endif -%}
+                        <span class="boho-price__current">{{ item.final_price | money }}</span>
+                      </div>
+                    </div>
+                    <div class="boho-cartpage__qty">
+                      <div class="boho-qty">
+                        <button class="boho-qty__btn" type="button" data-qty-step="-1" data-key="{{ item.key }}" data-focus-key="minus-{{ item.key }}" aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title | escape }}">
+                          {%- render 'boho-icon', name: 'minus' -%}
+                        </button>
+                        <input class="boho-qty__input" type="number" inputmode="numeric" min="0" name="updates[]" value="{{ item.quantity }}" data-qty-input data-key="{{ item.key }}" data-focus-key="qty-{{ item.key }}" aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}">
+                        <button class="boho-qty__btn" type="button" data-qty-step="1" data-key="{{ item.key }}" data-focus-key="plus-{{ item.key }}" aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title | escape }}">
+                          {%- render 'boho-icon', name: 'plus' -%}
+                        </button>
+                      </div>
+                      <a class="boho-cart__remove" href="{{ item.url_to_remove }}" data-remove data-key="{{ item.key }}" data-focus-key="remove-{{ item.key }}" aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}">{{ s.remove_label | escape }}</a>
+                    </div>
+                    <div class="boho-price boho-cartpage__total">
+                      {%- if item.original_line_price > item.final_line_price -%}
+                        <s class="boho-price__compare">{{ item.original_line_price | money }}</s>
+                      {%- endif -%}
+                      <span class="boho-price__current">{{ item.final_line_price | money }}</span>
+                    </div>
+                  </li>
+                {%- endfor -%}
+              </ul>
+              <noscript><button class="boho-btn boho-btn--secondary" type="submit" name="update">{{ s.update_label | escape }}</button></noscript>
+            </div>
+
+            <aside class="boho-cartpage__summary boho-stack" aria-label="{{ s.summary_heading | escape }}">
+              <h2 class="boho-heading boho-heading--md">{{ s.summary_heading | escape }}</h2>
+              {%- if s.show_note -%}
+                <div class="boho-cartpage__note">
+                  <label class="boho-label" for="BohoCartPageNote">{{ 'sections.cart.note' | t }}</label>
+                  <textarea class="boho-input" id="BohoCartPageNote" name="note" rows="3" data-cart-note data-focus-key="note" placeholder="{{ s.note_placeholder | escape }}">{{ cart.note | escape }}</textarea>
+                </div>
+              {%- endif -%}
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div class="boho-cart__line">
+                  <span>{{ discount.title | escape }}</span>
+                  <span>-{{ discount.total_allocated_amount | money }}</span>
+                </div>
+              {%- endfor -%}
+              <div class="boho-cart__line boho-cart__line--total">
+                <span>{{ 'sections.cart.estimated_total' | t }}</span>
+                <span>{{ cart.total_price | money_with_currency }}</span>
+              </div>
+              <p class="boho-text boho-text--small">
+                {%- if cart.taxes_included -%}
+                  {{ 'sections.cart.taxes_included_shipping_at_checkout_without_policy' | t }}
+                {%- else -%}
+                  {{ 'sections.cart.taxes_at_checkout_shipping_at_checkout_without_policy' | t }}
+                {%- endif -%}
+              </p>
+              <button class="boho-btn boho-btn--full" type="submit" name="checkout" data-focus-key="checkout">{{ 'sections.cart.checkout' | t }}</button>
+              {%- if additional_checkout_buttons -%}
+                <div class="boho-cartpage__wallets">{{ content_for_additional_checkout_buttons }}</div>
+              {%- endif -%}
+              {%- if s.trust_text != blank -%}
+                <p class="boho-cart__trust">
+                  {%- render 'boho-icon', name: 'lock' -%}
+                  <span>{{ s.trust_text | escape }}</span>
+                </p>
+              {%- endif -%}
+              {%- if s.show_payment_icons -%}{%- render 'boho-payment-icons' -%}{%- endif -%}
+            </aside>
+          </div>
+        {%- endif -%}
+      </div>
+    </form>
+  </div>
+</boho-cart-page>
+
+{% comment %} Settings: copy, free shipping bar, order note, empty-cart products. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho cart page",
+  "tag": "section",
+  "enabled_on": { "templates": ["cart"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your bag" },
+    { "type": "url", "id": "continue_link", "label": "Continue shopping link", "info": "Defaults to all products." },
+    { "type": "text", "id": "summary_heading", "label": "Summary heading", "default": "Order summary" },
+    { "type": "text", "id": "remove_label", "label": "Remove link", "default": "Remove" },
+    { "type": "text", "id": "update_label", "label": "Update button (no JavaScript only)", "default": "Update bag" },
+    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": true },
+    { "type": "text", "id": "note_placeholder", "label": "Order note placeholder", "default": "A gift message, or anything we should know" },
+    { "type": "text", "id": "trust_text", "label": "Line under checkout", "default": "Secure checkout, powered by Shopify" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+    { "type": "header", "content": "Free shipping progress bar" },
+    { "type": "text", "id": "shipping_thresholds", "label": "Threshold per currency", "info": "Example: AUD:150, USD:100. Hidden for any currency not listed, and while empty. Set the matching free shipping rate in Settings > Shipping." },
+    { "type": "text", "id": "shipping_progress_text", "label": "Message before the threshold", "default": "You're [amount] away from free shipping" },
+    { "type": "text", "id": "shipping_done_text", "label": "Message after the threshold", "default": "Your order ships free" },
+    { "type": "text", "id": "shipping_label", "label": "Screen reader label", "default": "Progress towards free shipping" },
+    { "type": "header", "content": "Empty cart" },
+    { "type": "text", "id": "empty_heading", "label": "Heading", "default": "Your bag is waiting for a story" },
+    { "type": "text", "id": "empty_text", "label": "Text", "default": "Nothing in here yet. Wander through the collection and see what calls to you." },
+    { "type": "text", "id": "empty_button", "label": "Button", "default": "Start exploring" },
+    { "type": "collection", "id": "empty_collection", "label": "Products to suggest", "info": "Hidden while empty." },
+    { "type": "text", "id": "empty_collection_heading", "label": "Products heading", "default": "Some places to start" }
+  ],
+  "presets": [{ "name": "Boho cart page" }]
+}
+{% endschema %}

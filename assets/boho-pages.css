@@ -20,3 +20,77 @@
 .boho-crumbs__link { display: inline-flex; align-items: center; min-height: 4.4rem; color: rgb(var(--color-foreground)); text-underline-offset: 0.3em; }
 .boho-crumbs__current { color: rgba(var(--color-foreground), 0.78); overflow-wrap: anywhere; }
 .boho-page__solo .boho-btn-row { justify-content: flex-start; }
+
+/* Cart page */
+.boho-cartpage__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.8rem 2rem; margin-bottom: 2.4rem; }
+.boho-cartpage__grid { display: grid; gap: 3.2rem; align-items: start; }
+.boho-cartpage__main { min-width: 0; }
+.boho-cartpage__items { list-style: none; margin: 0; padding: 0; }
+.boho-cartpage__item { display: grid; grid-template-columns: 8.8rem minmax(0, 1fr); grid-template-areas: "thumb details" "qty total"; gap: 1.2rem 1.6rem; align-items: center; padding: 2rem 0; border-bottom: 1px solid rgba(var(--color-foreground), 0.12); }
+.boho-cartpage__thumb { grid-area: thumb; }
+.boho-cartpage__details { grid-area: details; display: grid; gap: 0.4rem; align-self: start; min-width: 0; overflow-wrap: anywhere; }
+.boho-cartpage__qty { grid-area: qty; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.6rem; }
+.boho-cartpage__total { grid-area: total; justify-self: end; }
+.boho-cartpage__unit { font-size: 1.3rem; }
+.boho-cartpage__summary { padding: 2.4rem; border-radius: var(--text-boxes-radius); background-color: rgba(var(--color-foreground), 0.05); color: rgb(var(--color-foreground)); }
+.boho-cartpage__note .boho-input { margin-top: 0.6rem; }
+.boho-cartpage__wallets { min-width: 0; }
+.boho-cartpage__empty { padding-block: 3.2rem; }
+.boho-cartpage__more { margin-top: 4.8rem; }
+.boho-cartpage__more > .boho-heading { text-align: center; margin-bottom: 2.4rem; }
+.boho-cartpage__products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+boho-cart-page[data-busy] .boho-cartpage__grid { opacity: 0.6; transition: opacity 0.2s ease; }
+@media screen and (min-width: 750px) {
+  .boho-cartpage__item { grid-template-columns: 12rem minmax(0, 1fr) auto auto; grid-template-areas: "thumb details qty total"; gap: 2rem; }
+  .boho-cartpage__details { align-self: center; }
+  .boho-cartpage__total { min-width: 8rem; }
+  .boho-cartpage__products { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.2rem 2rem; }
+}
+@media screen and (min-width: 990px) {
+  .boho-cartpage__grid { grid-template-columns: minmax(0, 1fr) 38rem; gap: 4.8rem; }
+  .boho-cartpage__summary { position: sticky; top: 10rem; }
+}
+
+/* Search page */
+.boho-search__head { margin-bottom: 3.2rem; }
+.boho-search__form { display: grid; gap: 1rem; width: 100%; max-width: 52rem; margin: 0; }
+.boho-search__others { list-style: none; margin: 4rem auto 0; padding: 0; max-width: 72rem; display: grid; gap: 2.4rem; }
+.boho-search__other { display: grid; gap: 0.6rem; padding-bottom: 2.4rem; border-bottom: 1px solid rgba(var(--color-foreground), 0.12); }
+.boho-search__other-title { text-decoration: none; overflow-wrap: anywhere; }
+.boho-search__other-title:hover { text-decoration: underline; }
+.boho-search__suggested { margin-top: 4.8rem; }
+.boho-search__suggested-heading { text-align: center; margin-bottom: 2.4rem; }
+.boho-pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem; margin-top: 4rem; }
+.boho-pagination__link, .boho-pagination__gap { display: inline-flex; align-items: center; justify-content: center; min-width: 4.4rem; min-height: 4.4rem; padding: 0 0.8rem; border-radius: var(--buttons-radius); color: rgb(var(--color-foreground)); text-decoration: none; }
+.boho-pagination__link:hover { background-color: rgba(var(--color-foreground), 0.08); }
+.boho-pagination__link--current { background-color: rgb(var(--color-button)); color: rgb(var(--color-button-text)); }
+.boho-pagination__prev { transform: rotate(90deg); }
+.boho-pagination__next { transform: rotate(-90deg); }
+@media screen and (min-width: 750px) {
+  .boho-search__form { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* Contact page */
+.boho-contact__head { margin-bottom: 3.2rem; }
+.boho-contact__content { margin: 0 auto 3.2rem; overflow-wrap: break-word; }
+.boho-contact__grid { display: grid; gap: 3.2rem; align-items: start; max-width: 96rem; margin-inline: auto; }
+.boho-contact__grid--solo { max-width: 64rem; }
+.boho-contact__form { margin: 0; min-width: 0; }
+.boho-contact__fields { display: grid; gap: 1.6rem; }
+.boho-contact__field { min-width: 0; }
+.boho-contact__field .boho-input { margin-top: 0.6rem; }
+.boho-contact__errors { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.boho-contact__info { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4rem; }
+.boho-contact__item { display: grid; gap: 0.8rem; justify-items: start; padding: 2.4rem; border-radius: var(--text-boxes-radius); background-color: rgba(var(--color-foreground), 0.05); color: rgb(var(--color-foreground)); }
+@media screen and (min-width: 750px) {
+  .boho-contact__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .boho-contact__field--wide { grid-column: 1 / -1; }
+}
+@media screen and (min-width: 990px) {
+  .boho-contact__grid:not(.boho-contact__grid--solo) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 4.8rem; }
+}
+
+/* Fixes found in testing: custom elements are inline by default, and form fields must fill their column. */
+boho-cart-page { display: block; }
+.boho-contact__field .boho-input, .boho-cartpage__note .boho-input, .boho-search__form .boho-input, .boho-404__search .boho-input { width: 100%; }
+.boho-contact__fields, .boho-contact__form > div, .boho-cartpage__note { width: 100%; }

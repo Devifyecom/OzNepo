@@ -377,6 +377,8 @@
       {%- when 'page', '404' -%}
         {{ 'boho-home.css' | asset_url | stylesheet_tag }}
         {{ 'boho-pages.css' | asset_url | stylesheet_tag }}
+      {%- when 'cart', 'search' -%}
+        {{ 'boho-pages.css' | asset_url | stylesheet_tag }}
     {%- endcase -%}
 
     <script>

@@ -1,0 +1,14 @@
+{
+  "layout": "theme.boho",
+  "sections": {
+    "main": {
+      "type": "boho-main-cart",
+      "settings": {
+        "empty_collection": "shop"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -6,18 +6,19 @@ Theme files in this project compared, byte for byte, with the backup taken befor
 
 | | Files |
 |---|---|
-| Existing files, unchanged | 622 |
-| Existing files, changed by this project | 4 (each approved first, shown below) |
+| Existing files, unchanged | 618 |
+| Existing files, changed by this project | 7 (each approved first, shown below) |
 | Existing files, deleted or renamed | 0 |
-| New files, all with `boho` in the name | 64 |
+| New files, all with `boho` in the name | 71 |
 
-## The four changed files
+## The seven changed files
 
 The two template changes were made at go-live preparation, after approval. Originals are saved in `../theme-backup-before-go-live/`.
 
 - `templates/index.json`: contents replaced with those of `templates/index.boho.json` (the new homepage)
 - `templates/404.json`: contents replaced with those of `templates/404.boho.json` (the new 404 page)
 - `templates/product.json` (18 Dec 2026): contents replaced with those of `templates/product.boho.json`. Original saved in `../theme-backup-before-go-live/product-json/`
+- `templates/cart.json`, `templates/search.json`, `templates/page.contact.json` (18 Dec 2026): contents replaced with those of `cart.boho.json`, `search.boho.json` and `page.boho-contact.json`. Originals saved in `../theme-backup-before-go-live/cart-search-contact/`
 
 Files edited by other people in the Shopify theme editor after this project's first push (`templates/index.json` section visibility, `sections/header-group.json`) are theirs and are not counted here.
 

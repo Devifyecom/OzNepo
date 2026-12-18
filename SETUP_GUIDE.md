@@ -223,7 +223,8 @@ Ranked by likely effect on sales for the effort. None of these is a promised win
 
 So nothing surprises you after launch:
 
-- **These pages keep the old design**, including the old header and footer: cart page (`/cart`), search results, contact, blog, policy pages, the all-collections list, customer account pages and anything built in GemPages or PageFly. Checkout is Shopify's own and is unaffected.
+- **These pages keep the old design**, including the old header and footer: blog, policy pages, the all-collections list, customer account pages and anything built in GemPages or PageFly. Checkout is Shopify's own and is unaffected. (The cart, search and contact pages got the new design on 18 Dec 2026.)
+- **Search results** have no filters or sorting.
 - **The quantity-discount bundles** on your current product template are not in the new product template.
 - **Translations:** the new text is in English. Other languages show English until you translate them with Shopify's free Translate & Adapt app.
 - **One preview-only template**, `page.boho-404`, exists so you could see the 404 design. Don't assign it to a page. It can be deleted after go-live.
