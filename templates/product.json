@@ -279,6 +279,7 @@
     },
     "related": {
       "type": "boho-related-products",
+      "disabled": true,
       "settings": {
         "color_scheme": "",
         "limit": 3,
