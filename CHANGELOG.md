@@ -195,6 +195,7 @@ Uploaded 17 Dec 2026 as **OzNepo Boho Preview** (unpublished, ID `193266614585`,
 | 18 Dec 2026 | `templates/cart.json` | Replaced with the contents of `cart.boho.json`. Removes the old cart items and footer sections and the hardcoded green checkout button color. Diff shown and approved first | Copy back `../theme-backup-before-go-live/cart-search-contact/cart.json.live-from-github` |
 | 18 Dec 2026 | `templates/search.json` | Replaced with the contents of `search.boho.json`. The new search page has no filters or sort | Copy back `.../search.json.live-from-github` |
 | 18 Dec 2026 | `templates/page.contact.json` | Replaced with the contents of `page.boho-contact.json` | Copy back `.../page.contact.json.live-from-github` |
+| 18 Dec 2026 | `templates/collection.json` | Replaced with the contents of `collection.boho.json` (filters, sort, quick view, promo tile, SEO text). Diff shown and approved first. Old numbered pagination became a Show me more button | Copy back from `../theme-backup-before-go-live/collection/collection.json.live-from-github` and push |
 
 ## Rollback
 
