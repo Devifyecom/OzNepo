@@ -86,24 +86,24 @@
           "type": "category",
           "settings": {
             "collection": "shop",
-            "label": "Ring",
-            "image": "shopify://shop_images/990711470430.jpg"
+            "label": "Green Bagpack",
+            "image": "shopify://shop_images/ChatGPT_Image_Jul_13_2026_05_33_53_PM.png"
           }
         },
         "categories-4": {
           "type": "category",
           "settings": {
-            "collection": "boho",
-            "label": "Jewelry",
-            "image": "shopify://shop_images/2620667497212.jpg"
+            "collection": "shop",
+            "label": "Blue Bagpack",
+            "image": "shopify://shop_images/merochittra-03073_resized.jpg"
           }
         },
         "categories-3": {
           "type": "category",
           "settings": {
             "collection": "frontpage",
-            "label": "Fashion",
-            "image": "shopify://shop_images/2857194636252.jpg"
+            "label": "Natural Bagpack",
+            "image": "shopify://shop_images/resized_image.png"
           }
         }
       },
