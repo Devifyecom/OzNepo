@@ -260,6 +260,14 @@
         "editor_hint": "Add your reviews app's block here. This section stays hidden on your store until you do."
       }
     },
+    "wall": {
+      "type": "boho-testimonials",
+      "settings": {}
+    },
+    "invite": {
+      "type": "boho-review-invite",
+      "settings": {}
+    },
     "faq": {
       "type": "boho-pdp-faq",
       "blocks": {
@@ -316,6 +324,8 @@
     "why",
     "compare",
     "reviews",
+    "wall",
+    "invite",
     "faq",
     "complementary",
     "related",

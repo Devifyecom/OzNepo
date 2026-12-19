@@ -253,6 +253,7 @@
     },
     "lumin_review_JpKrdi": {
       "type": "Lumin-review",
+      "disabled": true,
       "blocks": {
         "rating_summary_KM6gbm": {
           "type": "rating_summary",

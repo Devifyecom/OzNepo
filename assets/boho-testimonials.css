@@ -13,3 +13,14 @@
 .boho-testi__meta { display: grid; gap: 0.2rem; min-width: 0; }
 .boho-testi__name { font-weight: 600; }
 .boho-testi__product { color: inherit; text-underline-offset: 0.25em; }
+
+/* Review invite (write a review) */
+.boho-invite { max-width: 56rem; margin-inline: auto; }
+.boho-invite__form { width: 100%; }
+.boho-invite__details { width: 100%; }
+.boho-invite__summary { display: inline-flex; list-style: none; cursor: pointer; }
+.boho-invite__summary::-webkit-details-marker { display: none; }
+.boho-invite__details[open] > .boho-invite__summary { margin-bottom: 2.4rem; }
+.boho-invite__fields { display: grid; gap: 1.6rem; width: 100%; text-align: start; }
+.boho-invite__fields .boho-input { width: 100%; margin-top: 0.6rem; box-sizing: border-box; }
+.boho-invite__fields .boho-btn-row { justify-content: center; }

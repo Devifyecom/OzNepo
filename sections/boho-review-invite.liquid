@@ -1,0 +1,83 @@
+{%- comment -%}
+  "Write a review" invitation for product pages. The review is sent to you by email through
+  Shopify's contact form, and nothing appears on the page until you add it yourself
+  (for example in the Boho reviews wall). No ratings or counts are shown or invented here.
+{%- endcomment -%}
+{{ 'boho-testimonials.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+{%- assign boho_success = s.success_text -%}
+{%- if boho_success == blank -%}{%- assign boho_success = 'templates.contact.form.post_success' | t -%}{%- endif -%}
+<div class="boho-section boho-section--compact color-{{ s.color_scheme }} gradient" id="boho-review-invite">
+  <div class="boho-container">
+    <div class="boho-invite boho-stack boho-stack--center">
+      {%- if s.eyebrow != blank -%}<p class="boho-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="boho-heading boho-heading--lg">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="boho-text boho-measure">{{ s.text | escape }}</p>{%- endif -%}
+
+      {%- form 'contact', id: 'BohoReviewForm', class: 'boho-invite__form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="boho-message boho-message--success" role="status">{{ boho_success | escape }}</p>
+        {%- elsif form.errors -%}
+          <div class="boho-message" role="alert">
+            <ul class="boho-contact__errors" role="list">
+              {%- for field in form.errors -%}
+                <li>{%- if field == 'form' -%}{{ form.errors.messages[field] }}{%- else -%}{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}{%- endif -%}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        <details class="boho-invite__details"{% if form.errors %} open{% endif %}>
+          <summary class="boho-btn boho-btn--secondary boho-invite__summary">{{ s.button_label | escape }}</summary>
+          <div class="boho-invite__fields">
+            <input type="hidden" name="contact[Type]" value="Product review">
+            <input type="hidden" name="contact[Product]" value="{{ product.title | escape }}">
+            <input type="hidden" name="contact[Product link]" value="{{ shop.url }}{{ product.url }}">
+            <div class="boho-contact__field">
+              <label class="boho-label" for="BohoReview-name">{{ 'templates.contact.form.name' | t }}</label>
+              <input class="boho-input" id="BohoReview-name" type="text" name="contact[Name]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" required>
+            </div>
+            <div class="boho-contact__field">
+              <label class="boho-label" for="BohoReview-email">{{ 'templates.contact.form.email' | t }}</label>
+              <input class="boho-input" id="BohoReview-email" type="email" name="contact[email]" autocomplete="email" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required>
+            </div>
+            <div class="boho-contact__field">
+              <label class="boho-label" for="BohoReview-rating">{{ s.rating_label | escape }}</label>
+              <select class="boho-input" id="BohoReview-rating" name="contact[Rating]" required>
+                <option value="" selected disabled>&nbsp;</option>
+                {%- for n in (1..5) reversed -%}<option value="{{ n }} / 5">{{ n }} / 5</option>{%- endfor -%}
+              </select>
+            </div>
+            <div class="boho-contact__field">
+              <label class="boho-label" for="BohoReview-text">{{ s.review_label | escape }}</label>
+              <textarea class="boho-input" id="BohoReview-text" name="contact[Comment]" rows="5" required>{{ form.body }}</textarea>
+            </div>
+            <div class="boho-btn-row"><button class="boho-btn" type="submit">{{ s.submit_label | escape }}</button></div>
+            {%- if s.note != blank -%}<p class="boho-text boho-text--small">{{ s.note | escape }}</p>{%- endif -%}
+          </div>
+        </details>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% comment %} Reviews arrive by email through the store's contact form. Add the ones you approve to the Boho reviews wall. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho review invite",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Already have one?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Tell us how it is going" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Your review comes straight to us. We read every one, and add the approved ones to this page." },
+    { "type": "text", "id": "button_label", "label": "Open button", "default": "Write a review" },
+    { "type": "text", "id": "rating_label", "label": "Rating label", "default": "Your rating" },
+    { "type": "text", "id": "review_label", "label": "Review label", "default": "Your review" },
+    { "type": "text", "id": "submit_label", "label": "Send button", "default": "Send my review" },
+    { "type": "text", "id": "success_text", "label": "Thank you message", "default": "Thank you. Your review is with us." },
+    { "type": "text", "id": "note", "label": "Small print", "default": "We may show your first name with your review. Tell us if you would rather we did not." }
+  ],
+  "presets": [{ "name": "Boho review invite" }]
+}
+{% endschema %}
