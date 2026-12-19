@@ -1,0 +1,161 @@
+{%- comment -%} Single story: title, featured photo, text, topics, share, comments and more stories. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<script src="{{ 'boho-article.js' | asset_url }}" defer></script>
+<div class="boho-section boho-section--compact boho-texture color-{{ s.color_scheme }} gradient">
+  <div class="boho-container">
+    {%- if s.show_breadcrumbs -%}
+      {%- render 'boho-breadcrumbs', parent: blog -%}
+    {%- endif -%}
+    <article class="boho-article">
+      <header class="boho-article__head boho-stack boho-stack--center">
+        <p class="boho-eyebrow">
+          {{- article.published_at | time_tag: format: 'date' -}}
+          {%- if s.show_author and article.author != blank %} &middot; {{ article.author | escape }}{% endif -%}
+        </p>
+        <h1 class="boho-heading boho-heading--xl">{{ article.title | escape }}</h1>
+      </header>
+      {%- if article.image -%}
+        <div class="boho-article__image boho-media boho-media--landscape">
+          {%- render 'boho-image', image: article.image, sizes: '(min-width: 990px) 960px, 100vw', eager: true, alt: article.title -%}
+        </div>
+      {%- endif -%}
+      <div class="boho-article__content boho-text boho-measure boho-rte boho-page__content">{{ article.content }}</div>
+
+      {%- if article.tags.size > 0 -%}
+        <ul class="boho-blog__taglist boho-article__tags" role="list">
+          {%- for tag in article.tags -%}
+            <li><a class="boho-chips__chip" href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <div class="boho-article__actions">
+        <boho-share class="boho-article__share" data-url="{{ request.origin }}{{ article.url }}" data-title="{{ article.title | escape }}" data-done="{{ s.copied_label | escape }}">
+          <button class="boho-btn boho-btn--secondary" type="button" data-share>{{ 'blogs.article.share' | t }}</button>
+          <span class="boho-article__status boho-text boho-text--small" role="status" data-share-status></span>
+        </boho-share>
+        <a class="boho-blogcard__more" href="{{ blog.url }}">{{ 'blogs.article.back_to_blog' | t: title: blog.title | escape }}</a>
+      </div>
+    </article>
+
+    {%- if blog.comments_enabled? -%}
+      <section class="boho-article__comments boho-measure" id="comments" aria-labelledby="BohoComments">
+        {%- if article.comments_count > 0 -%}
+          <h2 class="boho-heading boho-heading--lg" id="BohoComments">{{ 'blogs.article.comments' | t: count: article.comments_count }}</h2>
+          {%- paginate article.comments by 5 -%}
+            <ul class="boho-article__commentlist" role="list">
+              {%- for comment in article.comments -%}
+                <li class="boho-article__comment" id="{{ comment.id }}">
+                  <div class="boho-text boho-rte">{{ comment.content }}</div>
+                  <p class="boho-text boho-text--small">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p>
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- if paginate.pages > 1 -%}
+              <nav class="boho-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+                {%- for part in paginate.parts -%}
+                  {%- if part.is_link -%}
+                    <a class="boho-pagination__link" href="{{ part.url }}#comments">{{ part.title }}</a>
+                  {%- elsif part.title == paginate.current_page -%}
+                    <span class="boho-pagination__link boho-pagination__link--current" aria-current="page">{{ part.title }}</span>
+                  {%- else -%}
+                    <span class="boho-pagination__gap">{{ part.title }}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </nav>
+            {%- endif -%}
+          {%- endpaginate -%}
+        {%- else -%}
+          <h2 class="boho-heading boho-heading--lg" id="BohoComments">{{ 'blogs.article.comment_form_title' | t }}</h2>
+        {%- endif -%}
+        {%- form 'new_comment', article -%}
+          {%- liquid
+            assign post_message = 'blogs.article.success'
+            if blog.moderated? and comment.status == 'unapproved'
+              assign post_message = 'blogs.article.success_moderated'
+            endif
+          -%}
+          {%- if form.posted_successfully? -%}
+            <p class="boho-text" role="status">{{ post_message | t }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <ul class="boho-text" role="alert">
+              {%- for field in form.errors -%}
+                <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <div class="boho-article__form boho-stack">
+            <label class="boho-label" for="BohoCommentName">{{ 'blogs.article.name' | t }}</label>
+            <input class="boho-input" id="BohoCommentName" type="text" name="comment[author]" autocomplete="name" value="{{ form.author }}" required>
+            <label class="boho-label" for="BohoCommentEmail">{{ 'blogs.article.email' | t }}</label>
+            <input class="boho-input" id="BohoCommentEmail" type="email" name="comment[email]" autocomplete="email" value="{{ form.email }}" required>
+            <label class="boho-label" for="BohoCommentBody">{{ 'blogs.article.message' | t }}</label>
+            <textarea class="boho-input" id="BohoCommentBody" name="comment[body]" rows="5" required>{{ form.body }}</textarea>
+            {%- if blog.moderated? -%}<p class="boho-text boho-text--small">{{ 'blogs.article.moderated' | t }}</p>{%- endif -%}
+            <div class="boho-btn-row"><button class="boho-btn" type="submit">{{ 'blogs.article.post' | t }}</button></div>
+          </div>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+
+    {%- assign boho_more = 0 -%}
+    {%- capture boho_more_html -%}
+      {%- for other in blog.articles limit: 4 -%}
+        {%- unless other.id == article.id or boho_more >= 3 -%}
+          {%- assign boho_more = boho_more | plus: 1 -%}
+          <li>
+            <article class="boho-blogcard">
+              <a class="boho-blogcard__media boho-media boho-media--landscape" href="{{ other.url }}" tabindex="-1" aria-hidden="true">
+                {%- if other.image -%}{%- render 'boho-image', image: other.image, sizes: '(min-width: 990px) 33vw, 100vw', decorative: true -%}{%- endif -%}
+              </a>
+              <div class="boho-blogcard__body boho-stack">
+                <p class="boho-eyebrow">{{ other.published_at | time_tag: format: 'date' }}</p>
+                <h3 class="boho-heading boho-heading--md boho-blogcard__title"><a href="{{ other.url }}">{{ other.title | escape }}</a></h3>
+              </div>
+            </article>
+          </li>
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if boho_more > 0 -%}
+      <section class="boho-article__more" aria-labelledby="BohoMoreStories">
+        {%- render 'boho-section-head', heading: s.more_heading -%}
+        <ul class="boho-blog__grid" role="list">{{ boho_more_html }}</ul>
+      </section>
+    {%- endif -%}
+  </div>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ article.title | json }},
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+    "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+    "mainEntityOfPage": {{ canonical_url | json }},
+    {%- if article.image %}
+    "image": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},
+    {%- endif %}
+    "author": { "@type": "Person", "name": {{ article.author | default: shop.name | json }} },
+    "publisher": { "@type": "Organization", "name": {{ shop.name | json }} }
+  }
+</script>
+
+{% comment %} Title, photo, text, topics and comments come from the story in Shopify Admin. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho article",
+  "tag": "section",
+  "enabled_on": { "templates": ["article"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "Show the author", "default": false },
+    { "type": "text", "id": "copied_label", "label": "Text after the link is copied", "default": "Link copied" },
+    { "type": "text", "id": "more_heading", "label": "More stories heading", "default": "Keep reading" }
+  ],
+  "presets": [{ "name": "Boho article" }]
+}
+{% endschema %}

@@ -1,0 +1,7 @@
+{
+  "layout": "theme.boho",
+  "sections": {
+    "main": { "type": "boho-blog", "settings": {} }
+  },
+  "order": ["main"]
+}

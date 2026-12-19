@@ -1,0 +1,107 @@
+{%- comment -%} Blog index: heading, tag chips, story cards, numbered pages and an empty state. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<div class="boho-section boho-section--compact boho-texture color-{{ s.color_scheme }} gradient">
+  <div class="boho-container">
+    {%- if s.show_breadcrumbs -%}
+      {%- render 'boho-breadcrumbs' -%}
+    {%- endif -%}
+    <div class="boho-stack boho-stack--center boho-blog__head">
+      {%- if s.eyebrow != blank -%}<p class="boho-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="boho-heading boho-heading--xl">{{ blog.title | escape }}</h1>
+      {%- if s.text != blank -%}<p class="boho-text boho-measure">{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+
+    {%- if blog.all_tags.size > 0 -%}
+      <nav class="boho-blog__tags" aria-label="{{ s.tags_label | escape }}">
+        <ul class="boho-blog__taglist" role="list">
+          <li><a class="boho-chips__chip{% unless current_tags %} boho-blog__chip--on{% endunless %}" href="{{ blog.url }}" {% unless current_tags %}aria-current="page"{% endunless %}>{{ s.all_label | escape }}</a></li>
+          {%- for tag in blog.all_tags -%}
+            {%- assign boho_on = false -%}
+            {%- if current_tags contains tag -%}{%- assign boho_on = true -%}{%- endif -%}
+            <li><a class="boho-chips__chip{% if boho_on %} boho-blog__chip--on{% endif %}" href="{{ blog.url }}/tagged/{{ tag | handleize }}" {% if boho_on %}aria-current="page"{% endif %}>{{ tag | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    {%- paginate blog.articles by 12 -%}
+      {%- if blog.articles.size > 0 -%}
+        <ul class="boho-blog__grid" role="list">
+          {%- for article in blog.articles -%}
+            <li>
+              <article class="boho-blogcard">
+                <a class="boho-blogcard__media boho-media boho-media--landscape" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+                  {%- if article.image -%}
+                    {%- render 'boho-image', image: article.image, sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw', decorative: true, eager: forloop.first -%}
+                  {%- endif -%}
+                </a>
+                <div class="boho-blogcard__body boho-stack">
+                  <p class="boho-eyebrow">
+                    {{- article.published_at | time_tag: format: 'date' -}}
+                    {%- if s.show_author and article.author != blank %} &middot; {{ article.author | escape }}{% endif -%}
+                  </p>
+                  <h2 class="boho-heading boho-heading--md boho-blogcard__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+                  {%- assign boho_excerpt = article.excerpt | default: article.content | strip_html | strip -%}
+                  {%- if boho_excerpt != blank -%}<p class="boho-text">{{ boho_excerpt | truncatewords: 28 }}</p>{%- endif -%}
+                  <a class="boho-blogcard__more" href="{{ article.url }}" aria-label="{{ 'blogs.article.read_more_title' | t: title: article.title }}">{{ s.read_more | escape }}</a>
+                </div>
+              </article>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="boho-pagination" aria-label="{{ 'general.pagination.label' | t }}">
+            {%- if paginate.previous -%}
+              <a class="boho-pagination__link" href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">{%- render 'boho-icon', name: 'chevron-down', class: 'boho-pagination__prev' -%}</a>
+            {%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+                <a class="boho-pagination__link" href="{{ part.url }}">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}
+                <span class="boho-pagination__link boho-pagination__link--current" aria-current="page">{{ part.title }}</span>
+              {%- else -%}
+                <span class="boho-pagination__gap">{{ part.title }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next -%}
+              <a class="boho-pagination__link" href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">{%- render 'boho-icon', name: 'chevron-down', class: 'boho-pagination__next' -%}</a>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- else -%}
+        <div class="boho-blog__empty boho-stack boho-stack--center">
+          <h2 class="boho-heading boho-heading--lg">{{ s.empty_heading | escape }}</h2>
+          <p class="boho-text boho-measure">{{ s.empty_text | escape }}</p>
+          <div class="boho-btn-row">
+            <a class="boho-btn" href="{{ routes.all_products_collection_url }}">{{ s.empty_button | escape }}</a>
+          </div>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% comment %} Title comes from the blog in Shopify Admin. Stories are added under Online Store > Blog posts. {% endcomment %}
+{% schema %}
+{
+  "name": "Boho blog",
+  "tag": "section",
+  "enabled_on": { "templates": ["blog"] },
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The journal" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Stories from the road, the people who make our pieces and ideas for living a little lighter." },
+    { "type": "checkbox", "id": "show_author", "label": "Show the author", "default": false },
+    { "type": "text", "id": "read_more", "label": "Read more link", "default": "Read the story" },
+    { "type": "text", "id": "tags_label", "label": "Topics label (screen readers)", "default": "Topics" },
+    { "type": "text", "id": "all_label", "label": "All topics chip", "default": "All" },
+    { "type": "header", "content": "When there are no stories yet" },
+    { "type": "text", "id": "empty_heading", "label": "Heading", "default": "Stories are on their way" },
+    { "type": "textarea", "id": "empty_text", "label": "Text", "default": "We are writing the first ones. In the meantime, wander through the shop." },
+    { "type": "text", "id": "empty_button", "label": "Button", "default": "Browse the shop" }
+  ],
+  "presets": [{ "name": "Boho blog" }]
+}
+{% endschema %}

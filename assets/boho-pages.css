@@ -125,3 +125,31 @@ boho-cart-page { display: block; }
 .boho-body--policy .shopify-policy__body a { color: inherit; text-underline-offset: 0.25em; }
 .boho-body--policy .shopify-policy__body table { display: block; max-width: 100%; overflow-x: auto; }
 @media screen and (min-width: 750px) { .boho-body--policy .shopify-policy__container { padding: 7.2rem 2.4rem 9.6rem; } }
+
+/* Blog and stories */
+.boho-blog__head { margin-bottom: 3.2rem; }
+.boho-blog__tags { margin-bottom: 3.2rem; }
+.boho-blog__taglist { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; list-style: none; margin: 0; padding: 0; }
+.boho-blog__chip--on { background-color: rgb(var(--color-button)); color: rgb(var(--color-button-text)); border-color: rgb(var(--color-button)); }
+.boho-blog__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.2rem 2.4rem; list-style: none; margin: 0; padding: 0; }
+.boho-blog__grid > li { min-width: 0; }
+@media screen and (min-width: 750px) { .boho-blog__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (min-width: 990px) { .boho-blog__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4rem 3.2rem; } }
+.boho-blogcard { display: grid; gap: 1.6rem; }
+.boho-blogcard__media { display: block; border-radius: var(--media-radius); overflow: hidden; }
+.boho-blogcard__media img { transition: transform 0.5s ease; }
+@media (hover: hover) { .boho-blogcard:hover .boho-blogcard__media img { transform: scale(1.03); } }
+.boho-blogcard__title a { color: inherit; text-decoration: none; }
+.boho-blogcard__title a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.boho-blogcard__more { display: inline-flex; align-items: center; min-height: 4.4rem; color: rgb(var(--color-foreground)); font-weight: 600; text-underline-offset: 0.3em; }
+.boho-blog__empty { padding: 4.8rem 0 2.4rem; }
+.boho-article__head { max-width: 78rem; margin: 0 auto 3.2rem; }
+.boho-article__image { max-width: 96rem; margin: 0 auto 3.2rem; border-radius: var(--media-radius); overflow: hidden; }
+.boho-article__content { margin-inline: auto; }
+.boho-article__tags { margin-top: 3.2rem; }
+.boho-article__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2.4rem; margin-top: 3.2rem; }
+.boho-article__share { display: inline-flex; align-items: center; gap: 1.2rem; }
+.boho-article__comments { margin: 6.4rem auto 0; }
+.boho-article__commentlist { list-style: none; margin: 2.4rem 0; padding: 0; display: grid; gap: 2.4rem; }
+.boho-article__form { margin-top: 2.4rem; }
+.boho-article__more { margin-top: 8rem; }
