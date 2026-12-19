@@ -7,11 +7,11 @@ Theme files in this project compared, byte for byte, with the backup taken befor
 | | Files |
 |---|---|
 | Existing files, unchanged | 618 |
-| Existing files, changed by this project | 10 (each approved first, shown below) |
+| Existing files, changed by this project | 11 (each approved first, shown below) |
 | Existing files, deleted or renamed | 0 |
 | New files, all with `boho` in the name | 71 |
 
-## The ten changed files
+## The eleven changed files
 
 The two template changes were made at go-live preparation, after approval. Originals are saved in `../theme-backup-before-go-live/`.
 
@@ -22,6 +22,7 @@ The two template changes were made at go-live preparation, after approval. Origi
 - `templates/collection.json` (18 Dec 2026): contents replaced with those of `collection.boho.json`. Original saved in `../theme-backup-before-go-live/collection/`
 - `templates/list-collections.json` (18 Dec 2026): contents replaced with those of `list-collections.boho.json`. Original saved in `../theme-backup-before-go-live/list-collections/`
 - `templates/page.json` (18 Dec 2026): contents replaced with those of `page.boho.json`. Original saved in `../theme-backup-before-go-live/page-json/`
+- `layout/theme.liquid` (19 Dec 2026): policy pages only. When `request.page_type == 'policy'` it loads the Boho header and footer groups, Boho CSS and JS and the Boho cart drawer instead of the old ones (19 added lines, 9 changed, none deleted; every other page type renders as before). Original saved in `../theme-backup-before-go-live/theme-liquid/`
 
 Files edited by other people in the Shopify theme editor after this project's first push (`templates/index.json` section visibility, `sections/header-group.json`) are theirs and are not counted here.
 

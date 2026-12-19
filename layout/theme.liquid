@@ -1,3 +1,4 @@
+{%- assign boho_policy = false -%}{%- if request.page_type == 'policy' -%}{%- assign boho_policy = true -%}{%- endif -%}
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
   <head>
@@ -400,6 +401,12 @@
     {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'lumin-theme.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'component-cart-items.css' | asset_url | stylesheet_tag }}
+    {%- if boho_policy -%}
+      {{ 'boho-base.css' | asset_url | stylesheet_tag }}
+      {{ 'boho-home.css' | asset_url | stylesheet_tag }}
+      {{ 'boho-pages.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'boho-base.js' | asset_url }}" defer></script>
+    {%- endif -%}
 
     {%- if settings.cart_type == 'drawer' or settings.enable_recently_viewed -%}
       {% render 'optimized-css-loader', files: 'component-cart-drawer.css,component-cart.css,component-totals.css,component-price.css,component-discounts.css' %}
@@ -437,12 +444,12 @@
      {% render 'lumin-styles-scripts' %}
   {% include 'pagefly-app-header' %}</head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+  <body class="gradient{% if boho_policy %} boho-body boho-body--policy{% endif %}{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
     
-   {%- if settings.cart_type == 'drawer' -%}
+   {%- if settings.cart_type == 'drawer' and boho_policy == false -%}
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 
@@ -454,17 +461,18 @@
 
 
     {% unless is_advertorial %}
-      {% sections 'header-group' %}
+      {% if boho_policy %}{% sections 'boho-header-group' %}{% else %}{% sections 'header-group' %}{% endif %}
     {% endunless %}
 
-    <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+    <main id="MainContent" class="content-for-layout{% if boho_policy %} boho-main boho-texture color-scheme-2a865a5f-cfe4-4860-a558-05e1d75b267d gradient{% endif %} focus-none" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
 
-    {% sections 'popup-group' %}
+    {% if boho_policy == false %}{% sections 'popup-group' %}{% endif %}
     {% unless is_advertorial %}
-      {% sections 'footer-group' %}
+      {% if boho_policy %}{% sections 'boho-footer-group' %}{% else %}{% sections 'footer-group' %}{% endif %}
     {% endunless %}
+    {% if boho_policy %}{% section 'boho-cart-drawer' %}{% endif %}
 
    
     <ul hidden>
@@ -522,13 +530,17 @@
     {%- endif -%}
 
     {%- if settings.cart_type == 'drawer' or settings.enable_recently_viewed -%}
-      <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
+      {%- unless boho_policy -%}
+        <script src="{{ 'cart-drawer.js' | asset_url }}" defer></script>
+      {%- endunless -%}
     {%- endif -%}
     
 
 
-    {% render 'lumin-wishlist-drawer' %}
-    {% render 'lumin-recently-viewed-drawer' %}
+    {% if boho_policy == false %}
+      {% render 'lumin-wishlist-drawer' %}
+      {% render 'lumin-recently-viewed-drawer' %}
+    {% endif %}
     {% render 'lazy-loading' %}
     {% render 'performance-monitor' %}
   </body>
