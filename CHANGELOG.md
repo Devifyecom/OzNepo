@@ -218,3 +218,14 @@ Shopify renders `/policies/...` itself with `layout/theme.liquid`, and a theme c
 - Until the Pages exist nothing changes for shoppers (checked on the preview theme: all links stay on `/policies/`).
 - Paste-ready policy text and steps are in `~/Desktop/OzNepo-policy-pages/` (outside this public repository).
 - To undo: delete the Pages in Admin, or restore the four lines in the two sections to `{{ policy.url }}` style links.
+
+## Reviews wall (19 Dec 2026)
+
+New files only, no existing file changed: `sections/boho-testimonials.liquid` and `assets/boho-testimonials.css`.
+
+- A section for real customer reviews, added as blocks in the theme editor (Add section > Boho reviews wall) on the homepage, product pages or any page. Each review has text, name, location, optional 0-5 stars, optional photo, optional product and an optional "Verified purchase" label that is off by default.
+- It ships with no reviews and stays hidden on the live store until a review has text. No sample reviews or names are included on purpose: the store has no reviews app, and invented reviews would be fake.
+- On product pages it shows only reviews linked to that product plus general ones (both can be switched off in the section settings). On the homepage each review links to its product.
+- No review structured data is output (search engines do not accept self-written reviews as rich results).
+- Tested on the preview theme with temporary placeholder reviews (homepage, three products, 375-1440px, axe 0 violations); the placeholders were removed afterwards and are not in the repository.
+

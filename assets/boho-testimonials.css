@@ -1,0 +1,15 @@
+/* Reviews wall: cards in a responsive grid, no scripts. */
+.boho-testi__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+.boho-testi__grid > li { min-width: 0; }
+@media screen and (min-width: 750px) { .boho-testi__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; } }
+@media screen and (min-width: 990px) { .boho-testi__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.boho-testi__card { display: grid; align-content: start; gap: 1.4rem; height: 100%; margin: 0; padding: 2.4rem; box-sizing: border-box; border: 1px solid rgba(var(--color-foreground), 0.15); border-radius: var(--text-boxes-radius); background-color: rgba(var(--color-foreground), 0.04); }
+.boho-testi__stars { display: flex; align-items: center; margin: 0; color: rgb(var(--color-foreground)); }
+.boho-testi__star { margin-inline-end: 0.2rem; }
+.boho-testi__star--off { opacity: 0.25; }
+.boho-testi__quote { margin: 0; color: rgb(var(--color-foreground)); font-size: 1.6rem; line-height: 1.65; overflow-wrap: anywhere; }
+.boho-testi__who { display: flex; align-items: center; gap: 1.2rem; }
+.boho-testi__photo { flex: 0 0 5.6rem; width: 5.6rem; border-radius: 50%; overflow: hidden; }
+.boho-testi__meta { display: grid; gap: 0.2rem; min-width: 0; }
+.boho-testi__name { font-weight: 600; }
+.boho-testi__product { color: inherit; text-underline-offset: 0.25em; }
