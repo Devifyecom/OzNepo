@@ -253,6 +253,28 @@
     },
     "social": {
       "type": "boho-social-proof",
+      "blocks": {
+        "photo_FF7rPK": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/6bed8590-9636-4657-86e6-b78a046da0b4.jpg",
+            "label": "OzNepo in everyday life",
+            "link": ""
+          }
+        },
+        "review_pCyJnC": {
+          "type": "review",
+          "settings": {
+            "quote": "",
+            "name": "",
+            "detail": ""
+          }
+        }
+      },
+      "block_order": [
+        "photo_FF7rPK",
+        "review_pCyJnC"
+      ],
       "settings": {
         "color_scheme": "",
         "eyebrow": "In the wild",
