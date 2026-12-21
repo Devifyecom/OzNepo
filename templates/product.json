@@ -262,11 +262,32 @@
     },
     "wall": {
       "type": "boho-testimonials",
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "eyebrow": "Kind words",
+        "heading": "What our customers say",
+        "text": "",
+        "only_matching": true,
+        "show_untagged": true,
+        "verified_label": "Verified purchase",
+        "editor_hint": "Add a real review as a block. This section stays hidden on your store until a review has text."
+      }
     },
     "invite": {
       "type": "boho-review-invite",
-      "settings": {}
+      "settings": {
+        "color_scheme": "",
+        "eyebrow": "Already have one?",
+        "heading": "Tell us how it is going",
+        "text": "Your review comes straight to us. We read every one, and add the approved ones to this page.",
+        "button_label": "Write a review",
+        "rating_label": "Your rating",
+        "review_label": "Your review",
+        "submit_label": "Send my review",
+        "success_text": "Thank you. Your review is with us.",
+        "note": "We may show your first name with your review. Tell us if you would rather we did not."
+      }
     },
     "faq": {
       "type": "boho-pdp-faq",
@@ -309,6 +330,239 @@
         "heading": "You may also love"
       }
     },
+    "lumin_review_ErmYBA": {
+      "type": "Lumin-review",
+      "blocks": {
+        "rating_summary_gc3KDN": {
+          "type": "rating_summary",
+          "settings": {
+            "rating_summary_score": "4.8",
+            "rating_summary_total": "731 Reviews",
+            "rating_bar_5_width": 85,
+            "rating_bar_5_count": "624",
+            "rating_bar_4_width": 14,
+            "rating_bar_4_count": "104",
+            "rating_bar_3_width": 1,
+            "rating_bar_3_count": "3",
+            "rating_bar_2_width": 0,
+            "rating_bar_2_count": "0",
+            "rating_bar_1_width": 0,
+            "rating_bar_1_count": "0",
+            "rating_summary_border_radius": 12,
+            "rating_summary_bg": "#fafafa",
+            "rating_summary_score_color": "#333",
+            "rating_summary_text_color": "#666",
+            "rating_bar_bg": "#e5e5e5",
+            "rating_bar_fill": "#333",
+            "rating_summary_border_color": "#ddd"
+          }
+        },
+        "thumbnail_gallery_aiWhzJ": {
+          "type": "thumbnail_gallery",
+          "disabled": true,
+          "settings": {
+            "thumbnail_align": "center",
+            "gallery_title": "Customer Reviews",
+            "gallery_bg": "#f8f8f8",
+            "gallery_title_color": "#333",
+            "gallery_accent_color": "#000",
+            "border_thickness": 0,
+            "border_radius": 8,
+            "image_size": 60
+          }
+        },
+        "review_eRLin8": {
+          "type": "review",
+          "settings": {
+            "selected_product": "",
+            "star_rating": 5,
+            "name_text": "Johan D.",
+            "country_code": "US",
+            "show_country_flag": true,
+            "date_text": "June 2025",
+            "review_head": "Nice Product",
+            "review_text": "Nice Product. I'm happy with my purchase.",
+            "like_size": 0,
+            "dislike_size": 0,
+            "feature_font_size": 16
+          }
+        },
+        "review_XtLC6r": {
+          "type": "review",
+          "settings": {
+            "selected_product": "",
+            "star_rating": 5,
+            "name_text": "Johan D.",
+            "country_code": "US",
+            "show_country_flag": true,
+            "date_text": "June 2025",
+            "review_head": "Nice Product",
+            "review_text": "Nice Product. I'm happy with my purchase.",
+            "like_size": 0,
+            "dislike_size": 0,
+            "feature_font_size": 16
+          }
+        },
+        "review_ryLer7": {
+          "type": "review",
+          "settings": {
+            "selected_product": "",
+            "star_rating": 5,
+            "name_text": "Johan D.",
+            "country_code": "US",
+            "show_country_flag": true,
+            "date_text": "June 2025",
+            "review_head": "Nice Product",
+            "review_text": "Nice Product. I'm happy with my purchase.",
+            "like_size": 0,
+            "dislike_size": 0,
+            "feature_font_size": 16
+          }
+        },
+        "review_KMfcPk": {
+          "type": "review",
+          "settings": {
+            "selected_product": "",
+            "star_rating": 5,
+            "name_text": "Johan D.",
+            "country_code": "US",
+            "show_country_flag": true,
+            "date_text": "June 2025",
+            "review_head": "Nice Product",
+            "review_text": "Nice Product. I'm happy with my purchase.",
+            "like_size": 0,
+            "dislike_size": 0,
+            "feature_font_size": 16
+          }
+        },
+        "review_BCwPqz": {
+          "type": "review",
+          "settings": {
+            "selected_product": "",
+            "star_rating": 5,
+            "name_text": "Johan D.",
+            "country_code": "US",
+            "show_country_flag": true,
+            "date_text": "June 2025",
+            "review_head": "Nice Product",
+            "review_text": "Nice Product. I'm happy with my purchase.",
+            "like_size": 0,
+            "dislike_size": 0,
+            "feature_font_size": 16
+          }
+        },
+        "review_wLfdPT": {
+          "type": "review",
+          "settings": {
+            "selected_product": "",
+            "star_rating": 5,
+            "name_text": "Johan D.",
+            "country_code": "US",
+            "show_country_flag": true,
+            "date_text": "June 2025",
+            "review_head": "Nice Product",
+            "review_text": "Nice Product. I'm happy with my purchase.",
+            "like_size": 0,
+            "dislike_size": 0,
+            "feature_font_size": 16
+          }
+        }
+      },
+      "block_order": [
+        "rating_summary_gc3KDN",
+        "thumbnail_gallery_aiWhzJ",
+        "review_eRLin8",
+        "review_XtLC6r",
+        "review_ryLer7",
+        "review_KMfcPk",
+        "review_BCwPqz",
+        "review_wLfdPT"
+      ],
+      "name": "Lumin Review",
+      "settings": {
+        "editing": true,
+        "color_scheme": "",
+        "header_text": "what our customers say about us",
+        "show_top": true,
+        "rating_text": "4.8",
+        "rating_range": 4.5,
+        "star_size_top": 1,
+        "rating_count": "Based on 16 Reviews",
+        "show_customer_images": true,
+        "show_country_flags": true,
+        "customer_image_size": 40,
+        "customer_image_radius": 30,
+        "customer_initials_bg": "#FFD700",
+        "customer_initials_color": "#000000",
+        "review_column_mobile": 1,
+        "review_column_tab": 2,
+        "review_column_desk": 3,
+        "review_load": 6,
+        "load_text": "Load More",
+        "rw_img_size": 90,
+        "rw_img_radius": 6,
+        "block_name_size": 20,
+        "date_size": 12,
+        "block_head_size": 18,
+        "block_text_size": 14,
+        "star_style": "star",
+        "star_size": 0.7,
+        "star_radius": 0,
+        "feature_svg_color": "#000",
+        "inactive_star_color": "#e2e2e2",
+        "show_border": true,
+        "rw_border": "#f2f2f2",
+        "border_radius": 10,
+        "section_bg3": "#000",
+        "section_bg2": "#000",
+        "verify_text": "Verified Buyer",
+        "review_bg": "#fff",
+        "feature_acc_color": "#000",
+        "review_pd": 20,
+        "review_pd_m": 20,
+        "show_footer": true,
+        "show_product": true,
+        "product_image_radius": 4,
+        "like_text": "Was this helpful?",
+        "show_add_review_button": true,
+        "review_cta_heading": "Review this product",
+        "review_cta_subtext": "Share your thoughts with other customers",
+        "add_review_button_text": "Add Your Review",
+        "review_cta_heading_color": "#333",
+        "review_cta_subtext_color": "#666",
+        "add_review_button_bg": "#000",
+        "add_review_button_text_color": "#fff",
+        "modal_title": "Write Your Review",
+        "name_label": "Your Name",
+        "rating_label": "Rating",
+        "title_label": "Review Title",
+        "review_label": "Your Review",
+        "email_label": "Your Email",
+        "date_format": "detailed",
+        "cancel_button_text": "Cancel",
+        "submit_button_text": "Submit Review",
+        "success_message_title": "Thank you for your review!",
+        "success_message_body": "Your review has been submitted successfully and will be forwarded to our team.",
+        "success_message_duration": "3",
+        "success_message_bg": "#4CAF50",
+        "success_message_text": "#ffffff",
+        "success_message_position": "top-right",
+        "success_message_font_size": 16,
+        "success_message_show_icon": true,
+        "email_subject": "New Review Submitted",
+        "email_method": "real_form",
+        "rw_margin": 0,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "enable_review_popup": true,
+        "popup_helpful_text": "Was this helpful?",
+        "show_popup_helpful_buttons": true,
+        "show_popup_product_info": true,
+        "popup_image_quality": "800",
+        "popup_customer_image_size": 60,
+        "enable_image_enlarge": true
+      }
+    },
     "recent": {
       "type": "boho-recently-viewed",
       "settings": {
@@ -329,6 +583,7 @@
     "faq",
     "complementary",
     "related",
+    "lumin_review_ErmYBA",
     "recent"
   ]
 }
