@@ -23,6 +23,7 @@
         },
         "message-2": {
           "type": "message",
+          "disabled": true,
           "settings": {
             "text": "New here? Come and find your piece",
             "link": ""
