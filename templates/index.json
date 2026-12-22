@@ -16,7 +16,7 @@
         "color_scheme": "",
         "image": "shopify://shop_images/resized_merochittra-02867.jpg",
         "pause_label": "Pause or play video",
-        "eyebrow": "OzNepo",
+        "eyebrow": "",
         "heading": "Made for the long way home",
         "text": "Hemp bags, flowing layers and jewelry with a little history to it. Pieces for slow mornings, open roads and the person you are on both.",
         "button_label": "Shop the collection",
@@ -253,7 +253,6 @@
     },
     "lumin_review_JpKrdi": {
       "type": "Lumin-review",
-      "disabled": true,
       "blocks": {
         "rating_summary_KM6gbm": {
           "type": "rating_summary",
@@ -399,6 +398,7 @@
         "review_P7VKVj",
         "review_zpgaL7"
       ],
+      "disabled": true,
       "name": "Lumin Review",
       "settings": {
         "editing": true,
