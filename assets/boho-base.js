@@ -174,3 +174,31 @@
   if (!customElements.get('boho-announcement')) customElements.define('boho-announcement', BohoAnnouncement);
   if (!customElements.get('boho-header')) customElements.define('boho-header', BohoHeader);
 })();
+
+/* Country and currency: switch on selection, and match a first-time visitor's country once. */
+(() => {
+  const form = document.getElementById('BohoLocalization');
+  const select = document.getElementById('BohoCountry');
+  if (!form || !select) return;
+
+  const FLAG = 'boho_country_set';
+  const remember = () => { try { localStorage.setItem(FLAG, '1'); } catch (e) { /* storage blocked */ } };
+
+  // Changing the country submits straight away, so prices, cart and checkout follow it.
+  select.addEventListener('change', () => { remember(); form.submit(); });
+
+  // First visit only: use the region of the browser language (en-GB -> GB) if the store sells there.
+  try {
+    if (localStorage.getItem(FLAG)) return;
+    remember();
+    if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+    const codes = Array.from(select.options).map((o) => o.value);
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    const region = langs.map((l) => (/-([A-Za-z]{2})\b/.exec(l || '') || [])[1]).find(Boolean);
+    const code = region && region.toUpperCase();
+    if (code && codes.includes(code) && code !== select.value) {
+      select.value = code;
+      form.submit();
+    }
+  } catch (e) { /* never block the page */ }
+})();
