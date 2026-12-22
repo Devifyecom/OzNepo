@@ -17,7 +17,7 @@
         "message-1": {
           "type": "message",
           "settings": {
-            "text": "🎁 BOXING DAY SALE: 35% OFF Sitewide + Free AU Shipping - Applied at Checkout",
+            "text": "🎁 BOXING DAY SALE: 35% OFF Sitewide + Free AU Shipping",
             "link": ""
           }
         },
@@ -31,6 +31,7 @@
         },
         "message_gUgUjc": {
           "type": "message",
+          "disabled": true,
           "settings": {
             "text": "Shipping Worldwide",
             "link": ""
