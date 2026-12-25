@@ -23,7 +23,6 @@
         },
         "price": {
           "type": "price",
-          "disabled": true,
           "settings": {
             "savings_label": "You save"
           }
@@ -332,6 +331,7 @@
     },
     "lumin_review_ErmYBA": {
       "type": "Lumin-review",
+      "disabled": true,
       "blocks": {
         "rating_summary_gc3KDN": {
           "type": "rating_summary",

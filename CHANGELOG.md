@@ -231,3 +231,9 @@ New files only, no existing file changed: `sections/boho-testimonials.liquid` an
 - No review structured data is output (search engines do not accept self-written reviews as rich results).
 - Tested on the preview theme with temporary placeholder reviews (homepage, three products, 375-1440px, axe 0 violations); the placeholders were removed afterwards and are not in the repository.
 
+## Product page price and sample reviews (25 Dec 2026)
+
+- `templates/product.json`: removed `"disabled": true` from the Price block (so the sale price, the crossed-out compare-at price and the "You save 35%" badge show again) and added `"disabled": true` to the `Lumin-review` section (six sample reviews and typed-in 4.8 / 731 score). Diff shown and approved first. Original saved in `../theme-backup-before-go-live/price-fix/`.
+- Context: the four bags were set to AUD 94.25 with compare-at AUD 145.00 in Shopify Admin on 25 Dec, and the automatic discount "35% of discount" was switched off so it does not stack.
+- To undo: copy the saved file back and push, or switch the two items in the theme editor.
+
