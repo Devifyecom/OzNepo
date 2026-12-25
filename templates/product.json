@@ -55,13 +55,13 @@
         },
         "smart_discounts_smart_bundle_builder_CmWAfg": {
           "type": "shopify://apps/smart-discounts/blocks/smart-bundle-builder/019d1c1c-2c4b-704e-be88-ea7fd20c9afb",
-          "disabled": true,
           "settings": {
             "bundle_id": ""
           }
         },
         "buy": {
           "type": "buy",
+          "disabled": true,
           "settings": {
             "show_buy_now": false,
             "one_time_label": "One-time purchase"
@@ -331,7 +331,6 @@
     },
     "lumin_review_ErmYBA": {
       "type": "Lumin-review",
-      "disabled": true,
       "blocks": {
         "rating_summary_gc3KDN": {
           "type": "rating_summary",
@@ -478,6 +477,7 @@
         "review_BCwPqz",
         "review_wLfdPT"
       ],
+      "disabled": true,
       "name": "Lumin Review",
       "settings": {
         "editing": true,
