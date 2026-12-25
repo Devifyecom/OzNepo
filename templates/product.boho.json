@@ -83,6 +83,10 @@
             "source": "artisan",
             "heading": "The artisan story"
           }
+        },
+        "tiers": {
+          "type": "tiers",
+          "settings": {}
         }
       },
       "block_order": [
@@ -93,6 +97,7 @@
         "benefits",
         "variants",
         "inventory",
+        "tiers",
         "buy",
         "delivery",
         "trust",

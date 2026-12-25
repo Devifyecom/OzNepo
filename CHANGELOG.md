@@ -237,3 +237,10 @@ New files only, no existing file changed: `sections/boho-testimonials.liquid` an
 - Context: the four bags were set to AUD 94.25 with compare-at AUD 145.00 in Shopify Admin on 25 Dec, and the automatic discount "35% of discount" was switched off so it does not stack.
 - To undo: copy the saved file back and push, or switch the two items in the theme editor.
 
+
+## Buy 1 / 2 / 3 selector, not yet switched on (25 Dec 2026)
+
+- New `assets/boho-tiers.js` (custom element `boho-tiers`) and a new `tiers` block in `sections/boho-main-product.liquid`, with styles appended to `assets/boho-product.css`. Also added to `templates/product.boho.json`.
+- Three radio tiers set the product quantity. Prices are the variant price and compare-at price multiplied by the quantity, so every tier is 35% off the original. No discount code or app is used.
+- Inert on the live store: `templates/product.json` is not changed, so nothing shows until the block is added there.
+- Needs before going live: the SMART Discounts bundle "test" must be off, otherwise it stacks on top of the tier prices.

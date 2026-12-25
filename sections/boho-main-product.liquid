@@ -3,6 +3,7 @@
   Outputs Product JSON-LD once, via Shopify's structured_data filter.
 {%- endcomment -%}
 <script src="{{ 'boho-product.js' | asset_url }}" defer></script>
+<script src="{{ 'boho-tiers.js' | asset_url }}" defer></script>
 {%- liquid
   assign s = section.settings
   assign variant = product.selected_or_first_available_variant
@@ -92,6 +93,47 @@
                   </p>
                 {%- endif -%}
               {%- endfor -%}
+
+            {%- when 'tiers' -%}
+              <boho-tiers class="boho-tiers" {{ block.shopify_attributes }}>
+                {%- for v in product.variants -%}
+                  {%- assign boho_compare = v.compare_at_price -%}
+                  {%- unless boho_compare > v.price -%}{%- assign boho_compare = v.price -%}{%- endunless -%}
+                  {%- assign boho_pct = boho_compare | minus: v.price | times: 100 | divided_by: boho_compare -%}
+                  <fieldset class="boho-tiers__set" data-for-variant="{{ v.id }}" {% unless v.id == variant.id %}hidden{% endunless %}>
+                    <legend class="boho-visually-hidden">{{ block.settings.legend | escape }}</legend>
+                    {%- for n in (1..3) -%}
+                      {%- liquid
+                        case n
+                          when 1
+                            assign qty = 1
+                          when 2
+                            assign qty = block.settings.qty_2
+                          else
+                            assign qty = block.settings.qty_3
+                        endcase
+                        assign tier_total = v.price | times: qty
+                        assign tier_was = boho_compare | times: qty
+                      -%}
+                      <label class="boho-tiers__tier{% if qty == block.settings.popular_qty %} boho-tiers__tier--popular{% endif %}">
+                        <input class="boho-tiers__input" type="radio" name="boho-tier-{{ v.id }}" value="{{ qty }}" data-tier-qty="{{ qty }}"{% if qty == 1 %} checked{% endif %}>
+                        <span class="boho-tiers__label">{{ block.settings.label | replace: '[count]', qty | escape }}</span>
+                        {%- if qty == block.settings.popular_qty and block.settings.popular_text != blank -%}
+                          <span class="boho-tiers__flag">{{ block.settings.popular_text | escape }}</span>
+                        {%- endif -%}
+                        <span class="boho-tiers__prices">
+                          <span class="boho-tiers__now">{{ tier_total | money }}</span>
+                          {%- if boho_compare > v.price -%}
+                            <span class="boho-visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                            <s class="boho-tiers__was">{{ tier_was | money }}</s>
+                            <span class="boho-tiers__off">{{ boho_pct }}% {{ block.settings.off_text | escape }}</span>
+                          {%- endif -%}
+                        </span>
+                      </label>
+                    {%- endfor -%}
+                  </fieldset>
+                {%- endfor -%}
+              </boho-tiers>
 
             {%- when 'buy' -%}
               <div class="boho-pdp__buy" data-buy {{ block.shopify_attributes }}>
@@ -296,6 +338,16 @@
     { "type": "inventory", "name": "Low stock notice", "limit": 1, "settings": [
       { "type": "range", "id": "threshold", "label": "Show at or below", "min": 1, "max": 20, "step": 1, "default": 5 },
       { "type": "text", "id": "text", "label": "Message", "default": "Only [count] left", "info": "Shows only when Shopify tracks this variant's stock and overselling is off." }
+    ] },
+    { "type": "tiers", "name": "Buy 1 / 2 / 3 selector", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "Shows the price for buying 1, 2 or 3, worked out from the product's real price and compare-at price. It only picks the quantity: the normal Add to cart button adds it, and no discount code is needed." },
+      { "type": "text", "id": "legend", "label": "Label for screen readers", "default": "Choose how many" },
+      { "type": "text", "id": "label", "label": "Tier label", "default": "Buy [count]", "info": "[count] becomes the quantity." },
+      { "type": "range", "id": "qty_2", "label": "Second tier quantity", "min": 2, "max": 6, "step": 1, "default": 2 },
+      { "type": "range", "id": "qty_3", "label": "Third tier quantity", "min": 3, "max": 10, "step": 1, "default": 3 },
+      { "type": "range", "id": "popular_qty", "label": "Quantity marked as most popular", "min": 0, "max": 10, "step": 1, "default": 2, "info": "0 for none. Must match one of the tier quantities." },
+      { "type": "text", "id": "popular_text", "label": "Most popular label", "default": "Most popular" },
+      { "type": "text", "id": "off_text", "label": "Text after the percentage", "default": "off" }
     ] },
     { "type": "buy", "name": "Quantity and buy buttons", "limit": 1, "settings": [
       { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy now button", "default": true },
